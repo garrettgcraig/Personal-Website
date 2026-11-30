@@ -50,6 +50,7 @@ def build_outputs():
         body = re.sub(r'^\[\[(?:map|daymap|observations):.*?\]\]\s*$', '', body, flags=re.M)
         body = re.sub(r'\[\[photo:([^|\]]+)(?:\|([^\]]+))?\]\]', lambda m: '![' + (m[2] or '') + '](' + ORIGIN + '/' + m[1].strip() + ')', body)
         body = re.sub(r'\[\[gallery:([^\]]+)\]\]', lambda m: '\n'.join('![](' + ORIGIN + '/' + p.strip() + ')' for p in m[1].split('|')), body)
+        body = re.sub(r'\[\[gear:[a-z0-9-]+\|([^\]]+)\]\]', lambda m: m[1], body)
         body = re.sub(r'\[\[inat:(\d+)\|([^\]]+)\]\]', lambda m: '[' + m[2] + '](https://www.inaturalist.org/observations/' + m[1] + ')', body)
         body = re.sub(r'\n{3,}', '\n\n', body)
         filename = 'trail-' + entry['slug'] + '.md'

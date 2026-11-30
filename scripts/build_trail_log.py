@@ -42,6 +42,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_meta import ORIGIN, DEFAULT_IMAGE, seo_block  # noqa: E402
 import site_chrome  # noqa: E402
+import gear  # noqa: E402
 from datetime import date, datetime
 
 try:
@@ -98,7 +99,7 @@ SCRIPT_BLOCK = '''\t\t\t<script src="assets/js/jquery.min.js"></script>
 \t\t\t<script src="assets/js/util.js"></script>'''
 
 # Bump to cache-bust the locally-served assets we edit (trail-map.js / trail-log.css).
-ASSET_VERSION = "12"
+ASSET_VERSION = "13"
 
 # Leaflet head <link>s — only emitted when the entry has a map.
 # Includes Leaflet core + markercluster (used to spiderfy overlapping iNat pins).
@@ -278,20 +279,27 @@ def preprocess_directives(body):
 # Page assembly
 # --------------------------------------------------------------------------
 
-def build_page(meta, body_html, has_map, markdown_url="", page_name=""):
-    """Assemble the full HTML document string for an entry."""
+def build_page(meta, body_html, has_map, markdown_url="", page_name="",
+               meta_line=None, extra_head=None, back=("trail-log.html", "Back to Trail Log")):
+    """Assemble the full HTML document string for an entry (or a gear page,
+    which passes its own meta_line, JSON-LD and back link)."""
     title = html_escape(meta["title"])
-    meta_line = "%s &middot; %s" % (
-        html_escape(format_date(meta["date"])),
-        html_escape(meta["location"]),
-    )
+    if meta_line is None:
+        meta_line = "%s &middot; %s" % (
+            html_escape(format_date(meta["date"])),
+            html_escape(meta["location"]),
+        )
 
     cover = meta.get("cover", "")
+    page_url = ORIGIN + "/" + page_name[:-5] if page_name else ORIGIN + "/trail-log"
+    image_url = ORIGIN + "/" + cover if cover else DEFAULT_IMAGE
+    if extra_head is None:
+        extra_head = gear.json_ld(gear.blog_posting_ld(meta, page_url, image_url))
     seo_tags = seo_block(
         "%s - Trail Log" % meta["title"],
         meta["summary"],
-        ORIGIN + "/" + page_name[:-5] if page_name else ORIGIN + "/trail-log",
-        ORIGIN + "/" + cover if cover else DEFAULT_IMAGE,
+        page_url,
+        image_url,
     ).replace("%", "%%")
 
     # Conditionally include the Leaflet stylesheet in <head>.
@@ -314,6 +322,8 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name=""):
         "\t</head>\n"
     ) % (title, leaflet_css_line)
 
+    if extra_head:
+        head = head.replace("\t</head>", extra_head + "\t</head>")
     if markdown_url:
         head = head.replace("\t</head>", '\t\t<link rel="alternate" type="text/markdown" href="%s" />\n\t</head>' % html_escape(markdown_url))
 
@@ -340,7 +350,7 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name=""):
         + body_html
         + "\n\t\t\t\t\t</article>\n"
         + '\t\t\t\t\t<ul class="actions" style="margin-top:3rem;">\n'
-        + '\t\t\t\t\t\t<li><a href="trail-log.html" class="button">&larr; Back to Trail Log</a></li>\n'
+        + '\t\t\t\t\t\t<li><a href="%s" class="button">&larr; %s</a></li>\n' % back
         + "\t\t\t\t\t</ul>\n"
         + "\t\t\t\t</div>\n"
         + "\t\t\t</section>\n\n"
@@ -362,6 +372,78 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name=""):
 
 
 # --------------------------------------------------------------------------
+# Gear pages: gear.html (index), gear-<id>.html, disclosure.html
+# --------------------------------------------------------------------------
+
+GEAR_SUMMARY = (
+    "The backpacking gear I carry, with weights, the trips each piece went on, "
+    "and what worked and what didn't."
+)
+
+
+def write_page(name, page):
+    with open(os.path.join(REPO_ROOT, name), "w", encoding="utf-8") as out:
+        out.write(page)
+    print("  built %-45s -> %s" % ("(gear)", name))
+
+
+def build_gear_pages(catalog, gear_entries):
+    """Write the disclosure page always; the gear index and item pages only
+    when the catalog has items. Stale gear-*.html files are removed."""
+    meta = {"title": "Affiliate disclosure", "summary": "How affiliate links work on garrettgcraig.com.", "date": date.today()}
+    write_page("disclosure.html", build_page(
+        meta, gear.DISCLOSURE_BODY, False, page_name="disclosure.html",
+        meta_line="Last updated November 30, 2026", extra_head="",
+        back=("gear.html" if catalog else "trail-log.html", "Back to Gear" if catalog else "Back to Trail Log")))
+
+    wanted = {"gear-%s.html" % gid for gid, item in catalog.items() if item.get("page")}
+    for stale in os.listdir(REPO_ROOT):
+        if re.fullmatch(r"gear-[a-z0-9-]+\.html", stale) and stale not in wanted:
+            os.remove(os.path.join(REPO_ROOT, stale))
+    if not catalog:
+        if os.path.exists(os.path.join(REPO_ROOT, "gear.html")):
+            os.remove(os.path.join(REPO_ROOT, "gear.html"))
+        return
+
+    trips = gear.trips_by_gear(gear_entries)
+    tabs = (
+        '<ul class="dh-tabs gear-tabs">'
+        '<li><a href="trail-log.html">Trips</a></li>'
+        '<li><a href="day-hikes.html">Day hikes</a></li>'
+        '<li><a href="gear.html" aria-current="page">Gear</a></li></ul>\n'
+    )
+    body = tabs + gear.gear_index_body(catalog, trips)
+    if gear.needs_disclosure(body):
+        body = gear.DISCLOSURE_LINE + "\n" + body
+    index_meta = {"title": "Gear", "summary": GEAR_SUMMARY, "date": date.today()}
+    write_page("gear.html", build_page(
+        index_meta, body, False, page_name="gear.html",
+        meta_line="What I carry, and the trips it went on",
+        extra_head=gear.json_ld(gear.item_list_ld(catalog, ORIGIN))))
+
+    for gid, item in catalog.items():
+        if not item.get("page"):
+            continue
+        name = gear.page_name(item)
+        body = gear.gear_page_body(item, trips.get(gid, []), format_date)
+        if gear.needs_disclosure(body):
+            body = gear.DISCLOSURE_LINE + "\n" + body
+        item_meta = {
+            "title": "%s review" % gear.full_name(item),
+            "summary": item.get("description") or item["verdict"],
+            "cover": item.get("photo", ""),
+            "date": date.today(),
+        }
+        category = gear.CATEGORY_LABELS[item["category"]]
+        count = len(trips.get(gid, []))
+        line = "%s &middot; carried on %d trip%s" % (category, count, "" if count == 1 else "s")
+        write_page(name, build_page(
+            item_meta, body, False, page_name=name, meta_line=line,
+            extra_head=gear.json_ld(gear.product_ld(item, ORIGIN + "/" + name[:-5], ORIGIN)),
+            back=("gear.html", "Back to Gear")))
+
+
+# --------------------------------------------------------------------------
 # Main build
 # --------------------------------------------------------------------------
 
@@ -371,8 +453,10 @@ def build():
         sys.exit(1)
 
     md = markdown.Markdown(extensions=["extra", "sane_lists"])
+    catalog = gear.load_catalog()
 
     entries = []
+    gear_entries = []
     files = sorted(
         f
         for f in os.listdir(ENTRIES_DIR)
@@ -402,10 +486,15 @@ def build():
             continue
 
         slug = slugify(fname)
+        carried = gear.entry_gear(meta, catalog, fname)
+        gear_entries.append((meta, slug, carried))
+        body = gear.inline_sub(body, catalog, fname)
         body, has_map = preprocess_directives(body)
 
         md.reset()
-        body_html = md.convert(body)
+        body_html = gear.mark_affiliate_links(md.convert(body)) + gear.pack_list(carried)
+        if gear.needs_disclosure(body_html):
+            body_html = gear.DISCLOSURE_LINE + "\n" + body_html
 
         out_name = "trail-%s.html" % slug
         page = build_page(meta, body_html, has_map, "trail-%s.md" % slug, out_name)
@@ -429,6 +518,8 @@ def build():
 
     # Sort newest date first.
     entries.sort(key=lambda e: e["date"], reverse=True)
+
+    build_gear_pages(catalog, gear_entries)
 
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(MANIFEST_PATH, "w", encoding="utf-8") as fh:

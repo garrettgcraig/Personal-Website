@@ -74,5 +74,68 @@ class TrailLogTests(unittest.TestCase):
             self.assertEqual(group[0]['id'], day['first_id'])
             self.assertEqual(group[-1]['id'], day['last_id'])
 
+class GearTests(unittest.TestCase):
+    def setUp(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import gear
+        self.gear = gear
+        self.catalog = gear.validate([
+            {'id': 'tent', 'name': 'Tent 1', 'brand': 'Co', 'category': 'shelter', 'weight_oz': 28,
+             'verdict': 'Good.', 'page': True,
+             'links': [{'retailer': 'REI', 'url': 'https://www.rei.com/x', 'program': 'avantlink'},
+                       {'retailer': 'Co', 'url': 'https://co.example/x'}]},
+            {'id': 'filter', 'name': 'Squeeze', 'brand': 'F', 'category': 'water',
+             'links': [{'retailer': 'F', 'url': 'https://f.example/x'}]},
+        ])
+
+    def test_affiliate_links_are_sponsored_and_plain_links_are_not(self):
+        row = self.gear.buy_row(self.catalog['tent'])
+        self.assertIn('href="https://www.rei.com/x" target="_blank" rel="sponsored noopener"', row)
+        self.assertIn('href="https://co.example/x" target="_blank" rel="noopener"', row)
+        self.assertTrue(self.gear.needs_disclosure(row))
+        self.assertFalse(self.gear.needs_disclosure(self.gear.buy_row(self.catalog['filter'])))
+
+    def test_inline_mentions_prefer_the_gear_page(self):
+        out = self.gear.inline_sub('my [[gear:tent|tent]] and [[gear:filter|filter]]', self.catalog)
+        self.assertIn('<a class="gear-mention" href="gear-tent.html">tent</a>', out)
+        self.assertIn('href="https://f.example/x"', out)
+
+    def test_unknown_gear_fails_the_build(self):
+        with self.assertRaises(self.gear.GearError):
+            self.gear.inline_sub('[[gear:nope|x]]', self.catalog)
+        with self.assertRaises(self.gear.GearError):
+            self.gear.entry_gear({'gear': ['nope']}, self.catalog)
+
+    def test_catalog_validation(self):
+        bad = [
+            [{'id': 'A b', 'name': 'x', 'brand': 'y', 'category': 'shelter'}],
+            [{'id': 'a', 'name': 'x', 'brand': 'y', 'category': 'boats'}],
+            [{'id': 'a', 'name': 'x', 'brand': 'y', 'category': 'shelter', 'page': True}],
+            [{'id': 'a', 'name': 'x', 'brand': 'y', 'category': 'shelter', 'links': [{'retailer': 'r', 'url': 'http://x'}]}],
+        ]
+        for raw in bad:
+            with self.assertRaises(self.gear.GearError):
+                self.gear.validate(raw)
+
+    def test_pack_list_groups_by_category_with_notes_and_total(self):
+        carried = self.gear.entry_gear({'gear': ['filter', {'id': 'tent', 'note': 'Windy.'}]}, self.catalog)
+        html = self.gear.pack_list(carried)
+        self.assertLess(html.index('Shelter'), html.index('Water'))
+        self.assertIn('Windy.', html)
+        self.assertIn('Listed items: 1 lb 12 oz', html)
+
+    def test_markdown_affiliate_links_get_sponsored(self):
+        out = self.gear.mark_affiliate_links('<a href="https://bookshop.org/a/1/2">b</a> <a href="https://inaturalist.org">i</a>')
+        self.assertIn('rel="sponsored noopener"', out)
+        self.assertIn('<a href="https://inaturalist.org">', out)
+
+    def test_every_built_page_with_a_sponsored_link_has_the_disclosure(self):
+        for page in list(ROOT.glob('trail-*.html')) + list(ROOT.glob('gear*.html')):
+            text = page.read_text()
+            if 'rel="sponsored' in text:
+                self.assertIn('gear-disclosure', text, page.name)
+
+
 if __name__ == '__main__':
     unittest.main()

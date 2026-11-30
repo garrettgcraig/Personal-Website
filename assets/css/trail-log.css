@@ -418,3 +418,97 @@ html.trail-log-page, .trail-log-page body { min-width: 0; }
 .dh-tabs { display: flex; gap: 0.5rem; justify-content: center; margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .dh-tabs a { display: block; padding: 0.35rem 1rem; border-radius: 999px; font-weight: 500; text-decoration: none; color: var(--color-muted, #666); }
 .dh-tabs a[aria-current="page"] { color: var(--color-accent, #2D5A7B); background: color-mix(in srgb, var(--color-accent, #2D5A7B) 12%, transparent); }
+
+/* ── Gear: pack lists, gear index, gear pages, disclosure ──────── */
+.gear-disclosure {
+	font-family: var(--font-ui);
+	font-size: var(--text-small);
+	color: var(--color-muted);
+	background: var(--color-surface);
+	border-left: 3px solid var(--color-highlight);
+	border-radius: 0 8px 8px 0;
+	padding: 0.6rem 0.9rem;
+	margin: 0 0 1.75rem;
+	line-height: 1.5;
+}
+
+.gear-carried { margin-top: 3rem; }
+.gear-carried > details > summary,
+.gear-retired > summary { cursor: pointer; list-style: none; }
+.gear-carried > details > summary::-webkit-details-marker,
+.gear-retired > summary::-webkit-details-marker { display: none; }
+.gear-carried > details > summary h2,
+.gear-retired > summary h2 { display: inline-block; }
+.gear-carried > details > summary h2::after,
+.gear-retired > summary h2::after { content: " \25BE"; font-size: 0.7em; color: var(--color-muted); }
+.gear-carried > details:not([open]) > summary h2::after,
+.gear-retired:not([open]) > summary h2::after { content: " \25B8"; }
+
+.trail-entry h3 {
+	font-family: var(--font-ui);
+	font-size: var(--text-eyebrow);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	margin: 1.75rem 0 0.5rem;
+}
+
+.gear-list { list-style: none; margin: 0; padding: 0; }
+.gear-list > li {
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--color-border);
+}
+.gear-list > li:last-child { border-bottom: 0; }
+
+.gear-line {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	font-family: var(--font-ui);
+}
+.gear-name { font-weight: 600; color: var(--color-text); }
+.gear-weight { color: var(--color-muted); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.gear-note { margin: 0.25rem 0 0 !important; font-size: 0.95rem; color: var(--color-muted); line-height: 1.55; }
+.gear-total, .gear-more { font-family: var(--font-ui); font-size: var(--text-small); color: var(--color-muted); margin: 1rem 0 0 !important; }
+
+.gear-buy-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.5rem;
+	font-family: var(--font-ui);
+}
+.gear-buy-label { font-size: var(--text-small); color: var(--color-muted); margin-right: 0.25rem; }
+.trail-entry a.gear-buy {
+	display: inline-block;
+	padding: 0.2rem 0.75rem;
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.6;
+	color: var(--color-accent);
+	background: var(--color-raised);
+	text-decoration: none;
+}
+.trail-entry a.gear-buy:hover {
+	border-color: var(--color-accent);
+	background: color-mix(in srgb, var(--color-accent) 10%, var(--color-raised));
+	color: var(--color-accent);
+}
+
+.gear-verdict {
+	font-size: 1.2rem;
+	line-height: 1.55;
+	color: var(--color-text);
+}
+.gear-specs { list-style: none; padding: 0; margin: 0 0 1.5rem; font-family: var(--font-ui); font-size: var(--text-small); }
+.gear-specs li { display: inline-block; margin: 0 1.25rem 0.25rem 0; color: var(--color-muted); }
+.gear-proscons { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 2rem; }
+.gear-trips { padding-left: 1.1rem; }
+.gear-trips li { margin-bottom: 0.6rem; }
+.gear-trip-date { color: var(--color-muted); font-size: var(--text-small); font-family: var(--font-ui); margin-left: 0.35rem; }
+.gear-tabs { margin-bottom: 1rem; }
+.gear-page-photo img { max-height: 32rem; width: auto; }
