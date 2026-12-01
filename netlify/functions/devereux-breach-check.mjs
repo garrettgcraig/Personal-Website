@@ -13,7 +13,7 @@ export default async () => {
   const st = (await s.get("state", { type: "json" })) || {};
   if (st.mouth?.state !== "closed") return console.log(JSON.stringify({ skip: `mouth ${st.mouth?.state ?? "unknown"}` }));
   const readings = await sensor(1.5, 5); // the sensor's 5-minute readings
-  const opening = latestOpening(readings, st.mouth.rain || {}, Date.parse(`${st.mouth.since}T00:00:00-08:00`));
+  const opening = latestOpening(readings, st.mouth.rain || {}, Date.parse(`${st.mouth.since}T00:00:00-08:00`), Boolean(st.mouth.first_of_season));
   const prev = (await s.get("breach", { type: "json" })) || {};
   const d = decideBreachAlert(prev, opening, Date.now());
   let result = null;

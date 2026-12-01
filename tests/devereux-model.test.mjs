@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
+import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, FIRST_RULE, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
 import { copDailyRain, dayHourKeys, parseCsv, rainSoFar, restOfToday, parseUscrnHourly } from "../netlify/functions/devereux-api.mjs";
 import { mrmsLocal, mrmsUrl, pngPixel } from "../netlify/lib/devereux-mrms.mjs";
 import { deflateSync } from "node:zlib";
@@ -367,4 +367,20 @@ test("quick breach rule: 15-minute averages 0.4 ft below the 3-hour high, in a s
   // slough on a dry day is never checked, and on a wet day a lone spike is the price of speed
   const calm = Array.from({ length: 60 }, (_, k) => ({ t: t0 + k * M, ft: 7 + 0.005 * Math.sin(k) }));
   assert.equal(quickBreach(calm, wet), null);
+});
+
+test("first-of-season rule: a 0.2 ft fall counts only with the slough high", () => {
+  const M = 300000, t0 = Date.UTC(2026, 11, 1, 8), wet = { "2026-12-01": 1.2 };
+  const fall = (base) => {
+    const r = [];
+    for (let k = 0; k < 36; k++) r.push({ t: t0 + k * M, ft: base + k * 0.01 });
+    for (let k = 1; k <= 8; k++) r.push({ t: t0 + (35 + k) * M, ft: base + 0.35 - k * 0.05 });
+    return r;
+  };
+  const hi = fall(8.8);
+  assert.equal(quickBreach(hi, wet), null, "too small for the general quick rule");
+  const q = quickBreach(hi, wet, -Infinity, FIRST_RULE);
+  assert.equal(q.rule, "first of season");
+  assert.ok(q.detected - q.t <= 30 * 60000);
+  assert.equal(quickBreach(fall(7.0), wet, -Infinity, FIRST_RULE), null, "not at a low level");
 });

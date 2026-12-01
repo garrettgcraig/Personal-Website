@@ -303,7 +303,16 @@ export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 1, rain_in: 0.5, 
  * readings: [{t, ft}] sorted by time; rainByDate: {"YYYY-MM-DD": inches}; afterMs: ignore
  * peaks at or before this time. Returns the first {t, detected, peak_ft, now_ft} or null.
  */
-export const QUICK_RULE = { drop_ft: 0.4, window_h: 3, avg_min: 15, rain_in: 0.5, rain_days: 3 };
+export const QUICK_RULE = { drop_ft: 0.4, window_h: 3, avg_min: 15, rain_in: 0.5, rain_days: 3, rule: "quick" };
+/**
+ * The season's first breach comes off a berm that has built all summer, with the slough high
+ * (8.9 to 10.4 ft at the peak in the record) and the fall fast. So before the season's first
+ * breach, a smaller fall counts once the slough has stood at level_ft or higher in the past
+ * window_h hours. On the 7 first-of-season breaches with 15-minute records it fired a median
+ * of 30 minutes after the peak, with no false triggers in any closed stretch before a season's
+ * first breach (2018-2025); without the level test, storms at lower levels set it off.
+ */
+export const FIRST_RULE = { drop_ft: 0.2, window_h: 2, avg_min: 15, rain_in: 0.5, rain_days: 3, level_ft: 8.5, rule: "first of season" };
 export function quickBreach(readings, rainByDate, afterMs = -Infinity, R = QUICK_RULE) {
   const M = 60000, H = 3600000;
   let rainOk = null, rainDay = null;
@@ -317,13 +326,13 @@ export function quickBreach(readings, rainByDate, afterMs = -Infinity, R = QUICK
     // the high of the past window_h hours, and when it was (the last high point)
     let peak = null;
     for (let j = avg.length - 1; j >= 0 && t - avg[j].t <= R.window_h * H; j--) if (!peak || avg[j].ft > peak.ft) peak = avg[j];
-    if (peak.t <= afterMs || peak.ft - avg.at(-1).ft < R.drop_ft) continue;
+    if (peak.t <= afterMs || peak.ft - avg.at(-1).ft < R.drop_ft || (R.level_ft != null && peak.ft < R.level_ft)) continue;
     const day = pacificDay(t);
     if (day !== rainDay) {
       rainDay = day; rainOk = 0;
       for (let k = 0; k < R.rain_days; k++) rainOk += rainByDate?.[pacificDay(t - k * 86400000)] ?? 0;
     }
-    if (rainOk >= R.rain_in) return { t: peak.t, detected: t, peak_ft: peak.ft, now_ft: avg.at(-1).ft, rule: "quick" };
+    if (rainOk >= R.rain_in) return { t: peak.t, detected: t, peak_ft: peak.ft, now_ft: avg.at(-1).ft, rule: R.rule ?? "quick" };
   }
   return null;
 }

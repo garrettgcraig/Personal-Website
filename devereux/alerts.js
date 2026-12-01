@@ -84,16 +84,18 @@ function emailDetails(status, lv, phrase, ft) {
 }
 
 // ------------------------------------------------------------- breach detected
-import { detectMouthEvents, quickBreach, rollingHourly } from "./model.js";
+import { FIRST_RULE, detectMouthEvents, quickBreach, rollingHourly } from "./model.js";
 
 /**
  * The first breach the rules find in the sensor's recent 5-minute readings, starting from a
  * closed mouth: the quick rule on 15-minute averages, or the hourly rule on hour-long averages
- * (for slow breaches), whichever saw it first. rainByDate: measured rain {date: in};
+ * (for slow breaches), whichever saw it first. Before the season's first breach
+ * (firstOfSeason), FIRST_RULE's smaller fall counts too. rainByDate: measured rain {date: in};
  * afterMs: ignore openings at or before this time. Returns {t, detected, peak_ft, now_ft, rule} or null.
  */
-export function latestOpening(readings, rainByDate, afterMs = 0) {
-  const quick = quickBreach(readings, rainByDate, afterMs);
+export function latestOpening(readings, rainByDate, afterMs = 0, firstOfSeason = false) {
+  const qs = [quickBreach(readings, rainByDate, afterMs), firstOfSeason ? quickBreach(readings, rainByDate, afterMs, FIRST_RULE) : null].filter(Boolean);
+  const quick = qs.sort((a, b) => a.detected - b.detected)[0] ?? null;
   const hourly = rollingHourly(readings);
   const ev = detectMouthEvents(hourly, "closed", rainByDate).find((e) => e.state === "open" && e.t > afterMs);
   // a rolling hourly point is stamped at its window's start; it is known an hour later

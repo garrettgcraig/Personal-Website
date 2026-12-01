@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
+import { FIRST_RULE, addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -452,7 +452,10 @@ export async function buildStatus(now = new Date()) {
     // the quick rule on the newest 5-minute readings catches a breach sooner than hourly averages
     const lastEv = events.at(-1);
     if (state === "closed" && live5.length) {
-      const q = quickBreach(live5, measured, Math.max(lastEv.time ? Date.parse(lastEv.time) : 0, Date.parse(`${lastEv.date}T00:00:00-08:00`)));
+      const after = Math.max(lastEv.time ? Date.parse(lastEv.time) : 0, Date.parse(`${lastEv.date}T00:00:00-08:00`));
+      const first = !events.some((e) => e.state === "open" && e.date >= wyStart(today));
+      const q = [quickBreach(live5, measured, after), first ? quickBreach(live5, measured, after, FIRST_RULE) : null]
+        .filter(Boolean).sort((a, b) => a.detected - b.detected)[0];
       const date = q && pacificDate(q.t);
       if (q && date >= lastLogged.date) events.push({ date, state: "open", source: "live water-level sensor", time: new Date(q.t).toISOString(), detected_at: new Date(q.detected).toISOString() });
     }
@@ -574,6 +577,8 @@ export async function buildStatus(now = new Date()) {
     mouth: last ? {
       state: last.state, since: last.date, days: daysSince(last.date, today), source: last.source,
       ...(last.time ? { time: last.time, detected_at: last.detected_at } : {}),
+      // no breach yet this water year: the season's first breach rule applies
+      first_of_season: last.state === "closed" && !events.some((e) => e.state === "open" && e.date >= wyStart(today)),
       recent_events: events.slice(-6).reverse(),
     } : null,
     stage: latest ? {

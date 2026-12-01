@@ -15,7 +15,7 @@ export default async () => {
   const d = decideAlert(prev, status, now);
   let result = null;
   if (d.send) result = await broadcast(d.alert);
-  const mouth = status.mouth ? { state: status.mouth.state, since: status.mouth.since, rain: measuredFromStatus(status) } : null;
+  const mouth = status.mouth ? { state: status.mouth.state, since: status.mouth.since, first_of_season: Boolean(status.mouth.first_of_season), rain: measuredFromStatus(status) } : null;
   await s.setJSON("state", { ...d.state, mouth, checked: now, last_peak: status.peak ? { date: status.peak.date, p: status.peak.p } : null, ...(result ? { last_send: { at: now, result } } : {}) });
 
   // breach detected by the status's own reading of the live sensor
