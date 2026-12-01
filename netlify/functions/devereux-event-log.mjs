@@ -1,7 +1,8 @@
 // Scheduled every 5 minutes (production deploys only): keep a permanent record of the slough's
 // 5-minute water levels, one blob per Pacific day, so a storm can be replayed later exactly as the
-// sensor reported it; each run re-reads the last 2 days, so a missed run leaves no gap (LI-COR's own archive can be revised or aged out). Once a day it also copies
-// the radar (MRMS) rain record, which the live store keeps only 35 days.
+// sensor reported it (LI-COR's own archive can be revised or aged out). Each run re-reads the last
+// 2 days, so a missed run leaves no gap. Once a day it also copies the radar (MRMS) rain record,
+// which the live store keeps only 35 days.
 //
 //   event-log/level5/<YYYY-MM-DD>   { readings: [[epoch ms, ft], ...], updated_at }
 //   event-log/mrms/<YYYY-MM-DD>     the mrms-hourly record as it stood that day
