@@ -2,6 +2,7 @@
 // netlify/functions/devereux-api.mjs) and draws everything with inline SVG.
 
 import { breachWindow } from "./model.js";
+import { stageRowsToShown, eventsToShown } from "./datum.js";
 import { esc, tz, day, COLORS, css, OBS, PRED, chart, legend, dayNum, everyN, dayTicks, shortDay, fullW, wide } from "./shared.js";
 
 const app = document.getElementById("app");
@@ -689,7 +690,7 @@ function render(s) {
     <div id="level-chart">${levelChart}</div>
     <p class="note" id="live-note">${liveNote(s)}</p>
     ${s.stage?.series?.length ? `<p class="after">${levelSummary(s)}</p>` : ""}
-    <p class="note" style="margin-top:var(--space-3)">Daily means from CCBER's water-level loggers (2018 to 2025) and the UC Davis / State Parks live sensor (2025 on), re-leveled to the weekly staff gauge at Venoco Bridge. From the latest reading on, the level rolls forward with a rain-driven water balance, using observed rain up to today and forecast rain after. The forecast range covers half to 1.5 times the forecast rain plus the model's typical error. The pale band spans the levels where berms closed for months have breached (${BLV ? `${BLV.mature_min_ft.toFixed(1)} to ${BLV.mature_max_ft.toFixed(1)} ft, ${BLV.mature_n} breaches since 2019` : "past breaches"}); the dashed line is the estimate for the current closure, lower while the berm is young. Feet, NAVD88.</p>
+    <p class="note" style="margin-top:var(--space-3)">Daily means from CCBER's water-level loggers (2018 to 2025) and the UC Davis / State Parks live sensor (2025 on), put on one datum with the weekly staff gauge at Venoco Bridge and shown as the UC Davis sensor reports them. From the latest reading on, the level rolls forward with a rain-driven water balance, using observed rain up to today and forecast rain after. The forecast range covers half to 1.5 times the forecast rain plus the model's typical error. The pale band spans the levels where berms closed for months have breached (${BLV ? `${BLV.mature_min_ft.toFixed(1)} to ${BLV.mature_max_ft.toFixed(1)} ft, ${BLV.mature_n} breaches since 2019` : "past breaches"}); the dashed line is the estimate for the current closure, lower while the berm is young. Feet, NAVD88, matching the UC Davis sensor's own chart.</p>
   </section>
 
   <section class="block" id="watch">
@@ -905,8 +906,8 @@ async function load() {
   try {
     const [r, h] = await Promise.all([fetch("/devereux/api/status"), fetch("stage-history.json").catch(() => null)]);
     if (!r.ok) throw new Error(r.status);
-    if (h?.ok) HISTORY = await h.json();
-    if (!EVENTS) EVENTS = await fetch("events.json").then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    if (h?.ok) { HISTORY = await h.json(); if (HISTORY?.stage) HISTORY.stage = stageRowsToShown(HISTORY.stage); }
+    if (!EVENTS) EVENTS = await fetch("events.json").then((x) => (x.ok ? x.json() : null)).then(eventsToShown).catch(() => null);
     const s = await r.json();
     // keep the newer of the status's latest reading and the last live poll
     if (LIVE.length && s.stage && LIVE.at(-1).t > (s.stage.sensor_now?.t ?? 0)) s.stage.sensor_now = LIVE.at(-1);

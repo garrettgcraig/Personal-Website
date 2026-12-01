@@ -3,6 +3,7 @@
 // (Parts 4, 5 and 7: measured-level days, the catch-every-breach search, the model in use).
 
 import { legend } from "../shared.js";
+import { SHOW_FT } from "../datum.js"; // levels shown as the UC Davis sensor reports them; the fit uses the staff-gauge datum
 
 const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -53,7 +54,7 @@ function render(R) {
 
   // --- response curves: score vs slough level, young and mature berm, two rain days
   const curves = [[11, 0.5, "#3F86C8", "6 4"], [11, 1.5, "#8E62C9", "6 4"], [300, 0.5, "#D9A23A", ""], [300, 1.5, "#C2553A", ""]].map(([dc, rain, col, dash]) => {
-    const pts = []; for (let st = 4; st <= 11.001; st += 0.05) pts.push([st, score(st, dc, rain)]);
+    const pts = []; for (let st = 4 - SHOW_FT; st <= 11.001 - SHOW_FT; st += 0.05) pts.push([st + SHOW_FT, score(st, dc, rain)]);
     return { dc, rain, col, dash, pts };
   });
   const respChart = plot({
@@ -64,7 +65,7 @@ function render(R) {
 
   // --- held-out score through time, with breaches
   const H = R.heldout.map(([d, p]) => [dnum(d), p]);
-  const bset = R.breaches.map((b) => ({ ...b, x: dnum(b.date) }));
+  const bset = R.breaches.map((b) => ({ ...b, stage: b.stage + SHOW_FT, x: dnum(b.date) }));
   const xa = H.length ? H[0][0] : 0, xb = H.length ? H.at(-1)[0] : 1;
   const years = []; for (let y = 2019; y <= 2026; y++) years.push(Date.UTC(y, 0, 1) / 86400000);
   const timeChart = !H.length ? "" : plot({
@@ -91,7 +92,7 @@ function render(R) {
   const weakest = bset.reduce((m, b) => (b.p < m.p ? b : m));
 
   // --- slough rise per storm: observed vs fitted
-  const S = R.rise.storms;
+  const S = R.rise.storms.map((s) => ({ ...s, stage0: Math.round((s.stage0 + SHOW_FT) * 100) / 100 }));
   const rmax = Math.ceil(Math.max(...S.map((s) => Math.max(s.rise, s.fit))) * 2) / 2;
   const riseChart = plot({
     width: half(), height: 280, x: [0, rmax], y: [0, rmax], xTicks: [0, 1, 2, 3, 4].filter((v) => v <= rmax), yTicks: [0, 1, 2, 3, 4].filter((v) => v <= rmax),
