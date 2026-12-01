@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, FIRST_RULE, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
+import { bestScore, breachHours, breachHoursNow, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, FIRST_RULE, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
 import { copDailyRain, dayHourKeys, parseCsv, rainSoFar, restOfToday, parseUscrnHourly } from "../netlify/functions/devereux-api.mjs";
 import { mrmsLocal, mrmsUrl, pngPixel } from "../netlify/lib/devereux-mrms.mjs";
 import { deflateSync } from "node:zlib";
@@ -383,4 +383,44 @@ test("first-of-season rule: a 0.2 ft fall counts only with the slough high", () 
   assert.equal(q.rule, "first of season");
   assert.ok(q.detected - q.t <= 30 * 60000);
   assert.equal(quickBreach(fall(7.0), wet, -Infinity, FIRST_RULE), null, "not at a low level");
+});
+
+test("breach hours: a window that passed with the mouth closed is dropped and the timing reruns", () => {
+  const h = (k, v) => [k, v];
+  const hourly = [
+    h("2026-11-30T18:00", 0.1), h("2026-11-30T19:00", 0.3), h("2026-11-30T20:00", 0.5), h("2026-11-30T21:00", 0.2),
+    // the same storm's tail, then a later storm in the forecast
+    h("2026-12-01T03:00", 0.05), h("2026-12-01T05:00", 0.12), h("2026-12-01T06:00", 0.04),
+    h("2026-12-01T15:00", 0.2), h("2026-12-01T16:00", 0.4),
+  ];
+  // before the window closes nothing changes
+  const before = breachHoursNow(hourly, "2026-11-30T23:30");
+  assert.equal(before.missed.length, 0);
+  assert.deepEqual(before.storms, breachHours(hourly));
+  assert.equal(before.storms[0].predicted, "2026-11-30T22:00");
+  // after it closes: the miss is reported, the tail is timed on its own, and only the rain
+  // after the missed window counts on Dec 1
+  const now = breachHoursNow(hourly, "2026-12-01T03:34");
+  assert.equal(now.missed.length, 1);
+  assert.equal(now.missed[0].finish, "2026-12-01T01:00");
+  assert.equal(now.storms[0].peak, "2026-12-01T05:00");
+  assert.equal(now.storms[0].predicted, "2026-12-01T07:00");
+  assert.ok(now.storms.every((st) => st.finish > "2026-12-01T03:34"));
+  assert.equal(Math.round(now.rainAfter("2026-12-01") * 100) / 100, 0.81);
+  assert.equal(Math.round(before.rainAfter("2026-12-01") * 100) / 100, 0.81);
+  // once the tail's window has passed too, only the later storm is left
+  const late = breachHoursNow(hourly, "2026-12-01T10:30");
+  assert.equal(late.missed.length, 2);
+  assert.equal(late.storms.length, 1);
+  assert.equal(late.storms[0].peak, "2026-12-01T16:00");
+  assert.equal(Math.round(late.rainAfter("2026-12-01") * 100) / 100, 0.6);
+});
+
+test("forecast: scoreRain rescores a day on the rain still to come and leaves its level alone", () => {
+  const rain = dateRange("2026-11-01", "2026-12-05").map((date) => ({ date, rain_in: date === "2026-12-01" ? 1.5 : 0 }));
+  const args = { rain, today: "2026-12-01", closedSince: "2026-11-01", stage0: { date: "2026-11-30", ft: 8 }, params: live, showFrom: "2026-12-01" };
+  const full = forecast(args).find((r) => r.date === "2026-12-01");
+  const left = forecast({ ...args, scoreRain: { "2026-12-01": 0.1 } }).find((r) => r.date === "2026-12-01");
+  assert.ok(left.p < full.p);
+  assert.equal(left.stage_ft, full.stage_ft);
 });

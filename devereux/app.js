@@ -497,6 +497,10 @@ function render(s) {
   let windowLine = "";
   if (win?.state === "within") windowLine = `The slough is already at <span class="num">${win.cur.toFixed(2)}&nbsp;ft</span>, within the range where past breaches happened. A breach could come at any time.`;
   else if (win?.state === "rising") windowLine = `Rising <span class="num">${win.slope.toFixed(2)}&nbsp;ft</span> an hour. At that rate it reaches breach levels (${lvLo.toFixed(1)} to ${lvHi.toFixed(1)} ft) between <strong>${when(win.start)}</strong> and <strong>${when(win.end)}</strong>. More rain would bring that sooner.`;
+  // the storm's most likely breach hours passed with the mouth still closed (the API rescored
+  // today on the rain still to come and reran the timing)
+  const miss = open ? null : (s.outlook || []).find((r) => r.date === s.today && r.missed_window)?.missed_window;
+  if (miss) windowLine += `${windowLine ? " " : ""}The most likely breach hours for the last storm (${windowText(miss)}) passed with the mouth still closed, so today's outlook now counts only the rain still to come.`;
   let lead = "";
   if (s.mouth) {
     lead = `The mouth has been ${open ? "open" : "closed"} since ${day(s.mouth.since, { month: "long", day: "numeric", year: "numeric" })} (${s.mouth.days} days).`;

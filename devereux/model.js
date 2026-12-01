@@ -130,7 +130,7 @@ export function bestScore(x, B) {
   return sigmoid(z);
 }
 
-export function forecast({ rain, today, closedSince, stage0, params, showFrom, crestFloor = null, levelHistory = [] }) {
+export function forecast({ rain, today, closedSince, stage0, params, showFrom, crestFloor = null, levelHistory = [], scoreRain = {} }) {
   const P = rain.map((r) => r.rain_in ?? 0);
   const dates = rain.map((r) => r.date);
   const decay = params.api_decay;
@@ -172,7 +172,10 @@ export function forecast({ rain, today, closedSince, stage0, params, showFrom, c
   dates.forEach((d, n) => {
     if (d < (showFrom || today)) return;
     const dc = daysBetween(closedSince, d) + 1; // berm age at start of day, as in training
-    const x = { rain_in: P[n], rain_3d: rain3[n], api: api[n], log_dc: Math.log(Math.max(dc, 1)), rain_wy: rainWy[n] };
+    // scoreRain[d]: the day's rain still able to push, after a storm's breach window closed
+    // without a breach (breachHoursNow); the level and later days keep the full rain
+    const rIn = scoreRain[d] ?? P[n];
+    const x = { rain_in: rIn, rain_3d: rain3[n], api: api[n], log_dc: Math.log(Math.max(dc, 1)), rain_wy: rainWy[n] };
     const z = L.intercept + L.features.reduce((a, f, k) => a + (L.coef[k] * (x[f] - L.mean[k])) / L.scale[k], 0);
     const pRain = sigmoid(z);
     // One hazard: how far the slough sits below the berm crest, plus the day's rain.
@@ -189,8 +192,8 @@ export function forecast({ rain, today, closedSince, stage0, params, showFrom, c
     const maxlvl = margin == null ? null : Number.isFinite(maxBefore[n]) ? maxBefore[n] : sStage[n];
     const marginMax = margin == null ? null : sStage[n] - maxlvl;
     const p = margin == null ? pRain
-      : B ? bestScore({ rain_in: P[n], rain_prev: P[n - 1] || 0, rain_wy: rainWy[n], log_dc: Math.log(Math.max(dc, 1)), maxlvl, margin, margin_max: marginMax }, B)
-      : sigmoid(U.b0 + U.b_margin * margin + U.b_rain * P[n] + U.b_rain3 * rain3[n] + U.b_api * api[n]);
+      : B ? bestScore({ rain_in: rIn, rain_prev: P[n - 1] || 0, rain_wy: rainWy[n], log_dc: Math.log(Math.max(dc, 1)), maxlvl, margin, margin_max: marginMax }, B)
+      : sigmoid(U.b0 + U.b_margin * margin + U.b_rain * rIn + U.b_rain3 * rain3[n] + U.b_api * api[n]);
     const level = levelOf(p, params.levels);
     out.push({
       date: d,
@@ -279,7 +282,37 @@ export function breachHours(hourly, R = BREACH_HOUR) {
   });
 }
 
-const pacificDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
+/**
+ * Breach hours as of now. A storm whose window has closed with the mouth still shut is a miss:
+ * the storm's push came and went without opening the berm. Its window is dropped and timing
+ * is rerun on the rain that falls after it (the rest of that storm, then any later storms),
+ * repeating until every window shown ends after now. Rain before a missed window has already
+ * reached the slough, so `rainAfter(date)` gives the rain that can still push on a day: rain in
+ * the hours after the day's last missed window (all of the day's rain if none was missed).
+ *  hourly: as breachHours; nowKey: local "YYYY-MM-DDTHH:MM" clock time now.
+ * Returns {storms, missed, rainAfter}.
+ */
+export function breachHoursNow(hourly, nowKey, R = BREACH_HOUR) {
+  const missed = [];
+  let hrs = hourly, storms = breachHours(hrs, R);
+  for (let k = 0; k < 50; k++) {
+    const miss = storms.filter((st) => st.finish <= nowKey).at(-1);
+    if (!miss) break;
+    missed.push(...storms.filter((st) => st.finish <= miss.finish));
+    hrs = hrs.filter(([key]) => key > miss.finish);
+    storms = breachHours(hrs, R);
+  }
+  const rainAfter = (date) => {
+    const cut = missed.filter((st) => st.finish.slice(0, 10) === date).at(-1)?.finish;
+    // hour-ending keys: date's hours run T01:00 .. next day's T00:00
+    const next = addDays(date, 1);
+    return hourly.filter(([key]) => key > `${date}T00:00` && key <= `${next}T00:00` && (!cut || key > cut))
+      .reduce((a, [, v]) => a + (v || 0), 0);
+  };
+  return { storms, missed, rainAfter };
+}
+
+const pacificDay = (ms) =>new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
 
 /**
  * Breach rule for a storm (tested on the 17 breaches in the hourly level record, 2018-2026):

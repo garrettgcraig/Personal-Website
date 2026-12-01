@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { FIRST_RULE, addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
+import { FIRST_RULE, addDays, breachHoursNow, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -337,6 +337,10 @@ export function restOfToday(t, today, hourly) {
   return { rain_in: hourly ? rain : 0, frac: (24 - h) / 24 };
 }
 
+// Pacific wall-clock time "YYYY-MM-DDTHH:MM", comparable with the breach-hour keys
+export const localClock = (ms) => new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+  .format(new Date(ms)).replace(" ", "T");
+
 const pacificDate = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
 
 // ---------------------------------------------------------------- assembly
@@ -529,7 +533,19 @@ export async function buildStatus(now = new Date()) {
     if (om?.hourly) for (const [k, v] of Object.entries(om.hourly)) hr.set(k, v);
     // radar estimate first, so the gauge's own hours replace it
     for (const src of [mrms.hourly, crn?.hourly]) if (src) for (const [k, v] of Object.entries(src)) if (k >= `${addDays(today, -3)}T00:00`) hr.set(k, v);
-    const storms = breachHours([...hr].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    // A window that has closed with the mouth still shut is a miss: drop it, rerun the timing on
+    // the rain after it, and rescore today on only the rain that can still push (breachHoursNow).
+    const { storms, missed, rainAfter } = breachHoursNow([...hr].sort((a, b) => (a[0] < b[0] ? -1 : 1)), localClock(now.getTime()));
+    const missToday = missed.filter((st) => st.finish.slice(0, 10) === today).at(-1);
+    if (missToday) {
+      const left = Math.round(rainAfter(today) * 100) / 100;
+      const re = forecast({ rain, today, closedSince: last.date, stage0, params, crestFloor, levelHistory, showFrom: today, scoreRain: { [today]: left } })
+        .find((r) => r.date === today);
+      outlook = outlook.map((r) => (r.date !== today || !re ? r : {
+        ...r, p: Math.min(r.p, re.p), level: re.p < r.p ? re.level : r.level, alert: re.p < r.p ? re.alert : r.alert,
+        p_before_miss: r.p, missed_window: missToday, rain_after_miss_in: left,
+      }));
+    }
     outlook = outlook.map((r) => {
       if (r.date < today || !["warning", "likely"].includes(r.level)) return r;
       const onDay = storms.filter((st) => st.predicted.slice(0, 10) === r.date);
