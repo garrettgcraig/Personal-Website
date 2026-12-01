@@ -151,13 +151,26 @@ function levelChartSvg(s, range) {
   ys.push(...tide.ys);
   const yMin = Math.floor(Math.min(...ys, 4) - 0.3), yMax = Math.ceil(Math.max(...ys, 8) + 0.3);
   const breaches = (EVENTS ? EVENTS.events.filter((e) => e.type === "breach").map((e) => e.start.slice(0, 10)) : HISTORY?.breaches || []).map(dayNum).filter(vis);
-  const mid = series.map((r) => ({ x: dayNum(r.date), y: r.ft, phase: r.phase }));
+  // The forecast starts from the newest sensor reading. Today's forecast value is the level
+  // by the end of today (a mid-day reading rolls on to day's end), so it sits at midnight.
+  const fcX = (r) => (r.date === s.today && r.phase === "forecast" ? dayNum(r.date) + 0.5 : dayNum(r.date));
+  const joinLive = latest && s.mouth?.state !== "open";
+  const fcRows = series.filter((r) => !joinLive || r.phase !== "forecast" || fcX(r) > latest.x + 0.01);
+  const mid = fcRows.map((r) => ({ x: fcX(r), y: r.ft, phase: r.phase }));
+  if (joinLive) {
+    const k = mid.findIndex((p) => p.phase === "forecast");
+    if (k >= 0) mid.splice(k, 0, { x: latest.x, y: latest.y, phase: "join" });
+  }
+  const bandPts = [...(joinLive ? [{ x: latest.x, lo: latest.y, hi: latest.y }] : []),
+    ...fcRows.filter((r) => !joinLive || fcX(r) > latest.x).map((r) => ({ x: fcX(r), lo: r.lo, hi: r.hi }))];
+  // "now" is the current time, on the same Pacific-standard-time axis as the sensor readings
+  const nowT = toX(Date.now());
   const span = end - start;
   return chart({
     width: fullW(), height: wide() ? 340 : 260, xMin: start, xMax: end, yMin, yMax, yFmt: (v) => v.toFixed(0), yLabel: "water level, ft NAVD88",
     series: [
       ...tide.series,
-      { type: "band", color: css("--color-accent"), opacity: 0.18, points: series.map((r) => ({ x: dayNum(r.date), lo: r.lo, hi: r.hi })) },
+      { type: "band", color: css("--color-accent"), opacity: 0.18, points: bandPts },
       // daily means stop at the day the hourly sensor line starts, so the two never overlap,
       // and the last daily mean joins the first hourly reading so no stretch is left blank
       { type: "line", color: css("--color-text"), width: span > 400 ? 1 : 1.6, gap: 2, opacity: 0.85, points: span > 400 || !subPts.length
@@ -166,8 +179,8 @@ function levelChartSvg(s, range) {
       // observed range of past mature-berm breach peaks, across the whole chart
       ...(BLV ? [{ type: "band", color: COLORS.clay, opacity: 0.12, points: [{ x: start, lo: BLV.mature_min_ft, hi: BLV.mature_max_ft }, { x: end, lo: BLV.mature_min_ft, hi: BLV.mature_max_ft }] }] : []),
       { type: "line", color: COLORS.clay, width: 1.8, dash: "5 4", points: series.map((r) => ({ x: dayNum(r.date), y: s.mouth?.state === "open" ? null : r.breach_level_ft })) },
-      { type: "line", color: css("--color-accent"), width: 2.5, points: mid.filter((p) => p.phase !== "forecast") },
-      { type: "line", color: css("--color-accent"), width: 2.5, dash: "6 4", points: mid.filter((p, i) => p.phase === "forecast" || (mid[i + 1] && mid[i + 1].phase === "forecast")) },
+      { type: "line", color: css("--color-accent"), width: 2.5, points: mid.filter((p) => p.phase !== "forecast" && p.phase !== "join") },
+      { type: "line", color: css("--color-accent"), width: 2.5, dash: "6 4", points: mid.filter((p, i) => p.phase === "forecast" || p.phase === "join" || (mid[i + 1] && mid[i + 1].phase === "forecast")) },
       { type: "dots", color: COLORS.ochre, r: span > 400 ? 2.2 : 3.8, points: dots },
       ...(span <= 400 ? [{ type: "line", color: css("--color-text"), width: span > 120 ? 1 : 1.3, opacity: 0.85, gap: 0.25, points: subPts }] : []),
       ...(latest ? [{ type: "dots", color: css("--color-accent"), r: 4.5, points: [{ x: latest.x, y: latest.y, title: `latest reading ${latest.y.toFixed(2)} ft` }] }] : []),
@@ -182,7 +195,7 @@ function levelChartSvg(s, range) {
     })() : undefined,
     xTicks: span <= 31 ? dayTicks(start, end, span <= 20 ? 2 : 4) : span <= 120 ? dayTicks(start, end, 14) : span <= 400 ? monthTicks(start, end, 2) : monthTicks(start, end, 12),
     xFmt: (x) => span <= 400 ? shortDay(x) : String(new Date(x * 86400000).getUTCFullYear()),
-    now: nowX >= start && nowX <= end ? nowX : null,
+    now: nowT >= start && nowT <= end ? nowT : null,
   });
 }
 
