@@ -10,6 +10,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import webpush from "web-push";
+import { topicsOf } from "../../devereux/alerts.js";
 
 export const SITE = "https://garrettgcraig.com";
 const env = (k) => (typeof Netlify !== "undefined" ? Netlify.env.get(k) : process.env[k]) || "";
@@ -69,15 +70,22 @@ export function unsubscribeUrl(sub) {
   return `${SITE}/devereux/api/alerts/email/unsubscribe?id=${sub.key.split(":")[1]}&token=${sub.token}`;
 }
 
-export async function sendConfirmEmail(email, key, token) {
+const TOPIC_TEXT = {
+  forecast: "the first time the 10-day Breach Watch outlook shows a Possible Breach or higher",
+  breach: "as soon as the live water level shows the mouth has breached",
+};
+export const topicText = (topics) => topics.map((k) => TOPIC_TEXT[k]).join(", and ");
+
+export async function sendConfirmEmail(email, key, token, topics = ["forecast"]) {
   const link = `${SITE}/devereux/api/alerts/email/confirm?id=${key.split(":")[1]}&token=${token}`;
+  const what = `Confirm that you want an email from the Devereux Slough Breach Watch ${topicText(topics)}.`;
   return resend({
     to: email,
     subject: "Confirm Devereux Slough breach alerts",
-    text: `Confirm that you want an email when the Devereux Slough Breach Watch reaches Watch, the level every recorded breach reached first:\n\n${link}\n\nIf you didn't ask for this, ignore this email and nothing will be sent.`,
-    html: shell(`<p>Confirm that you want an email when the Devereux Slough Breach Watch reaches Watch, the level every recorded breach reached first.</p>`
+    text: `${what}\n\n${link}\n\nIf you didn't ask for this, ignore this email and nothing will change.`,
+    html: shell(`<p>${esc(what)}</p>`
       + `<p><a href="${link}" style="background:#2D5A7B;color:#F6F6F2;padding:10px 18px;border-radius:999px;text-decoration:none;display:inline-block">Confirm alerts</a></p>`
-      + `<p style="color:#56606A">If you didn't ask for this, ignore this email and nothing will be sent.</p>`),
+      + `<p style="color:#56606A">If you didn't ask for this, ignore this email and nothing will change.</p>`),
   });
 }
 
@@ -100,7 +108,7 @@ export function alertEmailHtml(msg, unsub) {
     + `<h2 style="font-size:20px;margin:0 0 8px">${esc(msg.title)}</h2><p>${esc(e?.lead ?? msg.body)}</p>`
     + (e?.meaning ? `<p>${esc(e.meaning)}</p>` : "")
     + now + table
-    + `<p><a href="${msg.url}" style="color:#2D5A7B">See the full outlook</a> · <a href="${msg.url}history/" style="color:#2D5A7B">Past breaches</a></p>`
+    + `<p><a href="${msg.url}" style="color:#2D5A7B">${msg.kind === "breach" ? "See the live level" : "See the full outlook"}</a> · <a href="${msg.url}history/" style="color:#2D5A7B">Past breaches</a></p>`
     + `<p style="color:#56606A;font-size:13px"><a href="${unsub}" style="color:#56606A">Unsubscribe</a></p>`);
 }
 
@@ -120,18 +128,19 @@ export async function sendAlertEmail(sub, msg) {
   }
 }
 
-/** Send one message to every push subscriber and confirmed email subscriber. */
-export async function broadcast(msg) {
+/** Send one message to every push subscriber and confirmed email subscriber who picked its topic. */
+export async function broadcast(msg, topic = "forecast") {
+  const wants = (sub) => topicsOf(sub).includes(topic);
   const cfg = config();
   const result = { push: {}, email: {} };
   if (cfg.push.enabled) {
-    for (const sub of await listValues("push:")) {
+    for (const sub of (await listValues("push:")).filter(wants)) {
       const r = await sendPush(sub, msg);
       result.push[r] = (result.push[r] || 0) + 1;
     }
   }
   if (cfg.email.enabled) {
-    for (const sub of (await listValues("email:")).filter((s) => s.confirmed)) {
+    for (const sub of (await listValues("email:")).filter((s) => s.confirmed && wants(s))) {
       const r = await sendAlertEmail(sub, msg);
       result.email[r] = (result.email[r] || 0) + 1;
     }

@@ -323,3 +323,22 @@ test("same-day response: a storm's rise lands on the rain day, a small carryover
   assert.ok(rainDay > 0.4, `rain-day rise ${rainDay}`);
   assert.ok(next < rainDay * 0.25, `next-day gain ${next} vs ${rainDay}`);
 });
+
+test("live-sensor detector: storm rule catches a slower breach drop only after rain", () => {
+  const H = 3600000, t0 = Date.UTC(2026, 11, 1, 8); // midnight PST
+  const pts = [];
+  for (let h = 0; h < 30; h++) pts.push({ t: t0 + h * H, ft: 6.0 + Math.min(h, 24) * 0.02 }); // rising in the storm to 6.48
+  for (let k = 1; k <= 8; k++) pts.push({ t: t0 + (29 + k) * H, ft: 6.48 - k * 0.15 });       // falls 0.15 ft an hour
+  const wet = { "2026-11-30": 0.3, "2026-12-01": 0.6, "2026-12-02": 0 };
+  const ev = detectMouthEvents(pts, "closed", wet);
+  assert.equal(ev.length, 1);
+  assert.equal(ev[0].state, "open");
+  assert.equal(ev[0].t, t0 + 29 * H, "dated to the last high point");
+  assert.equal(ev[0].rule, "storm");
+  assert.ok(ev[0].detected - ev[0].t <= 5 * H);
+  // the same fall with no rain is left alone (the fast-drop rule needs 1.5 ft in 6 hours)
+  assert.deepEqual(detectMouthEvents(pts, "closed", { "2026-12-01": 0.1 }), []);
+  // a single low reading isn't enough
+  const blip = pts.slice(0, 30).concat([{ t: t0 + 30 * H, ft: 5.8 }, { t: t0 + 31 * H, ft: 6.47 }]);
+  assert.deepEqual(detectMouthEvents(blip, "closed", wet), []);
+});

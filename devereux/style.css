@@ -104,6 +104,8 @@ table.days tr.today td { font-weight: 600; }
 table.days td .sub { display: block; white-space: normal; font-size: .8em; font-weight: 400; line-height: 1.3; margin-top: 2px; }
 table.days td.lvl { text-align: left; } table.days th:last-child { text-align: left; }
 table.days .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em; vertical-align: .05em; }
+table.days td.tidal { color: #2F6F99; font-weight: 600; } body.dark-mode table.days td.tidal { color: #8EC3E6; }
+table.days .wave-ic svg { width: 1.05em; height: 1.05em; vertical-align: -0.2em; margin-right: .35em; }
 table.days td.likely { color: #3E7A3A; font-weight: 600; } body.dark-mode table.days td.likely { color: #8CCB86; }
 .table-scroll { overflow-x: auto; }
 
@@ -154,6 +156,11 @@ dialog.alerts-dialog::backdrop { background: rgba(10, 14, 18, 0.6); }
 .dlg-close { all: unset; cursor: pointer; font-size: 1.6rem; line-height: 1; color: var(--color-muted); padding: 0 4px; }
 .dlg-close:hover { color: var(--color-text); }
 /* alerts */
+.alert-topics { border: 0; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); }
+.alert-topics legend { font: 600 1.05rem var(--font-ui); padding: 0; margin-bottom: var(--space-2); }
+.alert-topics label { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font: 0.95rem/1.45 var(--font-ui); color: var(--color-muted); cursor: pointer; }
+.alert-topics label strong { color: var(--color-text); }
+.alert-topics input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--color-accent); }
 .alerts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6) clamp(24px, 4vw, 56px); margin-top: var(--space-4); }
 .alerts h3 { font-size: 1.05rem; margin-bottom: 4px; }
 .alerts form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--space-2); }

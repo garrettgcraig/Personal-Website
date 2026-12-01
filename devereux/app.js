@@ -391,7 +391,14 @@ function levelMeaning(b, rec) {
   const tail = fa ? `; it came up ${fa === 1 ? "once" : `${fa} times`} without a breach in ${rec?.seasons?.replace("-", " to ") ?? "eight seasons"}` : ", with no false alarms";
   return b.caught === n ? `Every recorded breach reached ${b.label} first${tail}.` : `${b.caught} of ${n} recorded breaches reached ${b.label}${tail}.`;
 }
-function dialSvg(p, off) {
+// Open mouth: the dial's face fades and a band of water with "Tidal" fills it.
+const TIDAL = "#3F86B5";
+const WAVES = (x0, x1, y, amp = 6, len = 28) => {
+  let d = `M${x0},${y}`;
+  for (let x = x0; x < x1; x += len) d += ` q${len / 4},${-amp} ${len / 2},0 t${len / 2},0`;
+  return d;
+};
+function dialSvg(p, off, tidal = false) {
   // band names sit outside the arc, so the needle can sweep across the colored face
   const cx = 190, cy = 168, R = 122, r = 50, n = BANDS.length;
   const pt = (rad, a) => [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
@@ -404,17 +411,30 @@ function dialSvg(p, off) {
   const b = off ? null : bandOf(p), i = b ? BANDS.indexOf(b) : -1;
   const a = mid(i);
   const [tx, ty] = pt(R - 10, a), [lx, ly] = pt(8, a + Math.PI / 2), [rx, ry] = pt(8, a - Math.PI / 2);
-  return `<svg class="dial" viewBox="40 22 300 176" role="img" aria-label="${off ? "Breach likelihood dial, off while the mouth is open" : `Breach likelihood: ${b.label}`}">
-    ${BANDS.map((bd, k) => `<path d="${wedge(k)}" fill="${bd.color}" opacity="${off ? 0.3 : k === i ? 1 : 0.72}" stroke="#2A2119" stroke-width="2"/>`).join("")}
+  return `<svg class="dial" viewBox="40 22 300 176" role="img" aria-label="${tidal ? "Breach dial: the mouth is open and the slough is tidal" : off ? "Breach likelihood dial, off" : `Breach likelihood: ${b.label}`}">
+    ${BANDS.map((bd, k) => `<path d="${wedge(k)}" fill="${bd.color}" opacity="${tidal ? 0.18 : off ? 0.3 : k === i ? 1 : 0.72}" stroke="#2A2119" stroke-width="2"/>`).join("")}
+    ${tidal ? `<defs><clipPath id="dial-face"><path d="M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy} Z"/></clipPath></defs>
+    <g clip-path="url(#dial-face)">
+      <path d="${WAVES(cx - R - 28, cx + R + 28, cy - 62, 7)} L${cx + R + 28},${cy + 2} L${cx - R - 28},${cy + 2} Z" fill="${TIDAL}" opacity="0.85"/>
+      <path d="${WAVES(cx - R - 14, cx + R + 28, cy - 40, 6)}" fill="none" stroke="#CFE6F3" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      <path d="${WAVES(cx - R - 28, cx + R + 28, cy - 18, 5)}" fill="none" stroke="#CFE6F3" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    </g>
+    <text x="${cx}" y="${cy - 78}" text-anchor="middle" fill="#F3EBDD" font-size="26" font-weight="700">Tidal</text>` : ""}
     ${BANDS.map((bd, k) => {
       // end slices: label centered under the slice's base; middle slices: centered just beyond the arc
       const end = k === 0 || k === n - 1;
       const [x, y] = end ? [cx + (k === 0 ? -1 : 1) * (R + r) / 2, cy + 21] : pt(R + 14, mid(k));
-      return `<text x="${x}" y="${end ? y : y + 1}" text-anchor="middle" fill="${k === i ? "#F3EBDD" : "#BFAE93"}" font-size="14" font-weight="${k === i ? 700 : 500}">${bd.label}</text>`;
+      return `<text x="${x}" y="${end ? y : y + 1}" text-anchor="middle" fill="${k === i ? "#F3EBDD" : tidal ? "#7D6E58" : "#BFAE93"}" font-size="14" font-weight="${k === i ? 700 : 500}">${bd.label}</text>`;
     }).join("")}
     ${off ? "" : `<path d="M${lx},${ly} L${tx},${ty} L${rx},${ry} Z" fill="#F3EBDD" stroke="#2A2119" stroke-width="1.5" stroke-linejoin="round"/>`}
-    <circle cx="${cx}" cy="${cy}" r="12" fill="#2A2119" stroke="#E0B656" stroke-width="2.5"/>
+    ${tidal ? "" : `<circle cx="${cx}" cy="${cy}" r="12" fill="#2A2119" stroke="#E0B656" stroke-width="2.5"/>`}
   </svg>`;
+}
+
+// When the mouth opened: the breach hour when the live sensor dated it, else the day
+function openedText(m) {
+  if (m?.time) return new Date(m.time).toLocaleString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return m?.since ? day(m.since, { month: "short", day: "numeric" }) : "";
 }
 
 // "Tue 2 to 6 AM" / "Tue 11 PM to Wed 3 AM" from a breach window's local hour keys
@@ -508,7 +528,8 @@ function render(s) {
   ];
 
   // --- outlook chart: today and the forecast days only (past days would be scored after the fact)
-  const pts = s.outlook.filter((r) => r.date >= s.today).map((r) => ({ x: dayNum(r.date), r }));
+  const pts = s.outlook.filter((r) => r.date >= s.today && !r.tidal).map((r) => ({ x: dayNum(r.date), r }));
+  const rainPts = s.outlook.filter((r) => r.date >= s.today).map((r) => ({ x: dayNum(r.date), r }));
   const probChart = chart({
     width: splitW(), height: 200, left: 70, yLabel: "level", yMin: 0, yMax: BANDS.length, yFmt: (v) => (v >= 1 ? BANDS[Math.round(v) - 1]?.label ?? "" : ""),
     series: [{
@@ -521,8 +542,8 @@ function render(s) {
   });
   const rainChart = chart({
     width: splitW(), height: 120, left: 70, yLabel: "rain, in", yMin: 0, yFmt: (v) => v.toFixed(1),
-    series: [{ type: "bar", points: pts.map(({ x, r }) => ({ x, y: r.rain_in ?? 0, color: r.observed ? OBS() : PRED(), title: `${day(r.date)}: ${(r.rain_in ?? 0).toFixed(2)} in (${r.rain_src})` })) }],
-    xTicks: everyN(pts.map((p) => p.x), 3), xFmt: (x) => day(new Date(x * 86400000).toISOString().slice(0, 10), { month: "short", day: "numeric" }),
+    series: [{ type: "bar", points: rainPts.map(({ x, r }) => ({ x, y: r.rain_in ?? 0, color: r.observed ? OBS() : PRED(), title: `${day(r.date)}: ${(r.rain_in ?? 0).toFixed(2)} in (${r.rain_src ?? r.so_far_src ?? "forecast"})` })) }],
+    xTicks: everyN(rainPts.map((p) => p.x), 3), xFmt: (x) => day(new Date(x * 86400000).toISOString().slice(0, 10), { month: "short", day: "numeric" }),
   });
 
   const lastDay = s.stage?.series?.length ? s.stage.series.at(-1).date : s.today;
@@ -612,9 +633,9 @@ function render(s) {
     <div class="sign">
       <figure class="crow"><img src="media/crow/devereux-crow.webp" width="560" height="521" alt="The Devereux Crow, a cartoon crow with binoculars, a field bag, a map, and a surfboard, waving in front of the slough." /><figcaption>Devereux Crow wants you to know...</figcaption></figure>
       <div class="sign-dial">
-        <p class="sign-title">${!open && peak && band48 ? `<strong class="sign-level">${SIGN[band48.key][0]}</strong> ${SIGN[band48.key][1]}` : "Breach likelihood"}</p>
-        <p class="sign-sub">${open ? "Mouth open" : "in the next 48 hours"}</p>
-        ${dialSvg(p48, open || !peak)}
+        <p class="sign-title">${open ? `<strong class="sign-level">Breached!</strong> Slough is tidal` : peak && band48 ? `<strong class="sign-level">${SIGN[band48.key][0]}</strong> ${SIGN[band48.key][1]}` : "Breach likelihood"}</p>
+        <p class="sign-sub">${open ? `Mouth open since ${openedText(s.mouth)}` : "in the next 48 hours"}</p>
+        ${dialSvg(p48, open || !peak, open)}
         <p class="sign-read">${open ? "The slough is tidal. The watch starts again when the berm closes."
           : !peak ? "No outlook right now."
           : (bandOf(peak.p).key === "low" ? "Next 10 days: no chance of breach." + (reachHi && !heavyUp ? ` Only rain well above the forecast would bring the slough up to the breach level, around ${day(reachHi.date).replace(/ /g, "\u00a0")}.` : "") : `Next 10 days peak: <strong>${bandOf(peak.p).label}</strong>, ${day(peak.date).replace(/ /g, "\u00a0")}.`)
@@ -656,7 +677,19 @@ function render(s) {
 
   <section class="block" id="watch">
     <h2>Breach Watch</h2>
-    ${open ? "" : `
+    ${open ? `
+    <p class="intro" style="margin-top:var(--space-8)">The mouth is open${s.mouth?.source === "live water-level sensor" ? `: the live water level started dropping sharply at ${openedText(s.mouth)}, the sign of a breach` : ""}. While it's open the slough rises and falls with the tide, so there is nothing to forecast. Every day stays tidal until waves rebuild the berm and the tide stops reaching the slough (the live sensor shows that as two days with almost no tidal swing). Then the Breach Watch starts again.</p>
+    <div class="split">
+      <div>
+        <h3 style="margin:var(--space-6) 0 0">Rain, inches per day</h3>
+        ${legend([[PRED(), s.forecast?.source === "NOAA GEFS ensemble mean" ? "forecast (NOAA GEFS, corrected to the gauge)" : "forecast (Open-Meteo, backup)", "bar"]])}
+        ${rainChart}
+      </div>
+      <div class="table-scroll"><table class="days">
+        <thead><tr><th>Day</th><th>Rain, in</th><th>Level</th></tr></thead>
+        <tbody>${ahead.map((r) => `<tr class="${r.date === s.today ? "today" : ""}"><td>${r.date === s.today ? "Today" : day(r.date)}</td><td>${rainCell(r)}</td><td class="lvl tidal"><span class="wave-ic" aria-hidden="true">${ICON_WAVE}</span>Tidal</td></tr>`).join("")}</tbody>
+      </table></div>
+    </div>` : `
     <p class="intro" style="margin-top:var(--space-8)">Each day's level comes from rain that day, rain so far this season, how long the berm has been building since the mouth closed, and the highest the slough has stood since then. The slough rises within hours of heavy rain and levels off about 6 to 8 hours after the rain stops, so a storm's rain day scores highest. On Likely and Imminent days the table also gives the most likely breach hours, a rough guide: past breaches came about 3 hours after the storm's heaviest hour of rain, so the window runs from 1 to 6 hours after that hour.</p>
     <div class="split">
       <div>
@@ -746,12 +779,20 @@ async function initAlerts() {
   if (!cfg.push?.enabled && !cfg.email?.enabled) return; // nothing set up yet
   card.hidden = false;
   document.getElementById("alerts-off").hidden = true;
+  const topicBox = document.getElementById("alert-topics");
+  topicBox.hidden = false;
+  const boxes = [...topicBox.querySelectorAll("input[name=topic]")];
+  const topics = () => boxes.filter((b) => b.checked).map((b) => b.value);
+  const setTopics = (t) => boxes.forEach((b) => { b.checked = t.includes(b.value); });
 
   // banner after confirming/unsubscribing by email link
   const q = new URLSearchParams(location.search).get("alerts");
   const emailNote = document.getElementById("email-note");
   if (q) {
-    emailNote.textContent = { confirmed: "You're signed up. You'll get an email when the Breach Watch reaches Possible.", unsubscribed: "You're unsubscribed. No more emails.", invalid: "That link didn't work. Try signing up again." }[q] || "";
+    const picked = q.startsWith("confirmed") ? (q.split("-").slice(1).length ? q.split("-").slice(1) : ["forecast"]) : [];
+    const what = [picked.includes("forecast") && "when the Breach Watch first reaches Possible", picked.includes("breach") && "as soon as it breaches"].filter(Boolean).join(" and ");
+    emailNote.textContent = q.startsWith("confirmed") ? `You're signed up. You'll get an email ${what}.`
+      : { unsubscribed: "You're unsubscribed. No more emails.", invalid: "That link didn't work. Try signing up again." }[q] || "";
     emailNote.className = `note ${q === "invalid" ? "err" : "ok"}`;
   }
 
@@ -762,8 +803,9 @@ async function initAlerts() {
     e.preventDefault();
     const fd = new FormData(form);
     const btn = form.querySelector("button");
+    if (!topics().length) { emailNote.textContent = "Pick at least one kind of alert above."; emailNote.className = "note err"; return; }
     btn.disabled = true;
-    const r = await post("email", { email: fd.get("email"), website: fd.get("website") });
+    const r = await post("email", { email: fd.get("email"), website: fd.get("website"), topics: topics() });
     btn.disabled = false;
     emailNote.textContent = r.ok ? "Check your inbox for a confirmation link." : r.error || "Something went wrong. Try again.";
     emailNote.className = `note ${r.ok ? "ok" : "err"}`;
@@ -793,7 +835,21 @@ async function initAlerts() {
     pnote.textContent = sub ? "Notifications are on for this device." : "";
     pnote.className = "note ok";
   };
-  setState(await reg.pushManager.getSubscription());
+  const sub0 = await reg.pushManager.getSubscription();
+  setState(sub0);
+  if (sub0) {
+    // show what this device is signed up for
+    const r = await post("push/topics", { endpoint: sub0.endpoint });
+    if (r.topics) setTopics(r.topics);
+  }
+  // with notifications on, changing the boxes updates this device's alerts
+  for (const b of boxes) b.addEventListener("change", async () => {
+    const cur = await reg.pushManager.getSubscription();
+    if (!cur) return;
+    if (!topics().length) { pnote.textContent = "Pick at least one, or turn notifications off."; pnote.className = "note err"; return; }
+    const r = await post("push", { subscription: cur.toJSON(), topics: topics() });
+    pnote.textContent = r.ok ? "Updated. Notifications are on for this device." : r.error || "Couldn't update."; pnote.className = `note ${r.ok ? "ok" : "err"}`;
+  });
   pbtn.addEventListener("click", async () => {
     pbtn.disabled = true;
     try {
@@ -803,9 +859,10 @@ async function initAlerts() {
         await cur.unsubscribe();
         setState(null);
       } else {
+        if (!topics().length) throw new Error("Pick at least one kind of alert above.");
         if ((await Notification.requestPermission()) !== "granted") throw new Error("Notifications are blocked for this site in your browser settings.");
         const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(cfg.push.publicKey) });
-        const r = await post("push", { subscription: sub.toJSON() });
+        const r = await post("push", { subscription: sub.toJSON(), topics: topics() });
         if (!r.ok) { await sub.unsubscribe(); throw new Error(r.error || "Couldn't save the subscription."); }
         setState(sub);
       }

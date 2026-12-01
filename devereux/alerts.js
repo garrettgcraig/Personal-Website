@@ -1,5 +1,5 @@
 // Breach-alert logic for the Devereux page. Pure functions: no network, no storage.
-// netlify/functions/devereux-alert-check.mjs runs decideAlert() every 3 hours on the
+// netlify/functions/devereux-alert-check.mjs runs decideAlert() every hour on the
 // live status and sends whatever it returns to push and email subscribers.
 
 // Alerts go out at the Breach Watch "watch" level: the lowest level that every recorded
@@ -81,6 +81,62 @@ function emailDetails(status, lv, phrase, ft) {
   }));
   const bl = ahead[0]?.breach_level_ft;
   return { key: lv.key, phrase, image: `${PAGE}media/email/sign-${lv.key}.jpg`, meaning, slough_ft: ft ?? null, breach_level_ft: bl ?? null, days };
+}
+
+// ------------------------------------------------------------- breach detected
+import { detectMouthEvents } from "./model.js";
+
+/**
+ * The newest opening the breach rule finds in recent live-sensor readings, starting from a
+ * closed mouth. hourly: [{t, ft}]; rainByDate: measured rain {date: in}; afterMs: ignore
+ * openings at or before this time. Returns {t, detected, peak_ft, now_ft} or null.
+ */
+export function latestOpening(hourly, rainByDate, afterMs = 0) {
+  const ev = detectMouthEvents(hourly, "closed", rainByDate).filter((e) => e.state === "open" && e.t > afterMs).at(-1);
+  if (!ev) return null;
+  return { t: ev.t, detected: ev.detected, peak_ft: hourly.find((h) => h.t === ev.t)?.ft ?? null, now_ft: hourly.at(-1)?.ft ?? null };
+}
+
+/** Measured rain by date from a status document: the past 30 days plus today so far. */
+export function measuredFromStatus(status) {
+  const out = {};
+  for (const r of status?.recent?.rain || []) if (r.rain_in != null) out[r.date] = r.rain_in;
+  const t = (status?.outlook || []).find((r) => r.date === status.today);
+  if (status?.today) out[status.today] = t?.so_far_in ?? 0;
+  return out;
+}
+// Alert topics a subscriber can pick. Subscriptions saved before topics existed get "forecast".
+export const TOPICS = ["forecast", "breach"];
+export const topicsOf = (sub) => (Array.isArray(sub?.topics) && sub.topics.length ? sub.topics : ["forecast"]);
+export function cleanTopics(t) {
+  const out = TOPICS.filter((k) => Array.isArray(t) && t.includes(k));
+  return out.length ? out : null;
+}
+
+const timeText = (ms) => new Date(ms).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "long", hour: "numeric", minute: "2-digit" });
+
+/**
+ * Decide whether to send a breach-detected alert. One per opening: an opening within 3 days
+ * of the last one alerted counts as the same. Openings detected more than maxAgeH hours ago
+ * are skipped, so a late or restarted check doesn't send old news.
+ *  prev:    {sent_for} (epoch ms of the last breach alerted) or {}
+ *  opening: {t, detected, peak_ft, now_ft} (epoch ms; levels in ft) or null
+ */
+export function decideBreachAlert(prev, opening, nowMs, maxAgeH = 12) {
+  if (!opening) return { send: false };
+  if (prev?.sent_for != null && Math.abs(opening.t - prev.sent_for) < 3 * 86400000) return { send: false };
+  if (nowMs - opening.detected > maxAgeH * 3600000) return { send: false };
+  return { send: true, state: { sent_for: opening.t, sent_at: new Date(nowMs).toISOString() }, alert: breachMessage(opening) };
+}
+
+/** Text for push and email when the live level shows the mouth has opened. */
+export function breachMessage(o) {
+  const fell = o.peak_ft != null && o.now_ft != null ? o.peak_ft - o.now_ft : null;
+  const title = "Devereux Slough has breached!";
+  const body = `The live water-level sensor shows the mouth opened around ${timeText(o.t)}`
+    + (fell != null ? `: the slough peaked at ${o.peak_ft.toFixed(2)} ft and has dropped ${fell.toFixed(1)} ft since.` : ".")
+    + " The slough is now tidal. This was detected automatically, so check in person before heading out.";
+  return { title, body, url: PAGE, kind: "breach" };
 }
 
 /** A test message, for checking delivery after setup. */

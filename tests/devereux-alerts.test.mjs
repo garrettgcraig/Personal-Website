@@ -68,3 +68,30 @@ test("alert email carries the level's sign, the days ahead, and what the level h
   assert.match(html, /sign-warning\.jpg/);
   assert.match(html, /2\.48 ft below the typical breach level|about 2\.5 ft below/);
 });
+
+test("breach-detected alert: once per opening, skipped when stale", async () => {
+  const { decideBreachAlert, latestOpening, topicsOf, cleanTopics } = await import("../devereux/alerts.js");
+  const now = Date.UTC(2026, 11, 1, 16);
+  const op = { t: now - 3 * 3600000, detected: now - 600000, peak_ft: 8.6, now_ft: 7.1 };
+  const a = decideBreachAlert({}, op, now);
+  assert.equal(a.send, true);
+  assert.match(a.alert.title, /breached/i);
+  assert.match(a.alert.body, /dropped 1\.5 ft/);
+  assert.equal(a.alert.kind, "breach");
+  assert.equal(decideBreachAlert(a.state, { ...op, t: op.t + 3600000 }, now).send, false, "same opening");
+  assert.equal(decideBreachAlert({}, { ...op, detected: now - 13 * 3600000 }, now).send, false, "old news");
+  assert.equal(decideBreachAlert({}, null, now).send, false);
+  // topics: old subscriptions get the forecast alert only
+  assert.deepEqual(topicsOf({}), ["forecast"]);
+  assert.deepEqual(topicsOf({ topics: ["breach"] }), ["breach"]);
+  assert.deepEqual(cleanTopics(["breach", "junk", "forecast"]), ["forecast", "breach"]);
+  assert.equal(cleanTopics([]), null);
+  // latestOpening reads a fast fall in sensor readings
+  const H = 3600000, t0 = now - 20 * H;
+  const hr = [];
+  for (let h = 0; h < 12; h++) hr.push({ t: t0 + h * H, ft: 8 + h * 0.05 });
+  for (let k = 1; k <= 4; k++) hr.push({ t: t0 + (11 + k) * H, ft: 8.55 - k * 0.6 });
+  const o = latestOpening(hr, {}, 0);
+  assert.equal(o.t, t0 + 11 * H);
+  assert.equal(o.peak_ft.toFixed(2), "8.55");
+});

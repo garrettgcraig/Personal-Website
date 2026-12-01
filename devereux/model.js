@@ -279,32 +279,55 @@ export function breachHours(hourly, R = BREACH_HOUR) {
   });
 }
 
+const pacificDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms));
+
+/**
+ * Breach rule for a storm (tested on the 17 breaches in the hourly level record, 2018-2026):
+ * while the mouth is closed and at least rain_in of rain has fallen at Coal Oil Point over
+ * the day and the 2 days before, the level stands drop_ft or more below its high of the past
+ * window_h hours for `hours` hourly readings in a row. A closed slough barely drains (a few
+ * hundredths of a foot a day), so a fall like that only comes from water leaving through the
+ * mouth. It caught all 17 breaches, a median of 2 hours after the peak (at most 8).
+ */
+export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 2, rain_in: 0.5, rain_days: 3 };
+
 /**
  * Detect mouth openings and closings from the live water-level sensor (hourly, ft).
- * Validated on Apr 2025 - Nov 2026 against CCBER's log (2025-11-15 open, 2026-02-06
- * closed, 2026-02-19 open, 2026-03-07 closed; detected within 0-2 days):
- *  - breach: while closed, the level falls more than 1.5 ft within 6 hours
+ *  - breach, storm rule (needs rain): see BREACH_RULE.
+ *  - breach, any time: while closed, the level falls more than 1.5 ft within 6 hours.
  *  - closure: while open (and at least 2 days after opening), the level's range has
  *    stayed under 0.35 ft for 48 hours (no tide gets in). Closed-mouth daily range is
  *    normally about 0.02 ft.
- * hourly: [{t: epoch ms, ft}] sorted by time. Returns [{t, state}].
+ * The breach is dated to when the fall began (the last high point).
+ * hourly: [{t: epoch ms, ft}] sorted by time. rainByDate (optional): {"YYYY-MM-DD": inches},
+ * Pacific dates. Returns [{t, state}].
  */
-export function detectMouthEvents(hourly, startState) {
+export function detectMouthEvents(hourly, startState, rainByDate = null, R = BREACH_RULE) {
   const H = 3600000;
   const events = [];
   let state = startState;
   let openedAt = null;
+  let run = 0; // hourly readings in a row meeting the storm rule's drop
+  const rainNear = (t) => {
+    if (!rainByDate) return 0;
+    let sum = 0;
+    for (let k = 0; k < R.rain_days; k++) sum += rainByDate[pacificDay(t - k * 86400000)] ?? 0;
+    return sum;
+  };
   for (let i = 0; i < hourly.length; i++) {
     const { t, ft } = hourly[i];
     if (state === "closed") {
-      let maxPrev = -Infinity;
+      let maxPrev = -Infinity, maxWin = ft;
       for (let j = i - 1; j >= 0 && t - hourly[j].t <= 6 * H; j--) maxPrev = Math.max(maxPrev, hourly[j].ft);
-      if (maxPrev - ft > 1.5) {
-        // breach time: when the fall began (the last high point)
+      for (let j = i - 1; j >= 0 && t - hourly[j].t <= R.window_h * H; j--) maxWin = Math.max(maxWin, hourly[j].ft);
+      const contiguous = i > 0 && t - hourly[i - 1].t <= 1.5 * H;
+      run = maxWin - ft >= R.drop_ft ? (contiguous ? run + 1 : 1) : 0;
+      const storm = rainByDate && run >= R.hours && rainNear(t) >= R.rain_in;
+      if (maxPrev - ft > 1.5 || storm) {
         let k = i - 1;
-        while (k > 0 && t - hourly[k - 1].t <= 6 * H && hourly[k - 1].ft >= hourly[k].ft) k--;
-        state = "open"; openedAt = hourly[k].t;
-        events.push({ t: openedAt, state });
+        while (k > 0 && t - hourly[k - 1].t <= 12 * H && hourly[k - 1].ft > hourly[k].ft) k--;
+        state = "open"; openedAt = hourly[k].t; run = 0;
+        events.push({ t: openedAt, state, detected: t, rule: storm && !(maxPrev - ft > 1.5) ? "storm" : "fast drop" });
       }
     } else if (state === "open" && t - openedAt >= 2 * 86400000) {
       const win = [];
@@ -312,7 +335,7 @@ export function detectMouthEvents(hourly, startState) {
       const spanOk = win.length >= 40;
       if (spanOk && Math.max(...win) - Math.min(...win) < 0.35) {
         state = "closed";
-        events.push({ t: t - 48 * H, state });
+        events.push({ t: t - 48 * H, state, detected: t });
       }
     }
   }
