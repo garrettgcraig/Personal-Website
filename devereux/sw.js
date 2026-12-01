@@ -3,9 +3,13 @@
 self.addEventListener("push", (event) => {
   let msg = { title: "Devereux Slough", body: "Breach outlook update", url: "/devereux/" };
   try { msg = { ...msg, ...event.data.json() }; } catch (e) {}
+  // A breach alert plays the device's notification sound (custom sounds aren't supported for
+  // web notifications), vibrates where the phone allows it, and stays up until it's dismissed.
+  const breach = msg.kind === "breach";
   event.waitUntil(self.registration.showNotification(msg.title, {
     body: msg.body, icon: "/devereux/icon-192.png", badge: "/devereux/icon-192.png",
-    tag: "devereux-breach", renotify: true, data: { url: msg.url },
+    tag: breach ? "devereux-breached" : "devereux-breach", renotify: true, silent: false, data: { url: msg.url },
+    ...(breach ? { requireInteraction: true, vibrate: [400, 150, 400, 150, 800] } : {}),
   }));
 });
 

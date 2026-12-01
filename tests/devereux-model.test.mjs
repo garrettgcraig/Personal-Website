@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
+import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, FIRST_RULE, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
 import { copDailyRain, dayHourKeys, parseCsv, rainSoFar, restOfToday, parseUscrnHourly } from "../netlify/functions/devereux-api.mjs";
 import { mrmsLocal, mrmsUrl, pngPixel } from "../netlify/lib/devereux-mrms.mjs";
 import { deflateSync } from "node:zlib";
@@ -322,4 +322,65 @@ test("same-day response: a storm's rise lands on the rain day, a small carryover
   const rainDay = at("2026-12-02") - at("2026-12-01"), next = at("2026-12-03") - at("2026-12-02");
   assert.ok(rainDay > 0.4, `rain-day rise ${rainDay}`);
   assert.ok(next < rainDay * 0.25, `next-day gain ${next} vs ${rainDay}`);
+});
+
+test("live-sensor detector: storm rule catches a slower breach drop only after rain", () => {
+  const H = 3600000, t0 = Date.UTC(2026, 11, 1, 8); // midnight PST
+  const pts = [];
+  for (let h = 0; h < 30; h++) pts.push({ t: t0 + h * H, ft: 6.0 + Math.min(h, 24) * 0.02 }); // rising in the storm to 6.48
+  for (let k = 1; k <= 8; k++) pts.push({ t: t0 + (29 + k) * H, ft: 6.48 - k * 0.15 });       // falls 0.15 ft an hour
+  const wet = { "2026-11-30": 0.3, "2026-12-01": 0.6, "2026-12-02": 0 };
+  const ev = detectMouthEvents(pts, "closed", wet);
+  assert.equal(ev.length, 1);
+  assert.equal(ev[0].state, "open");
+  assert.equal(ev[0].t, t0 + 29 * H, "dated to the last high point");
+  assert.equal(ev[0].rule, "storm");
+  assert.ok(ev[0].detected - ev[0].t <= 5 * H);
+  // the same fall with no rain is left alone (the fast-drop rule needs 1.5 ft in 6 hours)
+  assert.deepEqual(detectMouthEvents(pts, "closed", { "2026-12-01": 0.1 }), []);
+  // one bad 5-minute reading barely moves an hour's average, so it isn't a breach
+  const five = [];
+  for (let k = 0; k < 12 * 30; k++) five.push({ t: t0 + k * 300000, ft: 6.4 + (k === 12 * 29 ? -3 : 0) });
+  assert.deepEqual(detectMouthEvents(rollingHourly(five), "closed", wet), []);
+});
+
+test("rolling hourly averages: one every 10 minutes, stamped at the window's start", () => {
+  const t0 = Date.UTC(2026, 11, 1);
+  const five = Array.from({ length: 25 }, (_, k) => ({ t: t0 + k * 300000, ft: k }));
+  const r = rollingHourly(five);
+  assert.equal(r[0].t, t0);                 // window (t0, t0+60 min]
+  assert.equal(r[0].ft, 6.5);               // readings 1..12
+  assert.equal(r[1].t - r[0].t, 600000);
+  assert.equal(r.at(-1).t, t0 + 60 * 60000);
+});
+
+test("quick breach rule: 15-minute averages 0.4 ft below the 3-hour high, in a storm", () => {
+  const M = 300000, t0 = Date.UTC(2026, 11, 1, 8), wet = { "2026-12-01": 0.8 };
+  const r = [];
+  for (let k = 0; k < 36; k++) r.push({ t: t0 + k * M, ft: 7 + k * 0.01 });   // rising to 7.35
+  for (let k = 1; k <= 12; k++) r.push({ t: t0 + (35 + k) * M, ft: 7.35 - k * 0.08 });
+  const q = quickBreach(r, wet);
+  assert.equal(q.t, t0 + 35 * M, "dated to the high point");
+  assert.ok(q.detected - q.t <= 40 * 60000);
+  assert.equal(quickBreach(r, { "2026-12-01": 0.2 }), null, "not without a storm");
+  // one bad reading (-3 ft) moves a 15-minute average only about 1 ft for 15 minutes... but a closed
+  // slough on a dry day is never checked, and on a wet day a lone spike is the price of speed
+  const calm = Array.from({ length: 60 }, (_, k) => ({ t: t0 + k * M, ft: 7 + 0.005 * Math.sin(k) }));
+  assert.equal(quickBreach(calm, wet), null);
+});
+
+test("first-of-season rule: a 0.2 ft fall counts only with the slough high", () => {
+  const M = 300000, t0 = Date.UTC(2026, 11, 1, 8), wet = { "2026-12-01": 1.2 };
+  const fall = (base) => {
+    const r = [];
+    for (let k = 0; k < 36; k++) r.push({ t: t0 + k * M, ft: base + k * 0.01 });
+    for (let k = 1; k <= 8; k++) r.push({ t: t0 + (35 + k) * M, ft: base + 0.35 - k * 0.05 });
+    return r;
+  };
+  const hi = fall(8.8);
+  assert.equal(quickBreach(hi, wet), null, "too small for the general quick rule");
+  const q = quickBreach(hi, wet, -Infinity, FIRST_RULE);
+  assert.equal(q.rule, "first of season");
+  assert.ok(q.detected - q.t <= 30 * 60000);
+  assert.equal(quickBreach(fall(7.0), wet, -Infinity, FIRST_RULE), null, "not at a low level");
 });

@@ -68,3 +68,35 @@ test("alert email carries the level's sign, the days ahead, and what the level h
   assert.match(html, /sign-warning\.jpg/);
   assert.match(html, /2\.48 ft below the typical breach level|about 2\.5 ft below/);
 });
+
+test("breach-detected alert: once per opening, skipped when stale", async () => {
+  const { decideBreachAlert, latestOpening, topicsOf, cleanTopics } = await import("../devereux/alerts.js");
+  const now = Date.UTC(2026, 11, 1, 16);
+  const op = { t: now - 3 * 3600000, detected: now - 600000, peak_ft: 8.6, now_ft: 7.1 };
+  const a = decideBreachAlert({}, op, now);
+  assert.equal(a.send, true);
+  assert.match(a.alert.title, /breached/i);
+  assert.match(a.alert.body, /dropped 1\.5 ft/);
+  assert.equal(a.alert.kind, "breach");
+  assert.equal(decideBreachAlert(a.state, { ...op, t: op.t + 3600000 }, now).send, false, "same opening");
+  assert.equal(decideBreachAlert({}, { ...op, detected: now - 13 * 3600000 }, now).send, false, "old news");
+  assert.equal(decideBreachAlert({}, null, now).send, false);
+  // topics: old subscriptions get the forecast alert only
+  assert.deepEqual(topicsOf({}), ["forecast"]);
+  assert.deepEqual(topicsOf({ topics: ["breach"] }), ["breach"]);
+  assert.deepEqual(cleanTopics(["breach", "junk", "forecast"]), ["forecast", "breach"]);
+  assert.equal(cleanTopics([]), null);
+  // latestOpening reads a breach in 5-minute readings: during a storm the quick rule sees it
+  // within 45 minutes; with no rain the 1.5 ft fast-drop rule still does, about an hour later
+  const M = 300000, t0 = now - 20 * 3600000, five = [];
+  for (let k = 0; k < 12 * 12; k++) five.push({ t: t0 + k * M, ft: 8 + k * 0.004 });
+  const top = five.at(-1);
+  for (let k = 1; k <= 48; k++) five.push({ t: top.t + k * M, ft: top.ft - k * 0.06 });
+  const wet = { "2026-11-30": 1, "2026-12-01": 1 };
+  const q = latestOpening(five, wet, 0);
+  assert.equal(q.rule, "quick");
+  assert.ok(q.detected - top.t <= 45 * 60000, `quick rule within 45 min (got ${(q.detected - top.t) / 60000})`);
+  const dry = latestOpening(five, {}, 0);
+  assert.equal(dry.rule, "fast drop");
+  assert.ok(dry.detected > q.detected);
+});

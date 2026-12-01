@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, stageOutlook, wyStart } from "../../devereux/model.js";
+import { FIRST_RULE, addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -162,6 +162,15 @@ export function copDailyRain(days, cop, crn, mrms) {
 
 // Today's rain so far: the gauge's hours, with radar-estimate hours where the gauge has none,
 // through the latest hour either covers. as_of is that hour's end (epoch ms), or null.
+// Measured rain by Pacific date ({date: inches}) for the days before today, plus today's rain
+// so far. rain: copDailyRain() rows; sf: rainSoFar(). Forecast rain is left out.
+export function measuredRain(rain, today, sf) {
+  const out = {};
+  for (const r of rain) if (r.date < today && r.rain_in != null) out[r.date] = r.rain_in;
+  out[today] = sf?.so_far_in ?? 0;
+  return out;
+}
+
 export function rainSoFar(today, crn, mrms) {
   let soFar = 0, filled = 0, filledHours = 0, asOf = null;
   for (const k of dayHourKeys(today)) {
@@ -393,26 +402,7 @@ export async function buildStatus(now = new Date()) {
   const fcLabel = gefs ? "forecast (NOAA GEFS, corrected to the Coal Oil Point gauge)" : "forecast (Open-Meteo, backup)";
   if (!gefs) warnings0.push("The NOAA GEFS forecast couldn't be loaded, so this outlook uses the backup forecast (Open-Meteo).");
 
-  // Mouth state: CCBER's log and the site's own event list, plus openings/closings the
-  // live sensor shows after the last logged event (CCBER's log can lag by days).
-  const events = [...(log || []), ...localEvents.events.map((e) => ({ ...e, source: e.source || "site log" }))]
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const hourly = live || [];
-  if (hourly.length && events.length) {
-    const firstDay = pacificDate(hourly[0].t);
-    const startState = events.filter((e) => e.date <= firstDay).at(-1)?.state || "closed";
-    const lastLogged = events.at(-1);
-    let state = lastLogged.state;
-    for (const e of detectMouthEvents(hourly, startState)) {
-      const date = pacificDate(e.t);
-      if (date <= lastLogged.date || e.state === state) continue;
-      events.push({ date, state: e.state, source: "live water-level sensor", time: new Date(e.t).toISOString() });
-      state = e.state;
-    }
-  }
-  const last = events.at(-1);
   const warnings = [...warnings0];
-  if (!last) warnings.push("No mouth-state record could be loaded.");
 
   // Rain: the Coal Oil Point gauge alone before today, Open-Meteo from today on.
   const rain = copDailyRain(dateRange(start, yesterday), cop, crn, mrms);
@@ -434,6 +424,44 @@ export async function buildStatus(now = new Date()) {
   }
   const missing = rain.filter((r) => r.rain_in == null && r.date >= addDays(today, -30)).length;
   if (missing) warnings.push(`${missing} recent or forecast days have no Coal Oil Point rain data and are treated as dry.`);
+
+  // Mouth state: CCBER's log and the site's own event list, plus openings/closings the
+  // live sensor shows after the last logged event (CCBER's log can lag by days).
+  const events = [...(log || []), ...localEvents.events.map((e) => ({ ...e, source: e.source || "site log" }))]
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const hourly = live || [];
+  if (hourly.length && events.length) {
+    const firstDay = pacificDate(hourly[0].t);
+    const startState = events.filter((e) => e.date <= firstDay).at(-1)?.state || "closed";
+    const lastLogged = events.at(-1);
+    let state = lastLogged.state;
+    // measured rain by day (the breach rule for a storm needs it), today so far
+    const measured = measuredRain(rain, today, sf);
+    // complete hourly averages, then hour-long averages of the 5-minute readings every 10
+    // minutes after that, so a breach shows within minutes of the hour it needs
+    const done = hourly.filter((h) => !live5.length || h.t + 3600000 <= live5.at(-1).t);
+    const lastDone = done.at(-1)?.t ?? -Infinity;
+    const series = [...done, ...rollingHourly(live5).filter((h) => h.t > lastDone)];
+    for (const e of detectMouthEvents(series, startState, measured)) {
+      const date = pacificDate(e.t);
+      if (date <= lastLogged.date || e.state === state) continue;
+      // hourly averages are stamped at their start, so the reading that showed it came an hour later
+      events.push({ date, state: e.state, source: "live water-level sensor", time: new Date(e.t).toISOString(), detected_at: new Date(e.detected + 3600000).toISOString() });
+      state = e.state;
+    }
+    // the quick rule on the newest 5-minute readings catches a breach sooner than hourly averages
+    const lastEv = events.at(-1);
+    if (state === "closed" && live5.length) {
+      const after = Math.max(lastEv.time ? Date.parse(lastEv.time) : 0, Date.parse(`${lastEv.date}T00:00:00-08:00`));
+      const first = !events.some((e) => e.state === "open" && e.date >= wyStart(today));
+      const q = [quickBreach(live5, measured, after), first ? quickBreach(live5, measured, after, FIRST_RULE) : null]
+        .filter(Boolean).sort((a, b) => a.detected - b.detected)[0];
+      const date = q && pacificDate(q.t);
+      if (q && date >= lastLogged.date) events.push({ date, state: "open", source: "live water-level sensor", time: new Date(q.t).toISOString(), detected_at: new Date(q.detected).toISOString() });
+    }
+  }
+  const last = events.at(-1);
+  if (!last) warnings.push("No mouth-state record could be loaded.");
 
   const readings = staff?.readings || [];
   // Daily means from the live sensor; the latest complete day (>= 12 hourly values)
@@ -476,6 +504,12 @@ export async function buildStatus(now = new Date()) {
   }
   let outlook = [];
   let stageSeries = [];
+  // Mouth open: no breach scores. The days ahead carry the rain only and are marked tidal,
+  // until the live sensor (or the log) shows the mouth has closed again.
+  if (last && mouthOpen) {
+    outlook = rain.filter((r) => r.date >= today).map((r) => ({ date: r.date, rain_in: r.rain_in, observed: false, tidal: true,
+      ...(r.so_far_in != null ? { so_far_in: r.so_far_in, rest_in: r.rest_in, so_far_as_of: r.so_far_as_of, so_far_src: r.src } : {}) }));
+  }
   if (last && !mouthOpen) {
     outlook = forecast({ rain, today, closedSince: last.date, stage0, params, crestFloor, levelHistory, showFrom: addDays(today, -14) });
     // Backup forecast only: Open-Meteo has no measured correction, so each future day is also
@@ -542,6 +576,9 @@ export async function buildStatus(now = new Date()) {
     today,
     mouth: last ? {
       state: last.state, since: last.date, days: daysSince(last.date, today), source: last.source,
+      ...(last.time ? { time: last.time, detected_at: last.detected_at } : {}),
+      // no breach yet this water year: the season's first breach rule applies
+      first_of_season: last.state === "closed" && !events.some((e) => e.state === "open" && e.date >= wyStart(today)),
       recent_events: events.slice(-6).reverse(),
     } : null,
     stage: latest ? {
