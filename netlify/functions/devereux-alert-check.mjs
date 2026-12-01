@@ -5,13 +5,15 @@
 // (devereux-breach-check.mjs), saves the status as issued (event-log/status/), and sends its breach alert if that check missed one the status found.
 import { decideAlert, decideBreachAlert, measuredFromStatus } from "../../devereux/alerts.js";
 import { buildStatus } from "./devereux-api.mjs";
+import { statusToShown } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
 import { store as siteStore } from "../lib/devereux-gefs.mjs";
 
 export default async () => {
   const s = store();
   const prev = (await s.get("state", { type: "json" })) || {};
-  const status = await buildStatus();
+  // levels as the page shows them (the sensor's own datum), for alert text and the event log
+  const status = statusToShown(await buildStatus());
   const now = new Date().toISOString();
   // keep every hourly status as issued, so a storm's forecasts can be checked against what happened
   try { await siteStore()?.setJSON(`event-log/status/${now.slice(0, 16)}`, status); } catch (e) { console.log(`event-log: ${e.message}`); }

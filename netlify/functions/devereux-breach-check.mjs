@@ -6,6 +6,7 @@
 // the same alert itself if this check missed it. One alert per opening.
 import { decideBreachAlert, latestOpening } from "../../devereux/alerts.js";
 import { sensor } from "./devereux-api.mjs";
+import { SHOW_FT } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
 
 export default async () => {
@@ -13,7 +14,9 @@ export default async () => {
   const st = (await s.get("state", { type: "json" })) || {};
   if (st.mouth?.state !== "closed") return console.log(JSON.stringify({ skip: `mouth ${st.mouth?.state ?? "unknown"}` }));
   const readings = await sensor(1.5, 5); // the sensor's 5-minute readings
-  const opening = latestOpening(readings, st.mouth.rain || {}, Date.parse(`${st.mouth.since}T00:00:00-08:00`), Boolean(st.mouth.first_of_season));
+  const found = latestOpening(readings, st.mouth.rain || {}, Date.parse(`${st.mouth.since}T00:00:00-08:00`), Boolean(st.mouth.first_of_season));
+  // the rules run on the model's datum; the alert quotes levels as the page shows them
+  const opening = found && { ...found, peak_ft: found.peak_ft != null ? found.peak_ft + SHOW_FT : null, now_ft: found.now_ft != null ? found.now_ft + SHOW_FT : null };
   const prev = (await s.get("breach", { type: "json" })) || {};
   const d = decideBreachAlert(prev, opening, Date.now());
   let result = null;

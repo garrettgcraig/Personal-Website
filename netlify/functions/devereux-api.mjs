@@ -5,6 +5,7 @@
 // 503s) degrades the page instead of breaking it.
 import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
+import { statusToShown } from "../../devereux/datum.js";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
 import { FIRST_RULE, addDays, breachHoursNow, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
@@ -636,7 +637,7 @@ const daysSince = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 8640000
 
 export default async (req) => {
   if (req.method !== "GET") return new Response("Not found", { status: 404 });
-  const body = JSON.stringify(await buildStatus());
+  const body = JSON.stringify(statusToShown(await buildStatus()));
   return new Response(body, {
     headers: {
       "Content-Type": "application/json; charset=utf-8",

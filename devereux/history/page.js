@@ -2,6 +2,7 @@
 // overtopping event since the 2018–19 season (events.json, from scripts/build_devereux_events.py).
 
 import { esc, COLORS, css, OBS, PRED, chart, legend, fullW, wide } from "../shared.js";
+import { SHOW_FT, stageRowsToShown, eventsToShown } from "../datum.js";
 
 const app = document.getElementById("app");
 
@@ -74,7 +75,7 @@ function otLevelChart(x) {
   const mids = []; for (let h = Math.ceil(pts[0].x / 24) * 24; h <= pts.at(-1).x; h += 24) mids.push(h);
   return chart({
     width: wide() ? Math.round((fullW() - 40) / 2) : fullW(), height: 190, left: 44,
-    yMin: 7.9, yMax: 8.3, yFmt: (v) => v.toFixed(1), yLabel: "slough level, ft NAVD88",
+    yMin: 8.1, yMax: 8.5, yFmt: (v) => v.toFixed(1), yLabel: "slough level, ft NAVD88",
     bands: [{ x0: H(x.start), x1: H(x.end) + 1, color: COLORS.ochre, opacity: 0.16 }],
     series: [{ type: "line", color: css("--color-text"), width: 2.2, points: pts }],
     xTicks: mids, xFmt: (h) => new Date(h * 3600000).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }),
@@ -85,7 +86,7 @@ function overtopHtml() {
   return `
   <div class="ot-feature" id="overtopping-2026-11-25">
     <h3>On video: waves over the berm, November 25, 2026</h3>
-    <p class="intro">On the morning of November 25 one of the year's highest tides came in higher than predicted, and waves running up on top of it spilled over the closed berm into the slough. The Santa Barbara tide gauge peaked at ${OT_EVENT.tide_high_ft.toFixed(1)} ft around 9 AM, about ${OT_EVENT.surge_ft.toFixed(1)} ft above the prediction. With no rain, the slough rose about ${OT_EVENT.total_rise_ft.toFixed(1)} ft, from 7.95 to 8.15 ft, between 8 and 10:30 AM, then held there. The mouth stayed closed: overtopping adds water to the slough but doesn't cut a channel the way a breach does.</p>
+    <p class="intro">On the morning of November 25 one of the year's highest tides came in higher than predicted, and waves running up on top of it spilled over the closed berm into the slough. The Santa Barbara tide gauge peaked at ${OT_EVENT.tide_high_ft.toFixed(1)} ft around 9 AM, about ${OT_EVENT.surge_ft.toFixed(1)} ft above the prediction. With no rain, the slough rose about ${OT_EVENT.total_rise_ft.toFixed(1)} ft, from 8.16 to 8.36 ft, between 8 and 10:30 AM, then held there. The mouth stayed closed: overtopping adds water to the slough but doesn't cut a channel the way a breach does.</p>
     <div class="ot-videos">${OT_VIDEOS.map((v) => `
       <figure class="ot-video">
         <video src="${OT}${v.file}" poster="${OT}${v.poster}" controls muted playsinline preload="none" aria-label="${esc(v.alt)}"></video>
@@ -100,7 +101,7 @@ function overtopHtml() {
       <figure class="ev-example">
         ${legend([[css("--color-text"), "slough level", "line"], [OBS(), "tide, observed (NOAA Santa Barbara)", "line"], [PRED(), "tide, predicted", "dash"]])}
         ${exampleChart(OT_EVENT)}
-        <figcaption><strong>The tide.</strong> Each morning's high tide ran about a foot over the prediction, and on November 25 it reached the slough's own level.</figcaption>
+        <figcaption><strong>The tide.</strong> Each morning's high tide ran about a foot over the prediction, and on November 25 it came within about 0.3 ft of the slough's own level.</figcaption>
       </figure>
     </div>
     <p class="note">Hourly slough level from the live sensor and NOAA 9411340 tide (highest reading each hour), in ft NAVD88, Pacific time. Videos start muted. The Breach Watch model doesn't use tides, but the water the waves added stays in the slough, so the forecast starts from the higher level.</p>
@@ -114,11 +115,11 @@ function overtopHtml() {
 const SAT = "/devereux/media/satellite/";
 const FRAMES = [
   { key: "dry", label: "Dry", date: "July 13, 2016", src: "NAIP aerial photo, 0.6 m", text: "Midsummer in a drought year. The lower slough has dried to a salt flat, with water left only in the channels. (The north arms look different because they were restored from 2017 to 2019.)" },
-  { key: "filling", label: "Filling", date: "October 27, 2025", src: "Sentinel-2, 10 m", text: "First storms, 5.4 ft. Early rain pools in the lower slough while the berm holds." },
-  { key: "full", label: "Full", date: "February 6, 2020", src: "Sentinel-2, 10 m", text: "Full, 9.2 ft, after 323 days closed. It breached five weeks later. (Every day before the November 2025 breach was cloudy, so this frame comes from 2020.)" },
+  { key: "filling", label: "Filling", date: "October 27, 2025", src: "Sentinel-2, 10 m", text: "First storms, 5.6 ft. Early rain pools in the lower slough while the berm holds." },
+  { key: "full", label: "Full", date: "February 6, 2020", src: "Sentinel-2, 10 m", text: "Full, 9.4 ft, after 323 days closed. It breached five weeks later. (Every day before the November 2025 breach was cloudy, so this frame comes from 2020.)" },
   { key: "tidal", label: "Tidal", date: "November 26, 2025", src: "Sentinel-2, 10 m", text: "Open, 11 days after the November 15 breach. The slough drains to about 4 ft and rises and falls with the tide." },
-  { key: "reclosed", label: "Closed again", date: "May 21, 2020", src: "NAIP aerial photo, 0.6 m", text: "Closed again, 6.1 ft. Waves rebuilt the berm about seven weeks earlier, after the March 16 breach, and the lower slough is holding water again." },
-  { key: "now", label: "Latest", date: "November 11, 2026", src: "Sentinel-2, 10 m", text: "The most recent clear image, 6.1 ft. Water fills the lower slough; the north arms are still mostly dry." },
+  { key: "reclosed", label: "Closed again", date: "May 21, 2020", src: "NAIP aerial photo, 0.6 m", text: "Closed again, 6.3 ft. Waves rebuilt the berm about seven weeks earlier, after the March 16 breach, and the lower slough is holding water again." },
+  { key: "now", label: "Latest", date: "November 11, 2026", src: "Sentinel-2, 10 m", text: "The most recent clear image, 6.3 ft. Water fills the lower slough; the north arms are still mostly dry." },
 ];
 let frameIdx = FRAMES.length - 1;
 function setFrame(i) {
@@ -411,7 +412,7 @@ function levelDaysHtml() {
       <thead><tr><th>Water year</th>${LEVEL_BINS.map(([, , l]) => `<th>${l}${l === "below 4" ? " ft" : ""}</th>`).join("")}<th>No reading</th></tr></thead>
       <tbody>${L.rows.map((r) => `<tr class="${r.current ? "today" : ""}"><td>${r.wy - 1}–${String(r.wy).slice(2)}${r.current ? ` <span class="muted sub">so far, to ${sd(r.through)}</span>` : ""}</td>${r.bins.map((n, k) => cell(n, r.wy, LEVEL_BINS[k][2])).join("")}<td class="lvd muted">${r.missing || "·"}</td></tr>`).join("")}</tbody>
     </table></div>
-    <p class="note">Bins are 1 ft of daily mean water level, ft NAVD88; the stronger the color, the more days. The breach level is usually between 9 and 10 ft. Levels come from CCBER's loggers and the live sensor, re-leveled to one datum, as on the Outlook. Days with no logger or sensor reading are counted under No reading.</p>`;
+    <p class="note">Bins are 1 ft of daily mean water level, ft NAVD88; the stronger the color, the more days. The breach level is usually between about 9.5 and 10.5 ft. Levels come from CCBER's loggers and the live sensor, put on one datum and shown as the UC Davis sensor reports them, as on the Outlook. Days with no logger or sensor reading are counted under No reading.</p>`;
 }
 
 // ------------------------------------------------------------- render
@@ -514,7 +515,7 @@ function render() {
 
   <section class="block" id="gallery">
     <h2>The November 15, 2025 breach</h2>
-    <p class="intro">A 5-inch storm raised the slough from 5.7 to about 9.4 ft over two and a half days. Late on the afternoon of November 15 water began running over the berm and cut a channel, and by dark the slough was pouring into the ocean; the live sensor shows it dropping almost 5 ft in six hours. Photos and muted video from that afternoon and evening, in order.</p>
+    <p class="intro">A 5-inch storm raised the slough from 5.9 to about 9.6 ft over two and a half days. Late on the afternoon of November 15 water began running over the berm and cut a channel, and by dark the slough was pouring into the ocean; the live sensor shows it dropping almost 5 ft in six hours. Photos and muted video from that afternoon and evening, in order.</p>
     <div class="gallery">${GALLERY.map((g, i) => `<button type="button" data-gallery="${i}" aria-label="${esc(g.alt)}"><span class="ph"><img src="${MEDIA}${g.thumb}" alt="" loading="lazy" decoding="async" />${g.video ? `<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></span>` : ""}</span>${esc(g.time)}${g.video ? `, video ${g.video}` : ""}</button>`).join("")}</div>
   </section>`;
   document.getElementById("ev-rows").innerHTML = eventRows();
@@ -532,10 +533,16 @@ addEventListener("resize", () => {
   window.__rz = setTimeout(() => { if (EVENTS && Math.abs(fullW() - lastW) > 40) { lastW = fullW(); render(); } }, 200);
 });
 const otP = fetch("/devereux/overtopping-2026-11-25.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const stageP = fetch("/devereux/stage-history.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const stageP = fetch("/devereux/stage-history.json").then((r) => (r.ok ? r.json() : null))
+  .then((s) => (s?.stage ? { ...s, stage: stageRowsToShown(s.stage) } : s)).catch(() => null);
 fetch("/devereux/events.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async (j) => {
+  eventsToShown(j);
   STAGE = await stageP;
   OT_EVENT = await otP;
+  if (OT_EVENT) { // slough level in column 1; tides stay as NOAA reports them
+    OT_EVENT.hourly = OT_EVENT.hourly.map(([t, lv, ...rest]) => [t, lv == null ? lv : lv + SHOW_FT, ...rest]);
+    if (OT_EVENT.event?.peak_level_ft != null) OT_EVENT.event.peak_level_ft += SHOW_FT;
+  }
   if (OT_EVENT?.event && !j.events.some((e) => e.type === "overtopping" && e.start.slice(0, 10) === OT_EVENT.event.start.slice(0, 10))) {
     j.events.push(OT_EVENT.event); j.events.sort((a, b) => a.start.localeCompare(b.start));
   }
