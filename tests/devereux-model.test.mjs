@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
+import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, quickBreach, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
 import { copDailyRain, dayHourKeys, parseCsv, rainSoFar, restOfToday, parseUscrnHourly } from "../netlify/functions/devereux-api.mjs";
 import { mrmsLocal, mrmsUrl, pngPixel } from "../netlify/lib/devereux-mrms.mjs";
 import { deflateSync } from "node:zlib";
@@ -352,4 +352,19 @@ test("rolling hourly averages: one every 10 minutes, stamped at the window's sta
   assert.equal(r[0].ft, 6.5);               // readings 1..12
   assert.equal(r[1].t - r[0].t, 600000);
   assert.equal(r.at(-1).t, t0 + 60 * 60000);
+});
+
+test("quick breach rule: 15-minute averages 0.4 ft below the 3-hour high, in a storm", () => {
+  const M = 300000, t0 = Date.UTC(2026, 11, 1, 8), wet = { "2026-12-01": 0.8 };
+  const r = [];
+  for (let k = 0; k < 36; k++) r.push({ t: t0 + k * M, ft: 7 + k * 0.01 });   // rising to 7.35
+  for (let k = 1; k <= 12; k++) r.push({ t: t0 + (35 + k) * M, ft: 7.35 - k * 0.08 });
+  const q = quickBreach(r, wet);
+  assert.equal(q.t, t0 + 35 * M, "dated to the high point");
+  assert.ok(q.detected - q.t <= 40 * 60000);
+  assert.equal(quickBreach(r, { "2026-12-01": 0.2 }), null, "not without a storm");
+  // one bad reading (-3 ft) moves a 15-minute average only about 1 ft for 15 minutes... but a closed
+  // slough on a dry day is never checked, and on a wet day a lone spike is the price of speed
+  const calm = Array.from({ length: 60 }, (_, k) => ({ t: t0 + k * M, ft: 7 + 0.005 * Math.sin(k) }));
+  assert.equal(quickBreach(calm, wet), null);
 });

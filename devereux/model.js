@@ -293,6 +293,42 @@ const pacificDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America
 export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 1, rain_in: 0.5, rain_days: 3 };
 
 /**
+ * Quick breach rule, for the sensor's 5-minute readings: during a storm (the same rain test
+ * as BREACH_RULE), the 15-minute average level stands drop_ft or more below its highest
+ * 15-minute average of the past window_h hours. Tested on the loggers' 15-minute readings of
+ * the 15 breaches they recorded (2018-2025): a median of 45 minutes after the peak, half an
+ * hour for the fastest. Slow breaches still come from BREACH_RULE, which looks further back.
+ * Together they caught all 17 breaches in the record with one extra trigger (Mar 22, 2023,
+ * when the mouth was tidal).
+ * readings: [{t, ft}] sorted by time; rainByDate: {"YYYY-MM-DD": inches}; afterMs: ignore
+ * peaks at or before this time. Returns the first {t, detected, peak_ft, now_ft} or null.
+ */
+export const QUICK_RULE = { drop_ft: 0.4, window_h: 3, avg_min: 15, rain_in: 0.5, rain_days: 3 };
+export function quickBreach(readings, rainByDate, afterMs = -Infinity, R = QUICK_RULE) {
+  const M = 60000, H = 3600000;
+  let rainOk = null, rainDay = null;
+  const avg = [];
+  let lo = 0, sum = 0;
+  for (let i = 0; i < readings.length; i++) {
+    const { t, ft } = readings[i];
+    sum += ft;
+    while (readings[lo].t <= t - R.avg_min * M) sum -= readings[lo++].ft;
+    avg.push({ t, ft: sum / (i - lo + 1) });
+    // the high of the past window_h hours, and when it was (the last high point)
+    let peak = null;
+    for (let j = avg.length - 1; j >= 0 && t - avg[j].t <= R.window_h * H; j--) if (!peak || avg[j].ft > peak.ft) peak = avg[j];
+    if (peak.t <= afterMs || peak.ft - avg.at(-1).ft < R.drop_ft) continue;
+    const day = pacificDay(t);
+    if (day !== rainDay) {
+      rainDay = day; rainOk = 0;
+      for (let k = 0; k < R.rain_days; k++) rainOk += rainByDate?.[pacificDay(t - k * 86400000)] ?? 0;
+    }
+    if (rainOk >= R.rain_in) return { t: peak.t, detected: t, peak_ft: peak.ft, now_ft: avg.at(-1).ft, rule: "quick" };
+  }
+  return null;
+}
+
+/**
  * Hour-long averages of the sensor's 5-minute readings, one every stepMin minutes, so the
  * breach rule sees a fresh hourly average every few minutes instead of once an hour. Each
  * point is stamped with its window's start, like the sensor's own hourly averages.

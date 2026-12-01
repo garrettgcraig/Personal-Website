@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
+import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -445,8 +445,16 @@ export async function buildStatus(now = new Date()) {
     for (const e of detectMouthEvents(series, startState, measured)) {
       const date = pacificDate(e.t);
       if (date <= lastLogged.date || e.state === state) continue;
-      events.push({ date, state: e.state, source: "live water-level sensor", time: new Date(e.t).toISOString(), detected_at: new Date(e.detected).toISOString() });
+      // hourly averages are stamped at their start, so the reading that showed it came an hour later
+      events.push({ date, state: e.state, source: "live water-level sensor", time: new Date(e.t).toISOString(), detected_at: new Date(e.detected + 3600000).toISOString() });
       state = e.state;
+    }
+    // the quick rule on the newest 5-minute readings catches a breach sooner than hourly averages
+    const lastEv = events.at(-1);
+    if (state === "closed" && live5.length) {
+      const q = quickBreach(live5, measured, Math.max(lastEv.time ? Date.parse(lastEv.time) : 0, Date.parse(`${lastEv.date}T00:00:00-08:00`)));
+      const date = q && pacificDate(q.t);
+      if (q && date >= lastLogged.date) events.push({ date, state: "open", source: "live water-level sensor", time: new Date(q.t).toISOString(), detected_at: new Date(q.detected).toISOString() });
     }
   }
   const last = events.at(-1);

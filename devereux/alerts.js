@@ -84,17 +84,23 @@ function emailDetails(status, lv, phrase, ft) {
 }
 
 // ------------------------------------------------------------- breach detected
-import { detectMouthEvents } from "./model.js";
+import { detectMouthEvents, quickBreach, rollingHourly } from "./model.js";
 
 /**
- * The newest opening the breach rule finds in recent live-sensor readings, starting from a
- * closed mouth. hourly: [{t, ft}]; rainByDate: measured rain {date: in}; afterMs: ignore
- * openings at or before this time. Returns {t, detected, peak_ft, now_ft} or null.
+ * The first breach the rules find in the sensor's recent 5-minute readings, starting from a
+ * closed mouth: the quick rule on 15-minute averages, or the hourly rule on hour-long averages
+ * (for slow breaches), whichever saw it first. rainByDate: measured rain {date: in};
+ * afterMs: ignore openings at or before this time. Returns {t, detected, peak_ft, now_ft, rule} or null.
  */
-export function latestOpening(hourly, rainByDate, afterMs = 0) {
-  const ev = detectMouthEvents(hourly, "closed", rainByDate).filter((e) => e.state === "open" && e.t > afterMs).at(-1);
-  if (!ev) return null;
-  return { t: ev.t, detected: ev.detected, peak_ft: hourly.find((h) => h.t === ev.t)?.ft ?? null, now_ft: hourly.at(-1)?.ft ?? null };
+export function latestOpening(readings, rainByDate, afterMs = 0) {
+  const quick = quickBreach(readings, rainByDate, afterMs);
+  const hourly = rollingHourly(readings);
+  const ev = detectMouthEvents(hourly, "closed", rainByDate).find((e) => e.state === "open" && e.t > afterMs);
+  // a rolling hourly point is stamped at its window's start; it is known an hour later
+  const slow = ev ? { t: ev.t, detected: ev.detected + 3600000, peak_ft: hourly.find((h) => h.t === ev.t)?.ft ?? null, now_ft: readings.at(-1)?.ft ?? null, rule: ev.rule } : null;
+  if (!quick) return slow;
+  if (!slow) return quick;
+  return quick.detected <= slow.detected ? quick : slow;
 }
 
 /** Measured rain by date from a status document: the past 30 days plus today so far. */

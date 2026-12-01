@@ -86,12 +86,17 @@ test("breach-detected alert: once per opening, skipped when stale", async () => 
   assert.deepEqual(topicsOf({ topics: ["breach"] }), ["breach"]);
   assert.deepEqual(cleanTopics(["breach", "junk", "forecast"]), ["forecast", "breach"]);
   assert.equal(cleanTopics([]), null);
-  // latestOpening reads a fast fall in sensor readings
-  const H = 3600000, t0 = now - 20 * H;
-  const hr = [];
-  for (let h = 0; h < 12; h++) hr.push({ t: t0 + h * H, ft: 8 + h * 0.05 });
-  for (let k = 1; k <= 4; k++) hr.push({ t: t0 + (11 + k) * H, ft: 8.55 - k * 0.6 });
-  const o = latestOpening(hr, {}, 0);
-  assert.equal(o.t, t0 + 11 * H);
-  assert.equal(o.peak_ft.toFixed(2), "8.55");
+  // latestOpening reads a breach in 5-minute readings: during a storm the quick rule sees it
+  // within 45 minutes; with no rain the 1.5 ft fast-drop rule still does, about an hour later
+  const M = 300000, t0 = now - 20 * 3600000, five = [];
+  for (let k = 0; k < 12 * 12; k++) five.push({ t: t0 + k * M, ft: 8 + k * 0.004 });
+  const top = five.at(-1);
+  for (let k = 1; k <= 48; k++) five.push({ t: top.t + k * M, ft: top.ft - k * 0.06 });
+  const wet = { "2026-11-30": 1, "2026-12-01": 1 };
+  const q = latestOpening(five, wet, 0);
+  assert.equal(q.rule, "quick");
+  assert.ok(q.detected - top.t <= 45 * 60000, `quick rule within 45 min (got ${(q.detected - top.t) / 60000})`);
+  const dry = latestOpening(five, {}, 0);
+  assert.equal(dry.rule, "fast drop");
+  assert.ok(dry.detected > q.detected);
 });
