@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
+import { bestScore, breachHours, dateRange, forecast, crestFt, stageOutlook, detectMouthEvents, rollingHourly, chanceWithin, breachWindow, levelOf } from "../devereux/model.js";
 import { copDailyRain, dayHourKeys, parseCsv, rainSoFar, restOfToday, parseUscrnHourly } from "../netlify/functions/devereux-api.mjs";
 import { mrmsLocal, mrmsUrl, pngPixel } from "../netlify/lib/devereux-mrms.mjs";
 import { deflateSync } from "node:zlib";
@@ -338,7 +338,18 @@ test("live-sensor detector: storm rule catches a slower breach drop only after r
   assert.ok(ev[0].detected - ev[0].t <= 5 * H);
   // the same fall with no rain is left alone (the fast-drop rule needs 1.5 ft in 6 hours)
   assert.deepEqual(detectMouthEvents(pts, "closed", { "2026-12-01": 0.1 }), []);
-  // a single low reading isn't enough
-  const blip = pts.slice(0, 30).concat([{ t: t0 + 30 * H, ft: 5.8 }, { t: t0 + 31 * H, ft: 6.47 }]);
-  assert.deepEqual(detectMouthEvents(blip, "closed", wet), []);
+  // one bad 5-minute reading barely moves an hour's average, so it isn't a breach
+  const five = [];
+  for (let k = 0; k < 12 * 30; k++) five.push({ t: t0 + k * 300000, ft: 6.4 + (k === 12 * 29 ? -3 : 0) });
+  assert.deepEqual(detectMouthEvents(rollingHourly(five), "closed", wet), []);
+});
+
+test("rolling hourly averages: one every 10 minutes, stamped at the window's start", () => {
+  const t0 = Date.UTC(2026, 11, 1);
+  const five = Array.from({ length: 25 }, (_, k) => ({ t: t0 + k * 300000, ft: k }));
+  const r = rollingHourly(five);
+  assert.equal(r[0].t, t0);                 // window (t0, t0+60 min]
+  assert.equal(r[0].ft, 6.5);               // readings 1..12
+  assert.equal(r[1].t - r[0].t, 600000);
+  assert.equal(r.at(-1).t, t0 + 60 * 60000);
 });

@@ -24,7 +24,7 @@ export default async () => {
   if (m?.state === "open" && m.time && m.detected_at) {
     const t = Date.parse(m.time);
     const hr = status.stage?.sensor_hourly || [];
-    const opening = { t, detected: Date.parse(m.detected_at), peak_ft: hr.find((h) => Date.parse(h.t) === t || h.t === t)?.ft ?? null, now_ft: status.stage?.sensor_now?.ft ?? null };
+    const opening = { t, detected: Date.parse(m.detected_at), peak_ft: hr.find((h) => Math.abs((typeof h.t === "number" ? h.t : Date.parse(h.t)) - t) <= 1800000)?.ft ?? null, now_ft: status.stage?.sensor_now?.ft ?? null };
     const b = decideBreachAlert((await s.get("breach", { type: "json" })) || {}, opening, Date.now());
     if (b.send) {
       await s.setJSON("breach", b.state);

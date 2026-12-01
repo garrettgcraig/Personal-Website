@@ -284,12 +284,32 @@ const pacificDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America
 /**
  * Breach rule for a storm (tested on the 17 breaches in the hourly level record, 2018-2026):
  * while the mouth is closed and at least rain_in of rain has fallen at Coal Oil Point over
- * the day and the 2 days before, the level stands drop_ft or more below its high of the past
- * window_h hours for `hours` hourly readings in a row. A closed slough barely drains (a few
- * hundredths of a foot a day), so a fall like that only comes from water leaving through the
- * mouth. It caught all 17 breaches, a median of 2 hours after the peak (at most 8).
+ * the day and the 2 days before, an hour's average level stands drop_ft or more below the
+ * highest hourly average of the past window_h hours (`hours` readings in a row). A closed
+ * slough barely drains (a few hundredths of a foot a day), so a fall like that only comes
+ * from water leaving through the mouth. It caught all 17 breaches, a median of 1 hour after
+ * the peak hour (at most 7), with one extra trigger (Mar 22, 2023, when the mouth was tidal).
  */
-export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 2, rain_in: 0.5, rain_days: 3 };
+export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 1, rain_in: 0.5, rain_days: 3 };
+
+/**
+ * Hour-long averages of the sensor's 5-minute readings, one every stepMin minutes, so the
+ * breach rule sees a fresh hourly average every few minutes instead of once an hour. Each
+ * point is stamped with its window's start, like the sensor's own hourly averages.
+ * readings: [{t, ft}] sorted by time. Windows with fewer than minN readings are skipped.
+ */
+export function rollingHourly(readings, stepMin = 10, minN = 6) {
+  const H = 3600000, step = stepMin * 60000, out = [];
+  if (!readings.length) return out;
+  let lo = 0;
+  for (let end = Math.ceil((readings[0].t + H) / step) * step; end <= readings.at(-1).t + 1; end += step) {
+    while (lo < readings.length && readings[lo].t <= end - H) lo++;
+    let sum = 0, n = 0;
+    for (let j = lo; j < readings.length && readings[j].t <= end; j++) { sum += readings[j].ft; n++; }
+    if (n >= minN) out.push({ t: end - H, ft: sum / n });
+  }
+  return out;
+}
 
 /**
  * Detect mouth openings and closings from the live water-level sensor (hourly, ft).

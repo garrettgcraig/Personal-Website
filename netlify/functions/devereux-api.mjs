@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { getStore } from "@netlify/blobs";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, stageOutlook, wyStart } from "../../devereux/model.js";
+import { addDays, breachHours, dateRange, detectMouthEvents, forecast, iso, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -437,7 +437,12 @@ export async function buildStatus(now = new Date()) {
     let state = lastLogged.state;
     // measured rain by day (the breach rule for a storm needs it), today so far
     const measured = measuredRain(rain, today, sf);
-    for (const e of detectMouthEvents(hourly, startState, measured)) {
+    // complete hourly averages, then hour-long averages of the 5-minute readings every 10
+    // minutes after that, so a breach shows within minutes of the hour it needs
+    const done = hourly.filter((h) => !live5.length || h.t + 3600000 <= live5.at(-1).t);
+    const lastDone = done.at(-1)?.t ?? -Infinity;
+    const series = [...done, ...rollingHourly(live5).filter((h) => h.t > lastDone)];
+    for (const e of detectMouthEvents(series, startState, measured)) {
       const date = pacificDate(e.t);
       if (date <= lastLogged.date || e.state === state) continue;
       events.push({ date, state: e.state, source: "live water-level sensor", time: new Date(e.t).toISOString(), detected_at: new Date(e.detected).toISOString() });
