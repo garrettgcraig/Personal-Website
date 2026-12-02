@@ -24,7 +24,7 @@ function eventRows() {
     const sameDay = e.start.slice(0, 10) === e.end.slice(0, 10);
     const when = e.type === "overtopping" && !sameDay ? `${evDate(e.start)} to ${evDate(e.end).replace(/, \d{4}$/, "")}` : evDate(e.start);
     const what = { breach: e.cat === "first" ? "Season's first breach" : "Later breach", closure: "Closure", overtopping: e.summer ? "Overtopping (summer)" : "Overtopping", pulse: "Tide pulse" }[e.type] ?? e.type;
-    const detail = e.type === "breach" ? (e.peak_level_ft != null ? `peaked at ${ft2(e.peak_level_ft)}` : "no hourly level record") + (e.closedDays != null ? `, after ${e.closedDays} days closed` : "")
+    const detail = e.type === "breach" ? (e.peak_level_ft != null ? `peaked at ${ft2(e.peak_level_ft)}` : e.live ? "from the live sensor" : "no hourly level record") + (e.closedDays != null ? `, after ${e.closedDays} days closed` : "")
       : e.type === "closure" ? `level ${ft2(e.peak_level_ft)}`
       : `+${(e.total_rise_ft ?? 0).toFixed(2)} ft; tide ${ft2(e.tide_high_ft)}${e.surge_ft != null ? `, ${e.surge_ft >= 0 ? "+" : ""}${e.surge_ft.toFixed(1)} ft vs predicted` : ""}`;
     return `<tr class="ev-${e.type}"><td>${esc(when)}</td><td><span class="ev-tag ev-${e.type}${e.cat ? " ev-" + e.cat : ""}">${esc(what)}</span>${e.provisional ? ` <span class="ev-prov" title="Found in or moved by the level record; awaiting review">provisional</span>` : ""}</td><td>${esc(detail)}</td><td class="ev-note">${esc(e.note)}</td></tr>`;
@@ -423,9 +423,9 @@ function render() {
   const pk = (a) => a.map((e) => e.peak_level_ft).filter((v) => v != null);
   const mf = median(pk(firsts)), ml = median(pk(laters));
   const rng = (a) => (a.length ? `${Math.min(...a).toFixed(1)} to ${Math.max(...a).toFixed(1)} ft` : "");
-  const cd = (a) => median(a.map((e) => e.closedDays).filter((v) => v != null));
+  const cd = (a) => { const m = median(a.map((e) => e.closedDays).filter((v) => v != null)); return m == null ? m : Math.round(m); };
   const no = n((e) => e.type === "overtopping"), ns = n((e) => e.type === "overtopping" && e.summer);
-  const nu = n((e) => e.type !== "overtopping" && e.logged === false);
+  const nu = n((e) => e.type !== "overtopping" && e.logged === false && !e.live);
   const breachC = css("--breach"), skyC = document.body.classList.contains("dark-mode") ? COLORS.mist : COLORS.sky;
   const cards = [
     ["first", "Season's first breaches", firsts.length, mf != null ? `median peak ${mf.toFixed(1)} ft (${rng(pk(firsts))}), after a median ${cd(firsts)} days closed` : ""],
@@ -532,12 +532,42 @@ addEventListener("resize", () => {
   clearTimeout(window.__rz);
   window.__rz = setTimeout(() => { if (EVENTS && Math.abs(fullW() - lastW) > 40) { lastW = fullW(); render(); } }, 200);
 });
+// The static record (events.json, stage-history.json) ends at its last export. Openings and
+// closings since then, and daily levels since then, come from the live status (the Outlook's
+// own record: the live sensor and CCBER's mouth log), so a new breach shows here right away.
+const liveP = fetch("/devereux/api/status", { signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const pacificMinute = (ms) => new Date(ms).toLocaleString("sv-SE", { timeZone: "America/Los_Angeles", hour12: false }).slice(0, 16).replace(" ", "T");
+function liveMouthEvents(s, events) {
+  const last = events.filter((e) => e.type === "breach" || e.type === "closure").at(-1);
+  const hourly = s?.stage?.sensor_hourly || [];
+  const out = [];
+  for (const e of (s?.mouth?.recent_events || []).slice().reverse()) {
+    if (!last || e.date <= last.start.slice(0, 10)) continue;
+    const type = e.state === "open" ? "breach" : "closure";
+    if ((out.at(-1)?.type ?? last.type) === type) continue;
+    const t = e.time ? Date.parse(e.time) : null;
+    const start = t != null ? pacificMinute(t) : `${e.date}T00:00`;
+    // the breach peak: the highest hourly level in the 12 hours up to the breach time
+    const near = t == null ? [] : hourly.filter((h) => h.t >= t - 12 * 3600000 && h.t <= t + 3600000).map((h) => h.ft);
+    const peak = near.length ? Math.max(...near) : null;
+    const sensor = e.source === "live water-level sensor";
+    out.push({ type, start, end: start, peak_level_ft: type === "breach" ? peak : null, logged: !sensor, provisional: sensor, live: true, summer: false,
+      note: type === "breach" ? `${sensor ? "Found by the live water-level sensor" : "Logged breach"}${peak != null ? `; peak ${peak.toFixed(2)} ft` : ""}` : sensor ? "Mouth closed (live water-level sensor)" : "Mouth closed (CCBER log)" });
+  }
+  return out;
+}
 const otP = fetch("/devereux/overtopping-2026-11-25.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const stageP = fetch("/devereux/stage-history.json").then((r) => (r.ok ? r.json() : null))
   .then((s) => (s?.stage ? { ...s, stage: stageRowsToShown(s.stage) } : s)).catch(() => null);
 fetch("/devereux/events.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async (j) => {
   eventsToShown(j);
   STAGE = await stageP;
+  const live = await liveP;
+  // daily levels after the static record (already on the shown datum, like stageRowsToShown's)
+  if (STAGE?.stage?.length && live?.stage?.sensor_daily) {
+    const end = STAGE.stage.at(-1)[0];
+    for (const r of live.stage.sensor_daily) if (r.date > end) STAGE.stage.push([r.date, r.ft, r.ft, "L"]);
+  }
   OT_EVENT = await otP;
   if (OT_EVENT) { // slough level in column 1; tides stay as NOAA reports them
     OT_EVENT.hourly = OT_EVENT.hourly.map(([t, lv, ...rest]) => [t, lv == null ? lv : lv + SHOW_FT, ...rest]);
@@ -546,6 +576,7 @@ fetch("/devereux/events.json").then((r) => { if (!r.ok) throw new Error(r.status
   if (OT_EVENT?.event && !j.events.some((e) => e.type === "overtopping" && e.start.slice(0, 10) === OT_EVENT.event.start.slice(0, 10))) {
     j.events.push(OT_EVENT.event); j.events.sort((a, b) => a.start.localeCompare(b.start));
   }
+  if (live) { j.events.push(...liveMouthEvents(live, j.events)); j.events.sort((a, b) => a.start.localeCompare(b.start)); }
   EVENTS = j; classify(EVENTS.events);
   // level logging starts Oct 1, 2018 (water year 2019): earlier seasons have no measured
   // levels, so they're left out (classify ran on the full log so berm ages stay right)
