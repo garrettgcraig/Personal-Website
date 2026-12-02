@@ -237,6 +237,11 @@ function render(R, LB = [], SH = null) {
       </div>
       <div class="storm-chart">${riseChart}<div class="storm-tip" role="status" hidden></div><p class="note storm-hint">Hover over a dot, or tap it on a phone, to see that storm.</p></div>
     </div>
+  </section>
+
+  <section class="block">
+    <h2>Full report</h2>
+    <p class="intro">Every check behind the model in use, with code: the fit and its uncertainty, the levels on held-out seasons, the replay on real forecasts, and each approach it was tested against. <a href="report.html">Open the full report</a>.</p>
   </section>`;
   wireStorms(S);
 }
