@@ -3,15 +3,21 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Devereux Breach Model - Garrett G. Craig</title>
-	<meta name="description" content="How the Devereux Slough Breach Watch model was chosen and tested: the four-input breach model, its levels, held-out results for every recorded breach, and the slough's response to rain." />
+	<title>Devereux Slough Breach Model: How Breach Watch Forecasts</title>
+	<meta name="description" content="How Devereux Slough Breach Watch forecasts when the berm at Coal Oil Point Reserve will breach, and how the model did on every recorded breach." />
 	<link rel="canonical" href="https://garrettgcraig.com/devereux/model/" />
 	<meta property="og:type" content="article" />
 	<meta property="og:site_name" content="Garrett G. Craig" />
-	<meta property="og:title" content="The model behind Breach Watch" />
-	<meta property="og:description" content="Coefficients, held-out results and diagnostics for the Devereux Slough breach model." />
+	<meta property="og:title" content="The model behind Devereux Slough Breach Watch" />
+	<meta property="og:description" content="How the Devereux Slough breach forecast works, and how it did on every recorded breach." />
 	<meta property="og:url" content="https://garrettgcraig.com/devereux/model/" />
-	<meta property="og:image" content="https://garrettgcraig.com/images/og-card.jpg" />
+	<meta property="og:image" content="https://garrettgcraig.com/devereux/media/og/breach-watch.jpg?v=3" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="The Devereux Crow beside the Breach Watch dial: No Chance, Possible, Likely, Imminent." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="The model behind Devereux Slough Breach Watch" />
+	<meta name="twitter:image" content="https://garrettgcraig.com/devereux/media/og/breach-watch.jpg?v=3" />
 	<link rel="stylesheet" href="/assets/css/brand.css" />
 	<link rel="stylesheet" href="/devereux/style.css" />
 	<meta name="theme-color" content="#121A21" />
@@ -39,6 +45,107 @@
 	<link rel="apple-touch-icon" href="/devereux/apple-touch-icon.png?v=3" />
 	<link rel="manifest" href="/devereux/manifest.webmanifest" />
 	<meta name="apple-mobile-web-app-title" content="Breach Watch" />
+	<meta property="og:locale" content="en_US" />
+	<meta name="geo.region" content="US-CA" />
+	<meta name="geo.placename" content="Devereux Slough, Goleta, California" />
+	<meta name="geo.position" content="34.4155;-119.8755" />
+	<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://garrettgcraig.com/devereux/model/#article",
+   "url": "https://garrettgcraig.com/devereux/model/",
+   "headline": "The model behind Breach Watch",
+   "name": "Devereux Slough Breach Model: How Breach Watch Forecasts",
+   "description": "How Devereux Slough Breach Watch forecasts when the berm at Coal Oil Point Reserve will breach, and how the model did on every recorded breach.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://garrettgcraig.com/#website"
+   },
+   "author": {
+    "@id": "https://garrettgcraig.com/#garrett"
+   },
+   "about": {
+    "@id": "https://garrettgcraig.com/devereux/#devereux-slough"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Garrett G. Craig",
+      "item": "https://garrettgcraig.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Devereux Slough Breach Watch",
+      "item": "https://garrettgcraig.com/devereux/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Model",
+      "item": "https://garrettgcraig.com/devereux/model/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Place",
+   "@id": "https://garrettgcraig.com/devereux/#devereux-slough",
+   "name": "Devereux Slough",
+   "description": "A seasonal coastal lagoon at the west end of Isla Vista in Goleta, California. Its mouth at Sands Beach lies in UC Santa Barbara's Coal Oil Point Reserve, and its restored north arms run through North Campus Open Space. A sand berm closes the mouth for much of the year until winter rain breaches it.",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 34.4155,
+    "longitude": -119.8755
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Goleta",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "containedInPlace": {
+    "@type": "Place",
+    "name": "Coal Oil Point Reserve",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Goleta",
+     "addressRegion": "CA",
+     "addressCountry": "US"
+    }
+   },
+   "containsPlace": [
+    {
+     "@type": "Place",
+     "name": "Sands Beach"
+    },
+    {
+     "@type": "Place",
+     "name": "North Campus Open Space"
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://garrettgcraig.com/#website",
+   "name": "Garrett G. Craig",
+   "url": "https://garrettgcraig.com/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://garrettgcraig.com/#garrett",
+   "name": "Garrett G. Craig",
+   "url": "https://garrettgcraig.com/"
+  }
+ ]
+}
+	</script>
 </head>
 <body>
 	<script>if (document.documentElement.classList.contains("dark-mode-preload")) document.body.classList.add("dark-mode");</script>
@@ -59,7 +166,7 @@
 
 	<footer>
 		<div class="wrap">
-			Model and page by <a href="/">Garrett G. Craig</a>. Data: CCBER (UC Santa Barbara), UC Davis Coastal Oceanography Group and California State Parks, NOAA, CoCoRaHS, Iowa Environmental Mesonet, NDBC.
+			Model and page by <a href="/">Garrett G. Craig</a>. Data: CCBER (UC Santa Barbara), UC Davis Coastal Oceanography Group and California State Parks, NOAA, CoCoRaHS, Iowa Environmental Mesonet, NDBC. Devereux Slough is a seasonal lagoon at Coal Oil Point Reserve and North Campus Open Space, at the west end of Isla Vista in Goleta, California.
 		</div>
 	</footer>
 
