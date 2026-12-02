@@ -8,7 +8,7 @@ import { buildStatus } from "./devereux-api.mjs";
 import { SHOW_FT, statusToShown } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
 import { store as siteStore } from "../lib/devereux-gefs.mjs";
-import { logBreachAlert } from "./devereux-event-log.mjs";
+import { logBreachAlert, recordLiveBreach } from "./devereux-event-log.mjs";
 
 export default async () => {
   const s = store();
@@ -18,6 +18,8 @@ export default async () => {
   const now = new Date().toISOString();
   // keep every hourly status as issued, so a storm's forecasts can be checked against what happened
   try { await siteStore()?.setJSON(`event-log/status/${now.slice(0, 16)}`, status); } catch (e) { console.log(`event-log: ${e.message}`); }
+  // once a breach day is over, score that breach as the page showed it, for the Model tab
+  const scored = await recordLiveBreach(siteStore(), status, SHOW_FT);
   const d = decideAlert(prev, status, now);
   let result = null;
   if (d.send) result = await broadcast(d.alert);
@@ -46,7 +48,7 @@ export default async () => {
       await logBreachAlert(siteStore(), { via: "hourly check", sent_at: new Date().toISOString(), opening, result: breach });
     }
   }
-  console.log(JSON.stringify({ send: d.send, peak: status.peak?.p, mouth: status.mouth?.state, result, breach }));
+  console.log(JSON.stringify({ send: d.send, peak: status.peak?.p, mouth: status.mouth?.state, result, breach, scored }));
 };
 
 export const config = { schedule: "5 * * * *" };
