@@ -5,7 +5,7 @@
 // (devereux-breach-check.mjs), saves the status as issued (event-log/status/), and sends its breach alert if that check missed one the status found.
 import { decideAlert, decideBreachAlert, measuredFromStatus } from "../../devereux/alerts.js";
 import { buildStatus } from "./devereux-api.mjs";
-import { statusToShown } from "../../devereux/datum.js";
+import { SHOW_FT, statusToShown } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
 import { store as siteStore } from "../lib/devereux-gefs.mjs";
 import { logBreachAlert } from "./devereux-event-log.mjs";
@@ -21,7 +21,14 @@ export default async () => {
   const d = decideAlert(prev, status, now);
   let result = null;
   if (d.send) result = await broadcast(d.alert);
-  const mouth = status.mouth ? { state: status.mouth.state, since: status.mouth.since, first_of_season: Boolean(status.mouth.first_of_season), rain: measuredFromStatus(status) } : null;
+  // what the early breach notices need (devereux-breach-check.mjs): today's and yesterday's breach chance,
+  // the last wet hour, and today's breach level on the model's datum
+  const pToday = (status.outlook || []).find((r) => r.date === status.today)?.p ?? null;
+  const pg = prev.mouth?.gate;
+  const gate = { date: status.today, p_today: pToday, p_yesterday: pg?.date === status.today ? pg.p_yesterday : pg?.date ? pg.p_today : null,
+    last_wet_ms: status.recent?.last_wet_hour_at ? Date.parse(status.recent.last_wet_hour_at) : null,
+    breach_level_ft: status.stage?.breach_level_today_ft != null ? status.stage.breach_level_today_ft - SHOW_FT : null };
+  const mouth = status.mouth ? { state: status.mouth.state, since: status.mouth.since, first_of_season: Boolean(status.mouth.first_of_season), rain: measuredFromStatus(status), gate } : null;
   await s.setJSON("state", { ...d.state, mouth, checked: now, last_peak: status.peak ? { date: status.peak.date, p: status.peak.p } : null, ...(result ? { last_send: { at: now, result } } : {}) });
 
   // breach detected by the status's own reading of the live sensor

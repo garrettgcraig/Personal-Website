@@ -5,7 +5,7 @@
 // (devereux-alert-check.mjs) saves the mouth state and the measured rain this reads, and sends
 // the same alert itself if this check missed it. One alert per opening. Every run is kept in
 // the event log (event-log/breach-check/), with the newest reading it saw, so a late alert can be traced.
-import { decideBreachAlert, latestOpening } from "../../devereux/alerts.js";
+import { decideBreachAlert, decideEarly, latestOpening } from "../../devereux/alerts.js";
 import { sensor } from "./devereux-api.mjs";
 import { SHOW_FT } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
@@ -41,9 +41,22 @@ export default async () => {
     await s.setJSON("breach", { ...d.state, result, via: "5-minute check" });
     await logBreachAlert(log, { via: "5-minute check", sent_at: new Date().toISOString(), opening, result });
   }
+  // the softer early notices on forecast breach days; the breach alert ends them
+  const early = (await s.get("early", { type: "json" })) || {};
+  let earlyResult = null;
+  if (d.send || found) {
+    if (early.stage === "may" || early.stage === "still") await s.setJSON("early", { ...early, stage: "ended", ended: "breached", at: runAt });
+  } else {
+    const e = decideEarly(early, readings, st.mouth.gate, runAt, SHOW_FT);
+    if (e.send) {
+      await s.setJSON("early", e.state);
+      earlyResult = await broadcast(e.alert, "breach");
+      await logBreachAlert(log, { via: `early: ${e.state.stage === "ended" ? e.state.ended : e.state.stage}`, sent_at: new Date().toISOString(), alert: e.alert, result: earlyResult });
+    } else if (e.state !== early) await s.setJSON("early", e.state);
+  }
   const last = readings.at(-1);
   await logBreachCheck(log, [runAt, "closed", last?.t ?? null, r3(last?.ft), found?.detected ?? null, found?.rule ?? null, d.send], runAt);
-  console.log(JSON.stringify({ opening, send: d.send, result, newest_reading: last?.t ?? null }));
+  console.log(JSON.stringify({ opening, send: d.send, result, early: earlyResult, newest_reading: last?.t ?? null }));
 };
 
 export const config = { schedule: "*/5 * * * *" };
