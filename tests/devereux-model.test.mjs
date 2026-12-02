@@ -424,3 +424,13 @@ test("forecast: scoreRain rescores a day on the rain still to come and leaves it
   assert.ok(left.p < full.p);
   assert.equal(left.stage_ft, full.stage_ft);
 });
+
+test("breach time is the last peak reading before detection", async () => {
+  const { breachPeakTime } = await import("../devereux/model.js");
+  const t0 = Date.parse("2026-12-02T00:00:00Z"), M = 300000;
+  const lv = [9.67, 9.681, 9.675, 9.681, 9.674, 9.65, 9.5, 9.0];
+  const rows = lv.map((ft, i) => ({ t: t0 + i * M, ft }));
+  assert.equal(breachPeakTime(rows, t0 + 7 * M), t0 + 3 * M);
+  assert.equal(breachPeakTime(rows, t0 + 7 * M, 0.05), t0 + 7 * M); // only the newest reading in a 3-minute window
+  assert.equal(breachPeakTime([], t0), null);
+});

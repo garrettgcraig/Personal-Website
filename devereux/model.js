@@ -338,6 +338,16 @@ export const BREACH_RULE = { drop_ft: 0.5, window_h: 6, hours: 1, rain_in: 0.5, 
  */
 export const QUICK_RULE = { drop_ft: 0.4, window_h: 3, avg_min: 15, rain_in: 0.5, rain_days: 3, rule: "quick" };
 /**
+ * When a breach happened: the time of the slough's highest 5-minute reading in the lookbackH
+ * hours before it was detected (the last one, if the peak level repeats), which is the top of
+ * the level just before the fall. readings: [{t, ft}]. Returns epoch ms, or null.
+ */
+export function breachPeakTime(readings, detectedMs, lookbackH = 12) {
+  let best = null;
+  for (const r of readings) if (r.t <= detectedMs && r.t >= detectedMs - lookbackH * 3600000 && (!best || r.ft >= best.ft)) best = r;
+  return best?.t ?? null;
+}
+/**
  * The season's first breach comes off a berm that has built all summer, with the slough high
  * (8.9 to 10.4 ft at the peak in the record) and the fall fast. So before the season's first
  * breach, a smaller fall counts once the slough has stood at level_ft or higher in the past
