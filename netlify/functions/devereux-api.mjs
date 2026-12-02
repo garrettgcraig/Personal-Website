@@ -8,7 +8,7 @@ import { getStore } from "@netlify/blobs";
 import { statusToShown } from "../../devereux/datum.js";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { FIRST_RULE, addDays, breachHoursNow, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
+import { FIRST_RULE, addDays, breachHoursNow, breachPeakTime, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -464,6 +464,18 @@ export async function buildStatus(now = new Date()) {
       const date = q && pacificDate(q.t);
       if (q && date >= lastLogged.date) events.push({ date, state: "open", source: "live water-level sensor", time: new Date(q.t).toISOString(), detected_at: new Date(q.detected).toISOString() });
     }
+  }
+  // A breach the sensor found is dated to the slough's peak just before the fall, from the
+  // 5-minute readings (the event log keeps them past the 6 hours the live read covers).
+  const opened = events.at(-1);
+  if (opened?.state === "open" && opened.source === "live water-level sensor" && opened.detected_at) {
+    const det = Date.parse(opened.detected_at);
+    const days = [...new Set([pacificDate(det - 12 * 3600000), pacificDate(det)])];
+    const logged = await Promise.all(days.map((d) => blobs?.get(`event-log/level5/${d}`, { type: "json" }).catch(() => null)));
+    const rows = new Map(logged.flatMap((j) => j?.readings || []));
+    for (const r of live5 || []) rows.set(r.t, r.ft);
+    const t = breachPeakTime([...rows].map(([t, ft]) => ({ t, ft })), det);
+    if (t != null) { opened.time = new Date(t).toISOString(); opened.date = pacificDate(t); }
   }
   const last = events.at(-1);
   if (!last) warnings.push("No mouth-state record could be loaded.");
