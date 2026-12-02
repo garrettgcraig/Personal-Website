@@ -151,7 +151,15 @@ function levelChartSvg(s, range) {
   if (end - start <= 400) ys.push(...subPts.filter((p) => vis(p.x)).map((p) => p.y));
   ys.push(...tide.ys);
   const yMin = Math.floor(Math.min(...ys, 4) - 0.3), yMax = Math.ceil(Math.max(...ys, 8) + 0.3);
-  const breaches = (EVENTS ? EVENTS.events.filter((e) => e.type === "breach").map((e) => e.start.slice(0, 10)) : HISTORY?.breaches || []).map(dayNum).filter(vis);
+  const breaches = (EVENTS ? EVENTS.events.filter((e) => e.type === "breach").map((e) => e.start.slice(0, 10)) : HISTORY?.breaches || []).map(dayNum);
+  // breaches newer than the static record, from the live status (the sensor or CCBER's log),
+  // marked at the breach time when the sensor dated it
+  for (const e of s.mouth?.recent_events || []) {
+    if (e.state !== "open") continue;
+    const x = e.time ? toX(Date.parse(e.time)) : dayNum(e.date);
+    if (!breaches.some((b) => Math.abs(b - x) < 3)) breaches.push(x);
+  }
+  const breachMarks = breaches.filter(vis);
   // The forecast starts from the newest sensor reading. Today's forecast value is the level
   // by the end of today (a mid-day reading rolls on to day's end), so it sits at midnight.
   const fcX = (r) => (r.date === s.today && r.phase === "forecast" ? dayNum(r.date) + 0.5 : dayNum(r.date));
@@ -186,7 +194,7 @@ function levelChartSvg(s, range) {
       ...(span <= 400 ? [{ type: "line", color: css("--color-text"), width: span > 120 ? 1 : 1.3, opacity: 0.85, gap: 0.25, points: subPts }] : []),
       ...(latest ? [{ type: "dots", color: css("--color-accent"), r: 4.5, points: [{ x: latest.x, y: latest.y, title: `latest reading ${latest.y.toFixed(2)} ft` }] }] : []),
     ],
-    vlines: breaches.map((x) => ({ x, color: css("--breach") })),
+    vlines: breachMarks.map((x) => ({ x, color: css("--breach") })),
     y2: showRain ? (() => {
       const bars = rainBars(s, start, end);
       const peak = Math.max(0.5, ...bars.filter((b) => b.x1 >= start).map((b) => b.y));

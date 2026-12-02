@@ -192,12 +192,18 @@
         "peak_ft": 7.91,
         "days_closed": 13,
         "mature": false
+      },
+      {
+        "date": "2026-12-01",
+        "peak_ft": 9.68,
+        "days_closed": 269,
+        "mature": true
       }
     ],
     "mature_min_ft": 9.28,
     "mature_max_ft": 10.44,
-    "mature_median_ft": 9.635000000000002,
-    "mature_n": 6,
+    "mature_median_ft": 9.68,
+    "mature_n": 7,
     "mature_days": 120
   },
   "best": {
