@@ -42,7 +42,7 @@ const LO = 1e-4, lg = (v) => Math.log10(Math.max(LO, v));
 const logTicks = [1e-4, 1e-3, 1e-2, 1e-1, 1];
 const logFmt = (v) => ({ "-4": "0.0001", "-3": "0.001", "-2": "0.01", "-1": "0.1", "0": "1" }[String(Math.round(v))] ?? "");
 
-function render(R, LB = []) {
+function render(R, LB = [], SH = null) {
   const L = R.levels, n = R.n_breaches;
   const FT = R.forecast_test, FTL = FT?.[FT.kind];
   const K = Object.fromEntries(R.coef.map((c) => [c.term, c.coef]));
@@ -96,14 +96,14 @@ function render(R, LB = []) {
   });
   const weakest = each.reduce((m, b) => (b.p < m.p ? b : m));
 
-  // --- slough rise per storm: observed vs fitted
-  const S = R.rise.storms.map((s) => ({ ...s, stage0: Math.round((s.stage0 + SHOW_FT) * 100) / 100 }));
+  // --- slough rise per storm: observed vs fitted, with each storm's details on hover or tap
+  const S = R.rise.storms.map((s) => ({ ...s, stage0: Math.round((s.stage0 + SHOW_FT) * 100) / 100, ...stormDetails(s, SH) }));
   const rmax = Math.ceil(Math.max(...S.map((s) => Math.max(s.rise, s.fit))) * 2) / 2;
   const riseChart = plot({
     width: half(), height: 280, x: [0, rmax], y: [0, rmax], xTicks: [0, 1, 2, 3, 4].filter((v) => v <= rmax), yTicks: [0, 1, 2, 3, 4].filter((v) => v <= rmax),
     xLabel: "predicted rise, ft", yLabel: "observed rise, ft",
     draw: ({ X, Y }) => `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(rmax)}" y2="${Y(rmax)}" stroke="${css("--color-muted")}" stroke-dasharray="3 4"/>`
-      + S.map((s) => `<circle cx="${X(s.fit)}" cy="${Y(s.rise)}" r="5" fill="${C.sage}" opacity="0.85"><title>${esc(`${day(s.start)}: ${s.total} in on a ${s.stage0} ft slough, rose ${s.rise} ft (model ${s.fit})`)}</title></circle>`).join(""),
+      + S.map((s, i) => `<g class="storm" data-i="${i}" tabindex="0" role="button" aria-label="${esc(stormLabel(s))}"><circle class="dot" cx="${X(s.fit)}" cy="${Y(s.rise)}" r="5" fill="${C.sage}" opacity="0.85"/><circle class="hit" cx="${X(s.fit)}" cy="${Y(s.rise)}" r="11" fill="transparent"/></g>`).join(""),
   });
 
   const fmtv = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
@@ -235,18 +235,94 @@ function render(R, LB = []) {
           <tbody>${riseRows}</tbody>
         </table>
       </div>
-      <div>${riseChart}</div>
+      <div class="storm-chart">${riseChart}<div class="storm-tip" role="status" hidden></div><p class="note storm-hint">Hover over a dot, or tap it on a phone, to see that storm.</p></div>
     </div>
   </section>`;
+  wireStorms(S);
 }
+
+// Details for one storm, from the same daily level and rain record the fit used.
+function stormDetails(s, SH) {
+  const peak = Math.round((s.stage0 + s.rise + SHOW_FT) * 100) / 100;
+  if (!SH) return { peak };
+  const rain = new Map(SH.rain.map(([d, v]) => [d, v])), lvl = new Map(SH.stage.map(([d, v]) => [d, v]));
+  const iso = (x) => new Date(x * 86400000).toISOString().slice(0, 10);
+  const r = (x) => rain.get(iso(x)) || 0;
+  // a storm runs while rain keeps falling, with one-day gaps allowed (as in the fit)
+  const t0 = dnum(s.start); let t1 = t0;
+  while (r(t1 + 1) >= 0.05 || r(t1 + 2) >= 0.05) t1++;
+  let wettest = 0, peakDay = null, best = -Infinity;
+  for (let x = t0; x <= t1; x++) wettest = Math.max(wettest, r(x));
+  for (let x = t0; x <= t1 + 3; x++) { const v = lvl.get(iso(x)); if (v != null && v > best) { best = v; peakDay = iso(x); } }
+  const end = iso(t1), nextBreach = SH.breaches.find((b) => b > end) || null;
+  return { peak, end, days: t1 - t0 + 1, wettest: Math.round(wettest * 100) / 100, peakDay, nextBreach, gap: nextBreach ? Math.round(dnum(nextBreach) - t1) : null };
+}
+const span = (a, b) => {
+  if (!b || a === b) return day(a);
+  const [ya, yb] = [a.slice(0, 4), b.slice(0, 4)];
+  return ya === yb ? `${day(a, { month: "short", day: "numeric" })} to ${day(b)}` : `${day(a)} to ${day(b)}`;
+};
+const stormLabel = (s) => `${span(s.start, s.end)}: ${s.total} in of rain, rose ${s.rise} ft, predicted ${s.fit} ft`;
+function stormTip(s) {
+  const diff = Math.round((s.rise - s.fit) * 100) / 100;
+  const miss = Math.abs(diff) < 0.05 ? "right on the prediction" : `${Math.abs(diff).toFixed(2)} ft ${diff > 0 ? "more" : "less"} than predicted`;
+  const rows = [
+    ["Storm rain", `${s.total.toFixed(2)} in${s.days > 1 ? `, ${s.wettest.toFixed(2)} in on the wettest day` : ""}`],
+    ["Level before", `${s.stage0.toFixed(2)} ft`],
+    ["Highest level", `${s.peak.toFixed(2)} ft${s.peakDay ? ` on ${day(s.peakDay, { month: "short", day: "numeric" })}` : ""}`],
+    ["Predicted rise", `${s.fit.toFixed(2)} ft`],
+    ["Actual rise", `${s.rise.toFixed(2)} ft, ${miss}`],
+    ["Breach", s.nextBreach ? `No. The mouth stayed closed; the next breach came ${day(s.nextBreach)}, ${s.gap} day${s.gap === 1 ? "" : "s"} after the rain ended.` : "No. The mouth stayed closed."],
+  ];
+  return `<div class="tt-head">${esc(span(s.start, s.end))}${s.days ? `<span>${s.days} day${s.days === 1 ? "" : "s"} of rain</span>` : ""}</div>`
+    + `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+}
+
+// Hover (mouse), tap (touch) or focus (keyboard) a dot to show its storm; tap elsewhere to close.
+function wireStorms(S) {
+  const box = app.querySelector(".storm-chart"), tip = box?.querySelector(".storm-tip");
+  if (!box || !tip) return;
+  let pinned = null;
+  const show = (g) => {
+    box.querySelectorAll(".storm.on").forEach((e) => e.classList.remove("on"));
+    g.classList.add("on");
+    tip.innerHTML = stormTip(S[+g.dataset.i]);
+    tip.hidden = false;
+    // on a narrow screen the details sit under the chart instead of covering the dots
+    tip.classList.toggle("below", box.clientWidth < 560);
+    if (tip.classList.contains("below")) { tip.style.left = tip.style.top = ""; return; }
+    const b = box.getBoundingClientRect(), d = g.querySelector(".dot").getBoundingClientRect();
+    const cx = d.left + d.width / 2 - b.left, cy = d.top + d.height / 2 - b.top;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = cx + 14, top = cy - h - 10;
+    if (left + w > b.width) left = cx - w - 14;
+    if (left < 0) left = Math.max(0, Math.min(b.width - w, cx - w / 2));
+    if (top < 0) top = cy + 14;
+    tip.style.left = `${left}px`; tip.style.top = `${top}px`;
+  };
+  const hide = () => { tip.hidden = true; box.querySelectorAll(".storm.on").forEach((e) => e.classList.remove("on")); };
+  box.querySelectorAll(".storm").forEach((g) => {
+    g.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !pinned) show(g); });
+    g.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !pinned) hide(); });
+    g.addEventListener("click", (e) => { e.stopPropagation(); if (pinned === g) { pinned = null; hide(); } else { pinned = g; show(g); } });
+    g.addEventListener("focus", () => show(g));
+    g.addEventListener("blur", () => { if (!pinned) hide(); });
+    g.addEventListener("keydown", (e) => { if (e.key === "Escape") { pinned = null; hide(); g.blur(); } });
+  });
+  closeStormTip = (e) => { if (pinned && !box.contains(e.target)) { pinned = null; hide(); } };
+}
+let closeStormTip = null;
+document.addEventListener("click", (e) => closeStormTip?.(e));
 
 async function load() {
   try {
-    // breaches since the report, as the live page scored them; the page works without them
-    const [R, LB] = await Promise.all([fetch("/devereux/model-report.json").then((r) => r.json()),
-      fetch("/devereux/api/compare-log?key=event-log/breaches").then((r) => (r.ok ? r.json() : null)).then((j) => j?.breaches || []).catch(() => [])]);
-    render(R, LB);
-    window.__m = [R, LB];
+    // breaches since the report, as the live page scored them, and the daily level and rain record that
+    // gives each storm's dates and highest level; the page works without either
+    const [R, LB, SH] = await Promise.all([fetch("/devereux/model-report.json").then((r) => r.json()),
+      fetch("/devereux/api/compare-log?key=event-log/breaches").then((r) => (r.ok ? r.json() : null)).then((j) => j?.breaches || []).catch(() => []),
+      fetch("/devereux/stage-history.json").then((r) => r.json()).catch(() => null)]);
+    render(R, LB, SH);
+    window.__m = [R, LB, SH];
   } catch (e) {
     app.innerHTML = `<div class="loading">Couldn't load the model results (${esc(e.message)}).</div>`;
   }
