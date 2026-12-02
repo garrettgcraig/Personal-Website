@@ -172,6 +172,17 @@ export function measuredRain(rain, today, sf) {
   return out;
 }
 
+// End of the newest hour (epoch ms) with at least 0.01 in at the Coal Oil Point gauge, or the
+// radar estimate for hours the gauge hasn't reported, over today and yesterday; null if none.
+export function lastWetHour(today, crn, mrms) {
+  let last = null;
+  for (const k of [...dayHourKeys(addDays(today, -1)), ...dayHourKeys(today)]) {
+    const v = crn?.hourly?.[k] ?? mrms?.hourly?.[k];
+    if (v != null && v >= 0.01) last = Date.parse(`${k}:00Z`) + 8 * 3600000;
+  }
+  return last;
+}
+
 export function rainSoFar(today, crn, mrms) {
   let soFar = 0, filled = 0, filledHours = 0, asOf = null;
   for (const k of dayHourKeys(today)) {
@@ -630,6 +641,7 @@ export async function buildStatus(now = new Date()) {
     peak_heavy: peakHeavy,
     recent: {
       rain: rain.filter((r) => r.date >= addDays(today, -30) && r.date < today),
+      last_wet_hour_at: (() => { const t = lastWetHour(today, crn, mrms); return t == null ? null : new Date(t).toISOString(); })(),
       season_rain_in: rain.filter((r) => r.date >= wyStart(today) && r.date < today).reduce((a, r) => a + (r.rain_in || 0), 0),
       season_missing_days: rain.filter((r) => r.date >= wyStart(today) && r.date < today && r.rain_in == null).length,
       season_filled_days: rain.filter((r) => r.date >= wyStart(today) && r.date < today && r.filled_hours).length,

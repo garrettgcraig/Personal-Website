@@ -108,7 +108,7 @@ export function alertEmailHtml(msg, unsub) {
     + `<h2 style="font-size:20px;margin:0 0 8px">${esc(msg.title)}</h2><p>${esc(e?.lead ?? msg.body)}</p>`
     + (e?.meaning ? `<p>${esc(e.meaning)}</p>` : "")
     + now + table
-    + `<p><a href="${msg.url}" style="color:#2D5A7B">${msg.kind === "breach" ? "See the live level" : "See the full outlook"}</a> · <a href="${msg.url}history/" style="color:#2D5A7B">Past breaches</a></p>`
+    + `<p><a href="${msg.url}" style="color:#2D5A7B">${msg.kind?.startsWith("breach") ? "See the live level" : "See the full outlook"}</a> · <a href="${msg.url}history/" style="color:#2D5A7B">Past breaches</a></p>`
     + `<p style="color:#56606A;font-size:13px"><a href="${unsub}" style="color:#56606A">Unsubscribe</a></p>`);
 }
 

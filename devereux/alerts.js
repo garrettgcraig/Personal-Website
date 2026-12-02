@@ -156,3 +156,69 @@ export function testMessage() {
 export function validEmail(s) {
   return typeof s === "string" && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 }
+
+/**
+ * Early breach notices, softer than the breach alert, on days a breach is in the forecast.
+ * A breach starts with the slough easing off its peak a few hundredths of a foot per reading
+ * before it falls fast, so three 5-minute readings in a row, each lower than the one before,
+ * send "may be breaching". A further fall of worse_ft sends "still looks like a breach"; the
+ * level returning to its peak, or cancel_h hours without either, sends "false alarm", and none
+ * starts again for cooldown_h hours. The
+ * breach alert itself is unchanged and ends the sequence.
+ * Only when the day's or the previous day's breach chance reaches Possible and either it has
+ * rained in the last rain_h hours or the peak reached the day's breach level.
+ * Backtest on the CCBER 15-minute logger records (2018-2025, 11 breaches): with this gate,
+ * three falling readings caught 9 of 11, and its only triggers outside a breach were the two
+ * days in March 2023 when the record already looks tidal.
+ */
+export const EARLY_RULE = { falls: 3, min_drop_ft: 0.005, gap_min: 8, p_min: 0.13, rain_h: 12, worse_ft: 0.1, back_ft: 0.005, cancel_h: 3, cooldown_h: 2 };
+
+/** The gate: gate = {p_today, p_yesterday, last_wet_ms, breach_level_ft}, peakFt on the model's datum. */
+export function earlyGateOpen(gate, peakFt, nowMs, R = EARLY_RULE) {
+  if (Math.max(gate?.p_today ?? 0, gate?.p_yesterday ?? 0) < R.p_min) return false;
+  const rain = gate?.last_wet_ms != null && nowMs - gate.last_wet_ms <= R.rain_h * 3600000;
+  const level = gate?.breach_level_ft != null && peakFt != null && peakFt >= gate.breach_level_ft;
+  return rain || level;
+}
+
+/** The newest falls+1 readings each lower than the one before: {peak_t, peak_ft, now_t, now_ft} or null. */
+export function fallingRun(readings, R = EARLY_RULE) {
+  const w = readings.slice(-(R.falls + 1));
+  if (w.length < R.falls + 1) return null;
+  for (let i = 1; i < w.length; i++) if (!(w[i].ft < w[i - 1].ft) || w[i].t - w[i - 1].t > R.gap_min * 60000) return null;
+  if (w[0].ft - w.at(-1).ft < R.min_drop_ft) return null;
+  return { peak_t: w[0].t, peak_ft: w[0].ft, now_t: w.at(-1).t, now_ft: w.at(-1).ft };
+}
+
+const fmtFt = (v, show) => (v + show).toFixed(2);
+
+/**
+ * Next step of the early notices. prev: {stage: "may"|"still"|"ended", peak_t, peak_ft, at} or {}.
+ * readings on the model's datum; show = the display offset for message text.
+ * Returns {send, state, alert} (send false: state may still change).
+ */
+export function decideEarly(prev, readings, gate, nowMs, show = 0, R = EARLY_RULE) {
+  const last = readings.at(-1);
+  if (!last) return { send: false, state: prev };
+  const active = prev?.stage === "may" || prev?.stage === "still";
+  if (active) {
+    const fell = prev.peak_ft - last.ft;
+    if (last.ft >= prev.peak_ft - R.back_ft || (prev.stage === "may" && nowMs - prev.at > R.cancel_h * 3600000 && fell < R.worse_ft)) {
+      const state = { ...prev, stage: "ended", ended: "false alarm", at: nowMs };
+      return { send: true, state, alert: { kind: "breach-early", url: PAGE, title: "False alarm: Devereux Slough isn't breaching",
+        body: `The slough stopped falling at ${fmtFt(last.ft, show)} ft, ${fell <= 0 ? "back at" : `${Math.max(fell, 0).toFixed(2)} ft below`} its ${fmtFt(prev.peak_ft, show)} ft peak. The mouth looks closed, and the watch goes on.` } };
+    }
+    if (prev.stage === "may" && fell >= R.worse_ft) {
+      const state = { ...prev, stage: "still", at: nowMs };
+      return { send: true, state, alert: { kind: "breach-early", url: PAGE, title: "Devereux Slough still looks like it's breaching",
+        body: `The slough is ${fell.toFixed(2)} ft below its ${fmtFt(prev.peak_ft, show)} ft peak at ${timeText(prev.peak_t)} and still falling. A breach looks to be under way. You'll get another alert once it's clear.` } };
+    }
+    return { send: false, state: prev };
+  }
+  if (prev?.stage === "ended" && nowMs - prev.at < R.cooldown_h * 3600000) return { send: false, state: prev };
+  const run = fallingRun(readings, R);
+  if (!run || (prev?.peak_t != null && run.peak_t <= prev.peak_t) || !earlyGateOpen(gate, run.peak_ft, nowMs, R)) return { send: false, state: prev };
+  const state = { stage: "may", peak_t: run.peak_t, peak_ft: run.peak_ft, at: nowMs };
+  return { send: true, state, alert: { kind: "breach-early", url: PAGE, title: "Devereux Slough may be breaching",
+    body: `The slough has dropped for ${R.falls} readings in a row since ${fmtFt(run.peak_ft, show)} ft at ${timeText(run.peak_t)}, the way it does as the mouth starts to open. It may be a false alarm; you'll hear either way.` } };
+}

@@ -8,7 +8,7 @@ self.addEventListener("push", (event) => {
   const breach = msg.kind === "breach";
   event.waitUntil(self.registration.showNotification(msg.title, {
     body: msg.body, icon: "/devereux/icon-192.png", badge: "/devereux/icon-192.png",
-    tag: breach ? "devereux-breached" : "devereux-breach", renotify: true, silent: false, data: { url: msg.url },
+    tag: breach ? "devereux-breached" : msg.kind === "breach-early" ? "devereux-breach-early" : "devereux-breach", renotify: true, silent: false, data: { url: msg.url },
     ...(breach ? { requireInteraction: true, vibrate: [400, 150, 400, 150, 800] } : {}),
   }));
 });
