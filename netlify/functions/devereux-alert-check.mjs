@@ -8,6 +8,7 @@ import { buildStatus } from "./devereux-api.mjs";
 import { statusToShown } from "../../devereux/datum.js";
 import { broadcast, store } from "../lib/devereux-delivery.mjs";
 import { store as siteStore } from "../lib/devereux-gefs.mjs";
+import { logBreachAlert } from "./devereux-event-log.mjs";
 
 export default async () => {
   const s = store();
@@ -35,6 +36,7 @@ export default async () => {
       await s.setJSON("breach", b.state);
       breach = await broadcast(b.alert, "breach");
       await s.setJSON("breach", { ...b.state, result: breach, via: "hourly check" });
+      await logBreachAlert(siteStore(), { via: "hourly check", sent_at: new Date().toISOString(), opening, result: breach });
     }
   }
   console.log(JSON.stringify({ send: d.send, peak: status.peak?.p, mouth: status.mouth?.state, result, breach }));
