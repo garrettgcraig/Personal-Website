@@ -42,7 +42,7 @@ const LO = 1e-4, lg = (v) => Math.log10(Math.max(LO, v));
 const logTicks = [1e-4, 1e-3, 1e-2, 1e-1, 1];
 const logFmt = (v) => ({ "-4": "0.0001", "-3": "0.001", "-2": "0.01", "-1": "0.1", "0": "1" }[String(Math.round(v))] ?? "");
 
-function render(R, SH) {
+function render(R, LB = [], SH = null) {
   const L = R.levels, n = R.n_breaches;
   const FT = R.forecast_test, FTL = FT?.[FT.kind];
   const K = Object.fromEntries(R.coef.map((c) => [c.term, c.coef]));
@@ -80,16 +80,21 @@ function render(R, SH) {
     },
   });
 
-  // --- each breach: highest held-out score that day or the day before
-  const nb = bset.length;
+  // --- each breach: highest held-out score that day or the day before, then breaches since the
+  // report was built, scored as the live page showed them (event-log/breaches)
+  const lastFit = R.breaches.length ? dnum(R.breaches.at(-1).date) : -Infinity;
+  const liveB = LB.filter((b) => b.p != null && b.stage != null && b.rain != null && dnum(b.date) > lastFit + 2)
+    .map((b) => ({ ...b, stage: b.stage + SHOW_FT, x: dnum(b.date), live: true }));
+  const each = [...bset, ...liveB];
+  const nb = each.length;
   const perBreach = plot({
     width: half(), height: 300, x: [-0.5, nb - 0.5], y: [-4, 0], yTicks: logTicks.map(Math.log10), yFmt: logFmt,
-    xTicks: bset.map((_, i) => i).filter((i) => i % 2 === 0), xFmt: (i) => bset[i].date.slice(2, 7).replace("-", "/"),
+    xTicks: each.map((_, i) => i).filter((i) => i % 2 === 0), xFmt: (i) => each[i].date.slice(2, 7).replace("-", "/"),
     yLabel: "highest score, day of or before",
-    draw: ({ X, Y }) => levelLines(X, Y, -0.5, nb - 0.5) + bset.map((b, i) => `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(-4)}" y2="${Y(lg(b.p))}" stroke="${b.kind === "later" ? C.later : C.first}" stroke-width="2"/>`
+    draw: ({ X, Y }) => levelLines(X, Y, -0.5, nb - 0.5) + each.map((b, i) => `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(-4)}" y2="${Y(lg(b.p))}" stroke="${b.kind === "later" ? C.later : C.first}" stroke-width="2"/>`
       + `<circle cx="${X(i)}" cy="${Y(lg(b.p))}" r="5.5" fill="${b.kind === "later" ? C.later : C.first}"><title>${esc(`${day(b.date)}: score ${b.p.toFixed(3)}, ${b.kind} breach, berm ${b.days_closed} days old, ${b.stage} ft, ${b.rain} in that day`)}</title></circle>`).join(""),
   });
-  const weakest = bset.reduce((m, b) => (b.p < m.p ? b : m));
+  const weakest = each.reduce((m, b) => (b.p < m.p ? b : m));
 
   // --- slough rise per storm: observed vs fitted, with each storm's details on hover or tap
   const S = R.rise.storms.map((s) => ({ ...s, stage0: Math.round((s.stage0 + SHOW_FT) * 100) / 100, ...stormDetails(s, SH) }));
@@ -187,14 +192,14 @@ function render(R, SH) {
     <h2>Each breach</h2>
     <div class="cols">
       <div>
-        <p class="note">The highest score on the breach day or the day before, since a storm that runs past midnight spans two calendar days. The lowest, ${esc(day(weakest.date))}, came ${weakest.days_closed} days after the berm closed, with the slough at ${weakest.stage.toFixed(2)} ft and ${weakest.rain} in of rain that day.</p>
+        <p class="note">The highest score on the breach day or the day before, since a storm that runs past midnight spans two calendar days. The lowest, ${esc(day(weakest.date))}, came ${weakest.days_closed} days after the berm closed, with the slough at ${weakest.stage.toFixed(2)} ft and ${weakest.rain} in of rain that day.${liveB.length ? ` Breaches marked * came after the model was fit; their score is the highest the live page showed for the breach day or the day before, in forecasts issued before the breach.${liveB.filter((b) => b.before_miss).map((b) => ` On ${day(b.date)} the predicted breach hours passed with the mouth still closed, so the page lowered that day's score to cover only the rain still to come; the breach came later that day, and the score shown here is the one from before that change.`).join("")}` : ""}</p>
         ${legend([[C.first, "first of the season", "lollipop"], [C.later, "later", "lollipop"]])}
         ${perBreach}
       </div>
       <div>
         <table class="stats">
           <thead><tr><th>Breach</th><th>Berm age, days</th><th>Level, ft</th><th>Rain, in</th><th>Score</th></tr></thead>
-          <tbody>${bset.map((b) => `<tr><td>${esc(day(b.date))}</td><td>${b.days_closed}</td><td>${b.stage.toFixed(2)}</td><td>${b.rain.toFixed(2)}</td><td>${b.p.toFixed(3)}</td></tr>`).join("")}</tbody>
+          <tbody>${each.map((b) => `<tr><td>${esc(day(b.date))}${b.live ? "*" : ""}</td><td>${b.days_closed}</td><td>${b.stage.toFixed(2)}</td><td>${b.rain.toFixed(2)}</td><td>${b.p.toFixed(3)}</td></tr>`).join("")}</tbody>
         </table>
       </div>
     </div>
@@ -311,10 +316,13 @@ document.addEventListener("click", (e) => closeStormTip?.(e));
 
 async function load() {
   try {
-    // the daily level and rain record supplies each storm's dates and highest level; the chart still draws without it
-    const [R, SH] = await Promise.all([fetch("/devereux/model-report.json").then((r) => r.json()), fetch("/devereux/stage-history.json").then((r) => r.json()).catch(() => null)]);
-    render(R, SH);
-    window.__m = [R, SH];
+    // breaches since the report, as the live page scored them, and the daily level and rain record that
+    // gives each storm's dates and highest level; the page works without either
+    const [R, LB, SH] = await Promise.all([fetch("/devereux/model-report.json").then((r) => r.json()),
+      fetch("/devereux/api/compare-log?key=event-log/breaches").then((r) => (r.ok ? r.json() : null)).then((j) => j?.breaches || []).catch(() => []),
+      fetch("/devereux/stage-history.json").then((r) => r.json()).catch(() => null)]);
+    render(R, LB, SH);
+    window.__m = [R, LB, SH];
   } catch (e) {
     app.innerHTML = `<div class="loading">Couldn't load the model results (${esc(e.message)}).</div>`;
   }
