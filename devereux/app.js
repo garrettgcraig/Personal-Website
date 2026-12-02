@@ -679,10 +679,10 @@ function render(s) {
     <div class="sign">
       <figure class="crow"><img src="media/crow/devereux-crow.webp" width="560" height="521" alt="The Devereux Crow, a cartoon crow with binoculars, a field bag, a map, and a surfboard, waving in front of the slough." /><figcaption>Devereux Crow wants you to know...</figcaption></figure>
       <div class="sign-dial">
-        <p class="sign-title">${open ? (fresh ? `<strong class="sign-level">It Breached!</strong> Slough is tidal` : `<strong class="sign-level">The slough is now tidal.</strong>`) : peak && band48 ? `<strong class="sign-level">${SIGN[band48.key][0]}</strong> ${SIGN[band48.key][1]}` : "Breach likelihood"}</p>
+        <p class="sign-title">${open ? (fresh ? `<strong class="sign-level">It Breached!</strong> The slough is tidal` : `<strong class="sign-level">The slough is now tidal.</strong>`) : peak && band48 ? `<strong class="sign-level">${SIGN[band48.key][0]}</strong> ${SIGN[band48.key][1]}` : "Breach likelihood"}</p>
         <p class="sign-sub">${open ? `Mouth open since ${openedText(s.mouth)}` : "in the next 48 hours"}</p>
         ${dialSvg(p48, open || !peak, open)}
-        <p class="sign-read">${open ? (fresh ? "The slough is tidal. The watch starts again when the berm closes." : "The watch starts again when the berm closes.") + (cl?.median ? `<br/>Expected to close around <strong>${day(cl.median, { month: "short", day: "numeric" }).replace(/ /g, "\u00a0")}</strong>.` : "")
+        <p class="sign-read">${open ? "The watch starts again when the berm closes." + (cl?.median ? `<br/>Expected to close around <strong>${day(cl.median, { month: "short", day: "numeric" }).replace(/ /g, "\u00a0")}</strong>.` : "")
           : !peak ? "No outlook right now."
           : (bandOf(peak.p).key === "low" ? "Next 10 days: no chance of breach." + (reachHi && !heavyUp ? ` Only rain well above the forecast would bring the slough up to the breach level, around ${day(reachHi.date).replace(/ /g, "\u00a0")}.` : "") : `Next 10 days peak: <strong>${bandOf(peak.p).label}</strong>, ${day(peak.date).replace(/ /g, "\u00a0")}.`)
             + (heavyUp ? `<br/>If rain runs heavy: <strong>${bandOf(heavy.p).label}</strong>.` : "")
