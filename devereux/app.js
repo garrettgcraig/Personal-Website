@@ -511,7 +511,8 @@ function render(s) {
 
   let outlook;
   if (!s.mouth) outlook = "The mouth-state record couldn't be loaded, so there is no outlook right now.";
-  else if (open) outlook = "While the mouth is open the slough is tidal. The breach outlook starts again once waves close the berm.";
+  else if (open) outlook = "While the mouth is open the slough is tidal. The breach outlook starts again once waves close the berm."
+    + (s.closure?.median ? ` That is expected around ${day(s.closure.median, { month: "long", day: "numeric" })}, most likely during a stretch of neap tides (<a href="#closure">closure outlook</a>).` : "");
   else if (!peak) outlook = "There is no recent slough-level reading this water year, so the outlook is off.";
   else {
     // Closest the slough is forecast to come to the breach level in the next 10 days, after
@@ -641,6 +642,21 @@ function render(s) {
     xTicks: midnights(lh.map((h) => localH(new Date(h.t).toISOString()))), xFmt: localDayLabel, now: nowH,
   }) : "";
 
+  // --- mouth closure outlook (mouth open)
+  const cl = open ? s.closure : null;
+  const pctTxt = (p) => (p < 0.01 ? "under 1%" : p > 0.99 ? "over 99%" : `${Math.round(p * 100)}%`);
+  const longDay = (d) => day(d, { month: "long", day: "numeric" });
+  const winTxt = (w) => (w.from.slice(5, 7) === w.to.slice(5, 7) ? `${longDay(w.from)} to ${Number(w.to.slice(8))}` : `${longDay(w.from)} to ${longDay(w.to)}`);
+  const clDays = cl ? cl.days.filter((r) => !cl.p90 || r.date <= isoDay(dayNum(cl.p90) + 21)) : [];
+  const closureChart = cl && clDays.length ? chart({
+    width: fullW(), height: 220, left: 50, yLabel: "chance", yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`,
+    bands: cl.windows.filter((w) => w.to <= clDays.at(-1).date).map((w) => ({ x0: dayNum(w.from) - 0.5, x1: dayNum(w.to) + 0.5, color: COLORS.mist, opacity: 0.22 })),
+    series: [{ type: "line", color: PRED(), width: 2.2, points: clDays.map((r) => ({ x: dayNum(r.date), y: r.closed_by })) }],
+    y2: { dots: clDays.map((r) => ({ x: dayNum(r.date), y: r.high_tide_ft, title: `${day(r.date)}: highest tide ${r.high_tide_ft.toFixed(1)} ft, ${pctTxt(r.p)} chance of closing that day` })), min: 3, max: 8, fmt: (v) => v.toFixed(0), label: "high tide, ft", color: COLORS.sky, r: 2 },
+    xTicks: dayTicks(dayNum(clDays[0].date), dayNum(clDays.at(-1).date), 14), xFmt: shortDay,
+  }) : "";
+  const closureByDate = cl ? Object.fromEntries(cl.days.map((r) => [r.date, r])) : {};
+
   const srcEntries = Object.entries(s.sources);
   const sources = srcEntries.map(([k, v]) =>
     `<span class="${v.ok ? "" : "down"}" title="${esc(v.ok ? "updated " + v.at : v.error + (v.stale_from ? ", showing data from " + v.stale_from : ""))}">${esc(k.replace(/_/g, " "))}${v.ok ? "" : v.stale_from ? " (stale)" : " (down)"}</span>`).join(", ");
@@ -658,7 +674,7 @@ function render(s) {
         <p class="sign-title">${open ? (fresh ? `<strong class="sign-level">It Breached!</strong> Slough is tidal` : `<strong class="sign-level">The slough is now tidal.</strong>`) : peak && band48 ? `<strong class="sign-level">${SIGN[band48.key][0]}</strong> ${SIGN[band48.key][1]}` : "Breach likelihood"}</p>
         <p class="sign-sub">${open ? `Mouth open since ${openedText(s.mouth)}` : "in the next 48 hours"}</p>
         ${dialSvg(p48, open || !peak, open)}
-        <p class="sign-read">${open ? (fresh ? "The slough is tidal. The watch starts again when the berm closes." : "The watch starts again when the berm closes.")
+        <p class="sign-read">${open ? (fresh ? "The slough is tidal. The watch starts again when the berm closes." : "The watch starts again when the berm closes.") + (cl?.median ? `<br/>Expected to close around <strong>${day(cl.median, { month: "short", day: "numeric" }).replace(/ /g, "\u00a0")}</strong>.` : "")
           : !peak ? "No outlook right now."
           : (bandOf(peak.p).key === "low" ? "Next 10 days: no chance of breach." + (reachHi && !heavyUp ? ` Only rain well above the forecast would bring the slough up to the breach level, around ${day(reachHi.date).replace(/ /g, "\u00a0")}.` : "") : `Next 10 days peak: <strong>${bandOf(peak.p).label}</strong>, ${day(peak.date).replace(/ /g, "\u00a0")}.`)
             + (heavyUp ? `<br/>If rain runs heavy: <strong>${bandOf(heavy.p).label}</strong>.` : "")
@@ -700,7 +716,7 @@ function render(s) {
   <section class="block" id="watch">
     <h2>Breach Watch</h2>
     ${open ? `
-    <p class="intro" style="margin-top:var(--space-8)">The mouth is open${s.mouth?.source === "live water-level sensor" ? `: the live water level started dropping sharply at ${openedText(s.mouth)}, the sign of a breach` : ""}. While it's open the slough rises and falls with the tide, so there is nothing to forecast. Every day stays tidal until waves rebuild the berm and the tide stops reaching the slough (the live sensor shows that as two days with almost no tidal swing). Then the Breach Watch starts again.</p>
+    <p class="intro" style="margin-top:var(--space-8)">The mouth is open${s.mouth?.source === "live water-level sensor" ? `: the live water level started dropping sharply at ${openedText(s.mouth)}, the sign of a breach` : ""}. While it's open the slough rises and falls with the tide, so there is no breach to forecast. Every day stays tidal until waves rebuild the berm and the tide stops reaching the slough (the live sensor shows that as two days with almost no tidal swing). Then the Breach Watch starts again. Until then, the table gives each day's chance that the mouth closes.</p>
     <div class="split">
       <div>
         <h3 style="margin:var(--space-6) 0 0">Rain, inches per day</h3>
@@ -708,10 +724,17 @@ function render(s) {
         ${rainChart}
       </div>
       <div class="table-scroll"><table class="days">
-        <thead><tr><th>Day</th><th>Rain, in</th><th>Level</th></tr></thead>
-        <tbody>${ahead.map((r) => `<tr class="${r.date === s.today ? "today" : ""}"><td>${r.date === s.today ? "Today" : day(r.date)}</td><td>${rainCell(r)}</td><td class="lvl tidal"><span class="wave-ic" aria-hidden="true">${ICON_WAVE}</span>Tidal</td></tr>`).join("")}</tbody>
+        <thead><tr><th>Day</th><th>Rain, in</th>${cl ? `<th title="Highest predicted tide of the day, ft NAVD88">High tide, ft</th><th title="Chance the mouth closes that day, if it is still open that morning">Chance it closes</th>` : ""}<th>Level</th></tr></thead>
+        <tbody>${ahead.map((r) => { const c = closureByDate[r.date]; return `<tr class="${r.date === s.today ? "today" : ""}"><td>${r.date === s.today ? "Today" : day(r.date)}</td><td>${rainCell(r)}</td>${cl ? `<td>${c ? c.high_tide_ft.toFixed(1) : "n/a"}</td><td>${c ? pctTxt(c.p) : "n/a"}</td>` : ""}<td class="lvl tidal"><span class="wave-ic" aria-hidden="true">${ICON_WAVE}</span>Tidal</td></tr>`; }).join("")}</tbody>
       </table></div>
-    </div>` : `
+    </div>
+    ${cl ? `
+    <h3 id="closure" style="margin:var(--space-8) 0 0">When will the mouth close?</h3>
+    <p class="intro">Waves push sand back into the open mouth, and water flowing out scours it away. The mouth seals when the sand wins, and that is most likely during neap tides (the weak high tides of the two-week tide cycle), later in the season, and after a dry spell. Each day's chance below comes from those three things: the date, that day's highest predicted tide, and rain over the past few days (measured, then forecast, then typical rain for the month after the forecast runs out).</p>
+    <p class="after">${cl.median ? `Expected to close around <strong>${longDay(cl.median)}</strong> (even odds it has closed by then), with an 8 in 10 chance it closes between ${longDay(cl.p10)} and ${longDay(cl.p90)}.` : `Likely to stay open past ${longDay(cl.horizon_end)}.`} ${cl.likeliest && cl.likeliest.chance >= 0.05 ? `The likeliest stretch is the neap tides of ${winTxt(cl.likeliest)} (${pctTxt(cl.likeliest.chance)}).` : ""} Chance it closes in the next 10 days: <strong>${pctTxt(cl.within_10)}</strong>.</p>
+    ${legend([[PRED(), "chance the mouth has closed by each day", "line"], [COLORS.sky, "highest tide of the day (right axis)", "dot"], [COLORS.mist, "neap tides", "vband", 0.4]])}
+    ${closureChart}
+    <p class="note">Fit on the ${s.model?.closure?.skill?.openings ?? 17} openings from 2019 to 2026, with each closure dated from the logged water level: the first high tide that no longer flows in and out of the slough. Tested one opening at a time, with that opening left out of the fit, the expected date was off by a median of ${s.model?.closure?.skill?.median_miss_days ?? 4} days, and ${s.model?.closure?.skill?.in_80_band ?? 13} of ${s.model?.closure?.skill?.openings ?? 17} closures fell inside the 8 in 10 range. Short spring openings and long, wet winters are the hardest to call. Waves at the offshore buoys didn't improve the forecast, so they aren't used.</p>` : ""}` : `
     <p class="intro" style="margin-top:var(--space-8)">Each day's level comes from rain that day, rain so far this season, how long the berm has been building since the mouth closed, and the highest the slough has stood since then. The slough rises within hours of heavy rain and levels off about 6 to 8 hours after the rain stops, so a storm's rain day scores highest. On Likely and Imminent days the table also gives the most likely breach hours, a rough guide: past breaches came about 3 hours after the storm's heaviest hour of rain, so the window runs from 1 to 6 hours after that hour.</p>
     <div class="split">
       <div>

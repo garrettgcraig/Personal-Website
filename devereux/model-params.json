@@ -222,5 +222,35 @@
       "missed": "2020-04-06"
     },
     "source": "devereux-breach models/best_daily.json @df1e721"
+  },
+  "closure": {
+    "source": "devereux-breach closure study 2026-12-02 (17 openings, 2019-2026, 327 open days); closure = first high tide with no tidal exchange that starts a sealed stretch",
+    "intercept": 0.5592581050818067,
+    "coef": {
+      "months_since_oct1": 1.3115767479476583,
+      "high_tide_ft": -1.6586252393071694,
+      "rain_store": -2.573593533621416
+    },
+    "rain_store_days": 5,
+    "rain_store_monthly_mean": {
+      "1": 0.433,
+      "2": 0.424,
+      "3": 0.368,
+      "4": 0.155,
+      "5": 0.06,
+      "6": 0.025,
+      "7": 0.015,
+      "8": 0.015,
+      "9": 0.019,
+      "10": 0.063,
+      "11": 0.158,
+      "12": 0.365
+    },
+    "horizon_days": 150,
+    "skill": {
+      "openings": 17,
+      "median_miss_days": 4,
+      "in_80_band": 13
+    }
   }
 }

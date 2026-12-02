@@ -8,7 +8,7 @@ import { getStore } from "@netlify/blobs";
 import { statusToShown } from "../../devereux/datum.js";
 import params from "../../devereux/model-params.json" with { type: "json" };
 import localEvents from "../../devereux/mouth-events.json" with { type: "json" };
-import { FIRST_RULE, addDays, breachHoursNow, breachPeakTime, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
+import { FIRST_RULE, addDays, breachHoursNow, breachPeakTime, closureOutlook, dateRange, detectMouthEvents, forecast, iso, quickBreach, rollingHourly, stageOutlook, wyStart } from "../../devereux/model.js";
 import { correctedHourly, correction, forecastMaps, latestRun } from "../lib/devereux-gefs.mjs";
 import { MRMS_SCALE, mrmsLocal, store as mrmsStore, updateRecord } from "../lib/devereux-mrms.mjs";
 
@@ -277,6 +277,28 @@ async function tides(today) {
   ]).then((t) => t.map((x) => JSON.parse(x)));
   const pick = (arr, every = 1) => (arr || []).filter((_, i) => i % every === 0).map((x) => ({ t: x.t, ft: Number(x.v), type: x.type }));
   return { observed: pick(obs.data, 5), predicted: pick(pred.predictions), hilo: pick(hilo.predictions) };
+}
+
+// Highest predicted tide of each Pacific day from today out to the closure outlook's horizon,
+// from NOAA's hourly predictions (the closure model was fit on the hourly maximum). Kept in a blob
+// and fetched again once a day.
+export function dailyHighs(predictions) {
+  const highs = {};
+  for (const x of predictions || []) {
+    const d = x.t.slice(0, 10), v = Number(x.v);
+    if (Number.isFinite(v) && !(highs[d] >= v)) highs[d] = v;
+  }
+  return highs;
+}
+async function tideHighs(today, days, blobs) {
+  const cached = blobs ? await blobs.get("tide-highs", { type: "json" }).catch(() => null) : null;
+  if (cached?.made === today && cached.days >= days) return cached.highs;
+  const ymd = (d) => d.replaceAll("-", "");
+  const j = JSON.parse(await fetchText(`${NOAA}&product=predictions&interval=h&begin_date=${ymd(today)}&end_date=${ymd(addDays(today, days))}`, 20000));
+  const highs = dailyHighs(j.predictions);
+  if (!Object.keys(highs).length) throw new Error("no tide predictions");
+  if (blobs) await blobs.setJSON("tide-highs", { made: today, days, highs }).catch(() => {});
+  return highs;
 }
 
 // Nearest wave buoy that is reporting: CDIP 107 Goleta Point (NDBC 46216, about 3 mi
@@ -595,6 +617,18 @@ export async function buildStatus(now = new Date()) {
       warnings.push("The live water-level sensor is not reporting; the level comes from the weekly staff gauge.");
     }
   }
+  // Mouth open: when it is likely to close again (params.closure). Measured rain up to today,
+  // the forecast after, and the month's typical rain past the forecast's last day.
+  let closure = null;
+  if (last && mouthOpen && params.closure) {
+    const highs = await withFallback("tide_highs", () => tideHighs(today, params.closure.horizon_days, blobs), blobs, status);
+    if (highs) {
+      const rainByDate = {};
+      for (const r of rain) if (r.date < today || r.rain_in != null) rainByDate[r.date] = r.rain_in ?? 0;
+      closure = closureOutlook({ today, rainByDate, highTideByDate: highs, C: params.closure });
+      if (closure) closure.opened = last.date;
+    }
+  }
   const todayRow = outlook.find((r) => r.date === today) || null;
   const ahead = outlook.filter((r) => r.date >= today);
   const peak = ahead.reduce((m, r) => (r.p > (m?.p ?? -1) ? r : m), null);
@@ -637,6 +671,7 @@ export async function buildStatus(now = new Date()) {
       export: staff?.export ?? null,
     } : null,
     outlook,
+    closure,
     peak,
     peak_heavy: peakHeavy,
     recent: {
@@ -649,7 +684,7 @@ export async function buildStatus(now = new Date()) {
       waves: wave,
     },
     model: { exported: params.exported, thresholds: params.thresholds, skill: params.skill, crest: params.best?.crest || params.unified, best: params.best,
-      breach_levels: params.breach_levels, levels: params.levels, levels_record: params.levels_record, alert_threshold: params.alert_threshold },
+      breach_levels: params.breach_levels, closure: params.closure ? { skill: params.closure.skill } : null, levels: params.levels, levels_record: params.levels_record, alert_threshold: params.alert_threshold },
     forecast: gefs ? { source: "NOAA GEFS ensemble mean", run: gefs.run, available_at: gefs.available_at, correction: gefs.correction }
       : { source: "Open-Meteo (backup)" },
     sources: status,

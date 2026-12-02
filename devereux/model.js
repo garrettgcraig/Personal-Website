@@ -449,3 +449,63 @@ export function detectMouthEvents(hourly, startState, rainByDate = null, R = BRE
   }
   return events;
 }
+
+/**
+ * Mouth closure outlook while the mouth is open (devereux-breach closure study, params.closure).
+ * A daily logistic hazard: the chance the mouth closes on a day it starts open,
+ *   logit h = intercept + c1 * months since Oct 1 + c2 * that day's highest predicted tide (ft NAVD88)
+ *             + c3 * rain store,
+ * where the rain store is ln(1 + s) and s carries each day's rain with a 5-day e-folding decay
+ * (rain feeding the slough keeps the channel scoured). Later in the season and lower high tides
+ * (neaps) raise the chance; recent rain lowers it.
+ *  rainByDate: {date: inches} measured before today, forecast from today on. Past the last
+ *              forecast day the store is held at its typical value for the month.
+ *  highTideByDate: {date: ft} highest predicted tide of each Pacific day.
+ * Returns the days ahead with each day's chance and the running chance it has closed, plus the
+ * chance within 3 and 10 days, the 10/50/90% dates, and the likeliest closing window: the
+ * stretch of low high tides (neap) the mouth is most likely to close in.
+ */
+export function closureOutlook({ today, rainByDate, highTideByDate, C }) {
+  if (!C) return null;
+  const a = Math.exp(-1 / C.rain_store_days);
+  const dates = Object.keys(rainByDate).filter((d) => d < today).sort();
+  let s = 0;
+  // the store going into today, from the measured days (60 days is plenty for a 5-day decay)
+  for (const d of dates.slice(-60)) s = s * a + (rainByDate[d] || 0);
+  const out = [];
+  let surv = 1;
+  for (let k = 0; k < C.horizon_days; k++) {
+    const d = addDays(today, k);
+    const ht = highTideByDate[d];
+    if (ht == null) break;
+    const fc = rainByDate[d];
+    let store;
+    if (fc != null) { s = s * a + fc; store = Math.log1p(s); }
+    else store = C.rain_store_monthly_mean[String(Number(d.slice(5, 7)))];
+    const months = daysBetween(wyStart(d), d) / 30;
+    const h = sigmoid(C.intercept + C.coef.months_since_oct1 * months + C.coef.high_tide_ft * ht + C.coef.rain_store * store);
+    surv *= 1 - h;
+    out.push({ date: d, p: h, closed_by: 1 - surv, high_tide_ft: ht, rain_store: store, rain_known: fc != null });
+  }
+  if (!out.length) return null;
+  const by = (q) => out.find((r) => r.closed_by >= q)?.date ?? null;
+  const within = (n) => (out[Math.min(n, out.length) - 1]?.closed_by ?? null);
+  // neap windows: each neap day +-1 day, with the chance the mouth closes inside it
+  const windows = [];
+  for (let i = 1; i < out.length - 1; i++) {
+    // a neap: the lowest high tide within 4 days either side (skips small day-to-day wobbles)
+    const near = out.slice(Math.max(0, i - 4), i + 5).map((r) => r.high_tide_ft);
+    if (i < 4 || i > out.length - 5 || out[i].high_tide_ft > Math.min(...near) || out[i].high_tide_ft === out[i - 1].high_tide_ft) continue;
+    const i0 = Math.max(0, i - 1), i1 = Math.min(out.length - 1, i + 1);
+    const before = i0 > 0 ? out[i0 - 1].closed_by : 0;
+    windows.push({ from: out[i0].date, to: out[i1].date, neap: out[i].date, chance: out[i1].closed_by - before });
+  }
+  return {
+    days: out,
+    within_3: within(3), within_10: within(10),
+    p10: by(0.1), median: by(0.5), p90: by(0.9),
+    horizon_end: out.at(-1).date,
+    windows,
+    likeliest: windows.slice().sort((x, y) => y.chance - x.chance)[0] ?? null,
+  };
+}
