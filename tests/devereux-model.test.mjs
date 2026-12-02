@@ -434,3 +434,23 @@ test("breach time is the last peak reading before detection", async () => {
   assert.equal(breachPeakTime(rows, t0 + 7 * M, 0.05), t0 + 7 * M); // only the newest reading in a 3-minute window
   assert.equal(breachPeakTime([], t0), null);
 });
+
+test("closure outlook reproduces the Python closure model (fixture from the closure study)", async () => {
+  const { closureOutlook } = await import("../devereux/model.js");
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/devereux-closure-case.json", import.meta.url)));
+  const o = closureOutlook({ today: fx.today, rainByDate: fx.rain, highTideByDate: fx.high_tide, C: live.closure });
+  for (const k of ["within_3", "within_10"]) assert.ok(Math.abs(o[k] - fx.expected[k]) < 1e-9, `${k}: ${o[k]} vs ${fx.expected[k]}`);
+  for (const k of ["p10", "median", "p90"]) assert.equal(o[k], fx.expected[k]);
+  // the likeliest window sits on a neap (a local low in the daily high tide)
+  const w = o.likeliest;
+  assert.ok(w && fx.high_tide[w.neap] <= fx.high_tide[w.from] && fx.high_tide[w.neap] <= fx.high_tide[w.to]);
+  // more recent rain lowers today's chance
+  const wet = closureOutlook({ today: fx.today, rainByDate: { ...fx.rain, [fx.today]: 2 }, highTideByDate: fx.high_tide, C: live.closure });
+  assert.ok(wet.days[0].p < o.days[0].p);
+});
+
+test("closure outlook: daily highest predicted tide from NOAA hourly predictions", async () => {
+  const { dailyHighs } = await import("../netlify/functions/devereux-api.mjs");
+  const h = dailyHighs([{ t: "2026-12-02 00:00", v: "3.1" }, { t: "2026-12-02 07:00", v: "5.4" }, { t: "2026-12-02 19:00", v: "4.9" }, { t: "2026-12-03 08:00", v: "5.6" }, { t: "2026-12-03 09:00", v: "x" }]);
+  assert.deepEqual(h, { "2026-12-02": 5.4, "2026-12-03": 5.6 });
+});
