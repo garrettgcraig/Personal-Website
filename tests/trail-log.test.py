@@ -130,6 +130,14 @@ class GearTests(unittest.TestCase):
         self.assertIn('rel="sponsored noopener"', out)
         self.assertIn('<a href="https://inaturalist.org">', out)
 
+    def test_gear_page_renders_extra_photos_after_the_review(self):
+        item = dict(self.catalog['tent'], verdict='Good.', review='Body text.', photo='a.jpg',
+                    more_photos=[{'src': 'b.jpg', 'caption': 'Second shot.'}])
+        html = self.gear.gear_page_body(item, [], str)
+        self.assertLess(html.index('a.jpg'), html.index('Body text.'))
+        self.assertLess(html.index('Body text.'), html.index('b.jpg'))
+        self.assertIn('<figcaption>Second shot.</figcaption>', html)
+
     def test_every_built_page_with_a_sponsored_link_has_the_disclosure(self):
         for page in list(ROOT.glob('trail-*.html')) + list(ROOT.glob('gear*.html')):
             text = page.read_text()
