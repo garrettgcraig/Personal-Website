@@ -1,0 +1,239 @@
+# Gear catalog for the Trail Log. See scripts/gear.py for the fields.
+# A link with `program:` set is an affiliate link (rel="sponsored"); links
+# without one are plain. Swap in affiliate URLs here once a program approves
+# the site. Trips list gear by id in each entry's `gear:` frontmatter.
+
+- id: osprey-atmos-ag-65
+  name: Atmos AG 65
+  brand: Osprey
+  category: pack
+  acquired: 2017
+  page: true
+  verdict: >-
+    I've carried an Atmos AG 65 on every trip in this log since 2017. It's comfortable
+    under a full load and Osprey's lifetime warranty is real: I've used it once. My one
+    complaint is the side pockets, which I can't reach while wearing the pack.
+  review: |
+    I've owned two of these. The first took a beating: a dog chewed it, zippers failed,
+    rubbing against rock wore holes in the main fabric, and the mesh started to tear.
+    Osprey replaced it under their lifetime warranty, and the current pack, in use since
+    2024, has been great.
+
+    The trouble I keep running into is water. I carry tall, skinny bottles (Smartwater),
+    and I can rarely pull one out of the side mesh pocket or put it back without
+    half-taking the pack off or asking someone else to do it. A shorter, wider bottle
+    may sit better, but it's worth knowing if you like to drink on the move.
+  pros:
+    - Comfortable on long days with a full load
+    - Lifetime warranty that Osprey honored
+    - My current pack has held up well since 2024
+  cons:
+    - Side bottle pockets are hard to reach while wearing it, at least with tall bottles
+    - My first pack wore through at rock-abrasion points and the mesh tore
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Osprey+Atmos+AG+65"}
+    - {retailer: Osprey, url: "https://www.osprey.com/"}
+
+- id: zpacks-plex-solo
+  name: Plex Solo
+  brand: Zpacks
+  category: shelter
+  acquired: 2022
+  page: true
+  verdict: >-
+    My solo shelter since 2022: room for all my gear and easy to pitch well once you've
+    done it a few times. If I were buying again, condensation would give me pause. At
+    6 feet tall, the foot of my bag touches the wall and is often damp by morning.
+  review: |
+    I pitch the Plex Solo with Zpacks' carbon fiber tent pole rather than trekking poles,
+    since I don't hike with poles. After a couple of setups I got consistent at a taut
+    pitch. There's space inside for me and everything I carry, and the fabric has held up
+    well, though I haven't taken it on a long thru-hike.
+
+    Condensation is the real issue. I'm 6 feet tall, and the foot end of my sleeping bag
+    tends to press against the tent wall, so it's often damp in the morning. On nights
+    when the weather lets me sleep with the door open, it doesn't always happen. Taller
+    hikers should weigh this.
+  pros:
+    - Room inside for all my gear
+    - Easy to get a good pitch after a few practice setups
+    - Fabric has held up well over several years
+  cons:
+    - Condensation, especially where a tall sleeper's bag touches the wall
+    - Needs a dedicated pole if you don't hike with trekking poles
+  links:
+    - {retailer: Zpacks, url: "https://zpacks.com/products/plexsolo-tent"}
+
+- id: rei-dome-2
+  name: Two-person dome tent
+  brand: REI Co-op
+  category: shelter
+  acquired: 2015
+  status: retired
+  verdict: >-
+    Very serviceable for ten years and a lot of trips, though it isn't light and the
+    seam waterproofing has needed regular attention.
+
+- id: big-agnes-copper-spur-ul2
+  name: Copper Spur HV UL2
+  brand: Big Agnes
+  category: shelter
+  verdict: My partner's tent and our shared shelter on two-person trips. We both prefer it to my old REI dome.
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Big+Agnes+Copper+Spur+HV+UL2"}
+    - {retailer: Big Agnes, url: "https://www.bigagnes.com/"}
+
+- id: thermarest-parsec-20
+  name: Parsec 20°F, long
+  brand: Therm-a-Rest
+  category: sleep
+  acquired: 2020
+  page: true
+  verdict: >-
+    My solo sleeping bag since 2020. It's comfortable down to freezing, and below that
+    a beanie and dry socks get me through. The zipper snags far too easily.
+  review: |
+    I use the long size, since I'm 6 feet tall. Mine is an older version of the Parsec 20°F,
+    and it has been on every solo or one-person-per-bag trip in this log since 2020.
+
+    Around freezing it's warm enough. Below that I feel the cold, but sleeping in a beanie
+    and a pair of dry socks has been enough to manage. My only real complaint is the
+    zipper, which snags easily and takes patience at night.
+  pros:
+    - Warm enough down to about freezing
+    - Long size fits a 6-foot sleeper
+    - Has held up over six years of trips
+  cons:
+    - Zipper snags easily
+    - Below freezing I need extra layers despite the 20°F rating
+  links:
+    - {retailer: Therm-a-Rest, url: "https://cascadedesigns.com/products/parsec-20f-6c-down-sleeping-bag"}
+    - {retailer: REI, url: "https://www.rei.com/search?q=Therm-a-Rest+Parsec+20"}
+
+- id: big-agnes-king-solomon
+  name: King Solomon double sleeping bag
+  brand: Big Agnes
+  category: sleep
+  page: true
+  verdict: >-
+    The double bag my partner and I have used on every two-person trip since the John Muir
+    Trail. Sharing warmth with your partner is the whole point, and it delivers.
+  pros:
+    - Shared warmth, and you get to sleep next to your partner
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Big+Agnes+King+Solomon"}
+    - {retailer: Big Agnes, url: "https://www.bigagnes.com/"}
+
+- id: thermarest-neoair-xtherm
+  name: NeoAir XTherm
+  brand: Therm-a-Rest
+  category: sleep
+  acquired: 2020
+  page: true
+  verdict: >-
+    The pad I've slept on every trip since 2020. It's warm, it has never punctured,
+    and it lets me switch between back and side sleeping all night despite a sore back.
+  review: |
+    I deal with a fair amount of back discomfort and usually rotate from one side to my
+    back to the other side through the night. Every one of those positions works on the
+    XTherm, and I've never felt cold from below.
+
+    It takes about 25 to 30 big breaths to inflate. Some mold developed inside at some point;
+    it hasn't spread, but I suspect years of inflating it by mouth or storing it damp. A pump
+    sack and storing it unrolled and dry should prevent that. In six years it has never
+    punctured.
+  pros:
+    - Comfortable for back and side sleeping
+    - Never cold from below
+    - No punctures in six years
+    - Inflates in about 25 to 30 breaths
+  cons:
+    - Mold developed inside, likely from mouth inflation or storage
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Therm-a-Rest+NeoAir+XTherm"}
+    - {retailer: Therm-a-Rest, url: "https://www.thermarest.com/"}
+
+- id: msr-windburner
+  name: WindBurner
+  brand: MSR
+  category: cook
+  acquired: 2015
+  page: true
+  verdict: >-
+    My stove since Christmas 2015, on every trip in this log. It boils fast and stretches
+    a fuel canister further than I expected. It's a water boiler, though, and I've
+    stopped cooking in it.
+  review: |
+    The WindBurner gets water to a boil quickly, and I feel like I get more boils out of
+    each canister as a result.
+
+    I used to cook pearl (Israeli) couscous directly in the pot, but it needed constant
+    stirring to keep from burning on the bottom. I switched to fine-grain couscous, which
+    cooks just by pouring boiling water over it, and now I only boil water in the WindBurner.
+    If you want to simmer real meals, look elsewhere.
+  pros:
+    - Fast boils
+    - Fuel-efficient
+    - Over ten years of reliable use
+  cons:
+    - Poor at simmering; food burns on the bottom without constant stirring
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=MSR+WindBurner"}
+    - {retailer: MSR, url: "https://www.msrgear.com/"}
+
+- id: salomon-quest-4-gtx
+  name: Quest 4 GTX
+  brand: Salomon
+  category: footwear
+  status: retired
+  page: true
+  verdict: >-
+    I swore by these boots' comfort and wore them on every trip through 2022. Each pair
+    I bought lasted fewer miles than the last before the seams split.
+  pros:
+    - Very comfortable
+  cons:
+    - Seams split, and sooner with each new pair
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Salomon+Quest+4+GTX"}
+
+- id: zamberlan-996-vioz-gtx
+  name: 996 Vioz GTX
+  brand: Zamberlan
+  category: footwear
+  page: true
+  verdict: >-
+    Black leather boots I wore from 2023 until the Big SEKI Loop. They're heavy, but they
+    are the most durable footwear I've owned.
+  pros:
+    - Very durable
+  cons:
+    - Heavy
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Zamberlan+Vioz+GTX"}
+    - {retailer: Zamberlan, url: "https://www.zamberlan.com/"}
+
+- id: altra-lone-peak-9-plus
+  name: Lone Peak 9+
+  brand: Altra
+  category: footwear
+  acquired: 2026
+  page: true
+  verdict: >-
+    The trail runners I switched to for the Big SEKI Loop. They're light and comfortable,
+    but the toe guard started peeling early, and zero drop took my legs some getting used to.
+  review: |
+    The 9+ uses a Vibram sole. They were light and comfortable from the start, but the toe guard
+    began peeling away after not very many miles.
+
+    Altra's zero-drop design made me sore in different leg muscles on my first trip, and I
+    suspect it makes me pronate more. If you're coming from boots, ease into them.
+  pros:
+    - Light and comfortable
+    - Vibram outsole
+  cons:
+    - Toe guard peels off early
+    - Zero drop takes an adjustment period
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
+    - {retailer: Altra, url: "https://www.altrarunning.com/"}

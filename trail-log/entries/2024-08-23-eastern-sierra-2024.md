@@ -4,6 +4,7 @@ date: 2024-08-23
 location: Yosemite and the Eastern Sierra, CA
 summary: Six days in Yosemite and the Eastern Sierra, August 23–28, about 42 miles.
 cover: trail-log/photos/eastern-sierra-2024/cover.jpg
+gear: [osprey-atmos-ag-65, big-agnes-copper-spur-ul2, big-agnes-king-solomon, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx]
 tags: [backpacking, sierra-nevada, yosemite]
 ---
 <!-- Intro: a few sentences about the trip. -->

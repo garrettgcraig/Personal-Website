@@ -4,6 +4,7 @@ date: 2026-05-24
 location: San Rafael Wilderness, Santa Barbara County, CA
 summary: Three days up the Manzana and into the high country to Mission Pine Spring.
 cover: trail-log/photos/nira-mission-pine/cover.jpg
+gear: [osprey-atmos-ag-65, zpacks-plex-solo, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx]
 tags: [backpacking, san-rafael-wilderness, central-coast]
 ---
 
