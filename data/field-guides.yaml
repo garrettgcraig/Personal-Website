@@ -34,15 +34,9 @@ books:
   '9781566121675':
     title: Guide to Marine Mammals of Alaska, Fourth Edition
     by: Kate Wynne, Pieter Folkens
-  '9781602230477':
-    title: Recent Mammals of Alaska
-    by: Joseph A. Cook, Stephen O. MacDonald
   '9781889963860':
     title: Alaska Trees and Shrubs, Second Edition
     by: Leslie A. Viereck, Elbert L. Little
-  '9780962319204':
-    title: 'Field Guide to Alaskan Wildflowers: Commonly Seen Along Highways and Byways'
-    by: Verna E. Pratt
   '9781647551940':
     title: Birds of Arizona Field Guide, 2nd Edition
     by: Stan Tekiela
@@ -59,9 +53,6 @@ books:
   '9781647553951':
     title: Wildflowers of Arizona Field Guide, 2nd Edition
     by: Nora Bowers, Rick Bowers, Stan Tekiela
-  '9780917563058':
-    title: A Field Guide to Amphibians and Reptiles in Arizona, Second Edition
-    by: Andrew T. Holycross, Thomas C. Brennan, Randall D. Babb
   '9781591930815':
     title: Fish of Arizona Field Guide
     by: Dan Johnson
@@ -93,9 +84,6 @@ books:
     title: Field Guide to Amphibians and Reptiles of California
     by: Robert C. Stebbins, Samuel M. McGinnis
     note: Covers every frog, salamander, lizard, snake and turtle in California, from desert tortoises to Yosemite toads.
-  '9780520237278':
-    title: Field Guide to Freshwater Fishes of California, Revised Edition (California Natural History Guides 77)
-    by: Samuel M. McGinnis
   '9781647550820':
     title: Birds of Colorado Field Guide, 2nd Edition
     by: Stan Tekiela
@@ -153,9 +141,6 @@ books:
   '9781683400332':
     title: 'Fishes in the Freshwaters of Florida: An Identification Guide and Atlas'
     by: Robert H. Robins, Lawrence M. Page, James D. Williams, Zachary S. Randall, Griffin E. Sheehy
-  '9781591932185':
-    title: Freshwater Fish of Florida Field Guide
-    by: Dave Bosanko
   '9781878348579':
     title: 'Reef Fish Identification: Florida, Caribbean, Bahamas, 4th Edition'
     by: Paul Humann, Ned DeLoach
@@ -177,24 +162,12 @@ books:
   '9780691151885':
     title: Birds of Hawaii, New Zealand, and the Central and West Pacific (Princeton Illustrated Checklists)
     by: Ber van Perlo
-  '9781889708003':
-    title: Hawaii's Birds
-    by: Hawaii Audubon Society
   '9781472969972':
     title: Field Guide to Whales, Dolphins and Porpoises
     by: Mark Carwardine
   '9781566472197':
     title: A Pocket Guide to Hawaii's Trees and Shrubs
     by: H. Douglas Pratt
-  '9780931548406':
-    title: Flowers and Plants of Hawaii (Pocket Guide Series)
-    by: Paul Wood, Ron Dahlquist
-  '9781566479059':
-    title: Hawaii's Native Plants
-    by: Bruce A. Bohm
-  '9780965073110':
-    title: A Field Guide to Reptiles and Amphibians in the Hawaiian Islands
-    by: Sean McKeown
   '9781566478878':
     title: The Ultimate Guide to Hawaiian Reef Fishes, Sea Turtles, Dolphins, Whales, and Seals
     by: John P. Hoover
@@ -204,9 +177,6 @@ books:
   '9781647551483':
     title: Birds of Idaho Field Guide, 2nd Edition
     by: Stan Tekiela
-  '9781934874356':
-    title: Native Fishes of Idaho
-    by: Richard L. Wallace, Donald W. Zaroban
   '9781647552374':
     title: Birds of Illinois Field Guide, 2nd Edition
     by: Stan Tekiela
@@ -261,15 +231,6 @@ books:
   '9781647553012':
     title: Birds of Montana Field Guide, 2nd Edition
     by: Stan Tekiela
-  '9780878425907':
-    title: Mammals of Montana, Second Edition
-    by: Kerry R. Foresman
-  '9780878425006':
-    title: Amphibians and Reptiles of Montana
-    by: J. Kirwin Werner, Bryce A. Maxell, Paul Hendricks, Dennis L. Flath
-  '9781560444794':
-    title: A Field Guide to Montana Fishes
-    by: George D. Holton, Howard E. Johnson
   '9781647553722':
     title: Birds of Nebraska Field Guide, 2nd Edition
     by: Stan Tekiela
@@ -348,9 +309,6 @@ books:
   '9780292737358':
     title: 'Texas Amphibians: A Field Guide'
     by: Bob L. Tipton, Terry L. Hibbitts, Troy D. Hibbitts, Toby J. Hibbitts, Travis J. LaDuc
-  '9780292759343':
-    title: 'Texas Lizards: A Field Guide'
-    by: Troy D. Hibbitts, Toby J. Hibbitts
   '9781477320419':
     title: 'Texas Snakes: A Field Guide, Revised Edition'
     by: James R. Dixon, John E. Werler, Michael R. J. Forstner
@@ -950,7 +908,7 @@ states:
 - code: al
   name: Alabama
   list: alabama-field-guides
-  list_count: 36
+  list_count: 40
   local:
     Birds:
     - '9781647552954'
@@ -967,22 +925,20 @@ states:
 - code: ak
   name: Alaska
   list: alaska-field-guides
-  list_count: 28
+  list_count: 29
   local:
     Birds:
     - '9781647553661'
     - '9781941821428'
     Mammals:
     - '9781566121675'
-    - '9781602230477'
     Plants:
     - '9781889963860'
-    - '9780962319204'
   slug: alaska
 - code: az
   name: Arizona
   list: arizona-field-guides
-  list_count: 26
+  list_count: 29
   local:
     Birds:
     - '9781647551940'
@@ -992,15 +948,13 @@ states:
     - '9781647553975'
     - '9781647552176'
     - '9781647553951'
-    Reptiles & amphibians:
-    - '9780917563058'
     Fish:
     - '9781591930815'
   slug: arizona
 - code: ar
   name: Arkansas
   list: arkansas-field-guides
-  list_count: 33
+  list_count: 36
   local:
     Birds:
     - '9781647554354'
@@ -1014,7 +968,7 @@ states:
 - code: ca
   name: California
   list: california-field-guides
-  list_count: 26
+  list_count: 33
   local:
     Birds:
     - '9781647551988'
@@ -1025,13 +979,11 @@ states:
     - '9781643260594'
     Reptiles & amphibians:
     - '9780520270510'
-    Fish:
-    - '9780520237278'
   slug: california
 - code: co
   name: Colorado
   list: colorado-field-guides
-  list_count: 30
+  list_count: 31
   local:
     Birds:
     - '9781647550820'
@@ -1049,7 +1001,7 @@ states:
 - code: ct
   name: Connecticut
   list: connecticut-field-guides
-  list_count: 32
+  list_count: 35
   local:
     Birds:
     - '9781647554057'
@@ -1057,7 +1009,7 @@ states:
 - code: de
   name: Delaware
   list: delaware-field-guides
-  list_count: 24
+  list_count: 32
   local:
     Birds:
     - '9781647553708'
@@ -1065,7 +1017,7 @@ states:
 - code: dc
   name: District of Columbia
   list: washington-d-c-field-guides
-  list_count: 23
+  list_count: 31
   local:
     Birds:
     - '9781647553708'
@@ -1073,7 +1025,7 @@ states:
 - code: fl
   name: Florida
   list: florida-field-guides
-  list_count: 41
+  list_count: 44
   local:
     Birds:
     - '9781647550653'
@@ -1090,13 +1042,12 @@ states:
     - '9780813036687'
     Fish:
     - '9781683400332'
-    - '9781591932185'
     - '9781878348579'
   slug: florida
 - code: ga
   name: Georgia
   list: georgia-field-guides
-  list_count: 32
+  list_count: 36
   local:
     Birds:
     - '9781647552008'
@@ -1108,21 +1059,16 @@ states:
 - code: hi
   name: Hawaii
   list: hawaii-field-guides
-  list_count: 13
+  list_count: 9
   local:
     Birds:
     - '9780691023991'
     - '9781566471459'
     - '9780691151885'
-    - '9781889708003'
     Mammals:
     - '9781472969972'
     Plants:
     - '9781566472197'
-    - '9780931548406'
-    - '9781566479059'
-    Reptiles & amphibians:
-    - '9780965073110'
     Fish:
     - '9781566478878'
     All-round:
@@ -1131,17 +1077,15 @@ states:
 - code: id
   name: Idaho
   list: idaho-field-guides
-  list_count: 29
+  list_count: 33
   local:
     Birds:
     - '9781647551483'
-    Fish:
-    - '9781934874356'
   slug: idaho
 - code: il
   name: Illinois
   list: illinois-field-guides
-  list_count: 30
+  list_count: 32
   local:
     Birds:
     - '9781647552374'
@@ -1149,7 +1093,7 @@ states:
 - code: in
   name: Indiana
   list: indiana-field-guides
-  list_count: 30
+  list_count: 32
   local:
     Birds:
     - '9781647552398'
@@ -1157,7 +1101,7 @@ states:
 - code: ia
   name: Iowa
   list: iowa-field-guides
-  list_count: 27
+  list_count: 30
   local:
     Birds:
     - '9781647552411'
@@ -1165,7 +1109,7 @@ states:
 - code: ks
   name: Kansas
   list: kansas-field-guides
-  list_count: 23
+  list_count: 29
   local:
     Birds:
     - '9780700638598'
@@ -1173,7 +1117,7 @@ states:
 - code: ky
   name: Kentucky
   list: kentucky-field-guides
-  list_count: 31
+  list_count: 35
   local:
     Birds:
     - '9781647552978'
@@ -1181,7 +1125,7 @@ states:
 - code: la
   name: Louisiana
   list: louisiana-field-guides
-  list_count: 30
+  list_count: 34
   local:
     Birds:
     - '9781647552992'
@@ -1189,7 +1133,7 @@ states:
 - code: me
   name: Maine
   list: maine-field-guides
-  list_count: 32
+  list_count: 35
   local:
     Birds:
     - '9781647553692'
@@ -1197,7 +1141,7 @@ states:
 - code: md
   name: Maryland
   list: maryland-field-guides
-  list_count: 24
+  list_count: 32
   local:
     Birds:
     - '9781647553708'
@@ -1205,7 +1149,7 @@ states:
 - code: ma
   name: Massachusetts
   list: massachusetts-field-guides
-  list_count: 32
+  list_count: 35
   local:
     Birds:
     - '9781647554033'
@@ -1213,7 +1157,7 @@ states:
 - code: mi
   name: Michigan
   list: michigan-field-guides
-  list_count: 33
+  list_count: 35
   local:
     Birds:
     - '9781591939009'
@@ -1227,7 +1171,7 @@ states:
 - code: mn
   name: Minnesota
   list: minnesota-field-guides
-  list_count: 34
+  list_count: 36
   local:
     Birds:
     - '9781591938972'
@@ -1242,7 +1186,7 @@ states:
 - code: ms
   name: Mississippi
   list: mississippi-field-guides
-  list_count: 30
+  list_count: 34
   local:
     Birds:
     - '9781647552992'
@@ -1250,7 +1194,7 @@ states:
 - code: mo
   name: Missouri
   list: missouri-field-guides
-  list_count: 29
+  list_count: 31
   local:
     Birds:
     - '9781647550851'
@@ -1258,21 +1202,15 @@ states:
 - code: mt
   name: Montana
   list: montana-field-guides
-  list_count: 28
+  list_count: 26
   local:
     Birds:
     - '9781647553012'
-    Mammals:
-    - '9780878425907'
-    Reptiles & amphibians:
-    - '9780878425006'
-    Fish:
-    - '9781560444794'
   slug: montana
 - code: ne
   name: Nebraska
   list: nebraska-field-guides
-  list_count: 23
+  list_count: 29
   local:
     Birds:
     - '9781647553722'
@@ -1280,7 +1218,7 @@ states:
 - code: nv
   name: Nevada
   list: nevada-field-guides
-  list_count: 20
+  list_count: 29
   local:
     Birds:
     - '9781647554217'
@@ -1288,7 +1226,7 @@ states:
 - code: nh
   name: New Hampshire
   list: new-hampshire-field-guides
-  list_count: 32
+  list_count: 35
   local:
     Birds:
     - '9781647556273'
@@ -1296,7 +1234,7 @@ states:
 - code: nj
   name: New Jersey
   list: new-jersey-field-guides
-  list_count: 28
+  list_count: 35
   local:
     Birds:
     - '9781647553746'
@@ -1304,7 +1242,7 @@ states:
 - code: nm
   name: New Mexico
   list: new-mexico-field-guides
-  list_count: 24
+  list_count: 28
   local:
     Birds:
     - '9781647551964'
@@ -1312,7 +1250,7 @@ states:
 - code: ny
   name: New York
   list: new-york-field-guides
-  list_count: 27
+  list_count: 34
   local:
     Birds:
     - '9781647550912'
@@ -1320,7 +1258,7 @@ states:
 - code: nc
   name: North Carolina
   list: north-carolina-field-guides
-  list_count: 32
+  list_count: 26
   local:
     Birds:
     - '9781647550684'
@@ -1331,7 +1269,7 @@ states:
 - code: nd
   name: North Dakota
   list: north-dakota-field-guides
-  list_count: 23
+  list_count: 29
   local:
     Birds:
     - '9781647551926'
@@ -1339,7 +1277,7 @@ states:
 - code: oh
   name: Ohio
   list: ohio-field-guides
-  list_count: 32
+  list_count: 34
   local:
     Birds:
     - '9781591939610'
@@ -1350,7 +1288,7 @@ states:
 - code: ok
   name: Oklahoma
   list: oklahoma-field-guides
-  list_count: 22
+  list_count: 24
   local:
     Birds:
     - '9781647554378'
@@ -1358,7 +1296,7 @@ states:
 - code: or
   name: Oregon
   list: oregon-field-guides
-  list_count: 30
+  list_count: 33
   local:
     Birds:
     - '9781647551513'
@@ -1368,7 +1306,7 @@ states:
 - code: pa
   name: Pennsylvania
   list: pennsylvania-field-guides
-  list_count: 27
+  list_count: 34
   local:
     Birds:
     - '9781647550882'
@@ -1376,7 +1314,7 @@ states:
 - code: ri
   name: Rhode Island
   list: rhode-island-field-guides
-  list_count: 32
+  list_count: 35
   local:
     Birds:
     - '9781647554057'
@@ -1384,7 +1322,7 @@ states:
 - code: sc
   name: South Carolina
   list: south-carolina-field-guides
-  list_count: 32
+  list_count: 36
   local:
     Birds:
     - '9781647550684'
@@ -1395,7 +1333,7 @@ states:
 - code: sd
   name: South Dakota
   list: south-dakota-field-guides
-  list_count: 23
+  list_count: 29
   local:
     Birds:
     - '9781647551926'
@@ -1403,7 +1341,7 @@ states:
 - code: tn
   name: Tennessee
   list: tennessee-field-guides
-  list_count: 28
+  list_count: 32
   local:
     Birds:
     - '9781647552152'
@@ -1411,7 +1349,7 @@ states:
 - code: tx
   name: Texas
   list: texas-field-guides
-  list_count: 34
+  list_count: 40
   local:
     Birds:
     - '9781647550622'
@@ -1425,7 +1363,6 @@ states:
     Reptiles & amphibians:
     - '9781603447348'
     - '9780292737358'
-    - '9780292759343'
     - '9781477320419'
     - '9781477307779'
     Fish:
@@ -1434,7 +1371,7 @@ states:
 - code: ut
   name: Utah
   list: utah-field-guides
-  list_count: 25
+  list_count: 29
   local:
     Birds:
     - '9781647554071'
@@ -1444,7 +1381,7 @@ states:
 - code: vt
   name: Vermont
   list: vermont-field-guides
-  list_count: 31
+  list_count: 34
   local:
     Birds:
     - '9781647556273'
@@ -1452,7 +1389,7 @@ states:
 - code: va
   name: Virginia
   list: virginia-field-guides
-  list_count: 31
+  list_count: 35
   local:
     Birds:
     - '9781647552022'
@@ -1460,7 +1397,7 @@ states:
 - code: wa
   name: Washington
   list: washington-field-guides
-  list_count: 30
+  list_count: 33
   local:
     Birds:
     - '9781647551544'
@@ -1470,7 +1407,7 @@ states:
 - code: wv
   name: West Virginia
   list: west-virginia-field-guides
-  list_count: 23
+  list_count: 31
   local:
     Birds:
     - '9781647554514'
@@ -1478,7 +1415,7 @@ states:
 - code: wi
   name: Wisconsin
   list: wisconsin-field-guides-nature-books
-  list_count: 34
+  list_count: 36
   local:
     Birds:
     - '9781591939559'
@@ -1493,7 +1430,7 @@ states:
 - code: wy
   name: Wyoming
   list: wyoming-field-guides
-  list_count: 26
+  list_count: 27
   local:
     Birds:
     - '9781591937258'
