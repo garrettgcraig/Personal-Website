@@ -4,7 +4,7 @@ date: 2022-07-19
 location: Colorado Trail, Front Range, CO
 summary: Three days on the Colorado Trail, July 19–21, about 57 miles.
 cover: trail-log/photos/colorado-trail-2022/cover.jpg
-gear: [osprey-atmos-ag-65, rei-dome-2, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, salomon-quest-4-gtx]
+gear: [osprey-atmos-ag-65, rei-dome-2, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, salomon-quest-4-gtx, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, sawyer-squeeze, patagonia-down-jacket]
 tags: [backpacking, colorado-trail, rockies]
 ---
 <!-- Intro: a few sentences about the trip. -->

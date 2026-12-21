@@ -4,7 +4,7 @@ date: 2024-07-24
 location: Boundary Waters Canoe Area Wilderness, MN
 summary: Four days in the Boundary Waters, July 24–27, about 43 miles.
 cover: trail-log/photos/boundary-waters-2024/cover.jpg
-gear: [osprey-atmos-ag-65, zpacks-plex-solo, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx]
+gear: [osprey-atmos-ag-65, zpacks-plex-solo, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, sawyer-squeeze, patagonia-down-jacket]
 tags: [canoeing, boundary-waters, superior-national-forest]
 ---
 <!-- Intro: a few sentences about the trip. -->

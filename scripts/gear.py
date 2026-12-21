@@ -37,7 +37,7 @@ CATEGORIES = [
     ('navigation', 'Navigation'),
     ('electronics', 'Power and lighting'),
     ('camera', 'Camera'),
-    ('food', 'Food'),
+    ('food', 'Trail food'),
     ('storage', 'Food storage'),
     ('paddling', 'Paddling'),
     ('other', 'Other'),

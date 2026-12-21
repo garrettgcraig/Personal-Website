@@ -429,7 +429,7 @@ def build_gear_pages(catalog, gear_entries):
         if gear.needs_disclosure(body):
             body = gear.DISCLOSURE_LINE + "\n" + body
         item_meta = {
-            "title": "%s review" % gear.full_name(item),
+            "title": item.get("page_title") or "%s review" % gear.full_name(item),
             "summary": item.get("description") or item["verdict"],
             "cover": item.get("photo", ""),
             "date": date.today(),

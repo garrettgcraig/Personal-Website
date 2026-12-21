@@ -237,3 +237,205 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
     - {retailer: Altra, url: "https://www.altrarunning.com/"}
+
+- id: flexsolar-e10
+  name: E10 solar panel
+  brand: FlexSolar
+  category: electronics
+  page: true
+  verdict: >-
+    On the 15-day Big SEKI Loop this small panel, strapped to the top of my pack lid,
+    mostly kept my phone and camera charged by topping up a 10,000 mAh power bank.
+    It took four carabiners to keep it in place.
+  review: |
+    I charged an Anker 10,000 mAh power bank from the panel while hiking, then charged my
+    phone and camera batteries from the bank. Over fifteen days in the Sierra it mostly
+    kept up.
+
+    The panel rode on top of my pack's lid. It took four carabiners at the corners before
+    it stopped shifting around, so plan your attachment points before the trip.
+  pros:
+    - Mostly kept a phone and camera charged over 15 days
+    - Works strapped to the pack while hiking
+  cons:
+    - Needed four carabiners to stay put on the pack lid
+
+- id: anker-10000
+  name: 10,000 mAh power bank
+  brand: Anker
+  category: electronics
+  verdict: The battery my solar panel charged during the day; it charged my phone and camera at night.
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Anker+power+bank"}
+    - {retailer: Anker, url: "https://www.anker.com/"}
+
+- id: canon-eos-r6
+  name: EOS R6
+  brand: Canon
+  category: camera
+  acquired: 2022
+  page: true
+  verdict: >-
+    The full-frame camera I've carried on every trip since the Colorado Trail in 2022, on a
+    Peak Design clip on my shoulder strap. Most of the photos in this log came from it.
+  review: |
+    My usual kit is the original R6 with two lenses: the RF 28mm f/2.8 pancake for landscapes
+    and camp, and the RF 100mm f/2.8L Macro for wildflowers, insects and the other small
+    things I end up logging on iNaturalist. When I expect birds or other wildlife, I add the
+    RF 100–500mm.
+
+    It rides on my shoulder strap in a Peak Design Capture clip, so it's out and ready
+    without taking the pack off.
+  pros:
+    - Full-frame quality from a body that fits on a shoulder-strap clip
+    - Pairs with a tiny pancake lens for a light everyday setup
+  links:
+    - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+EOS+R6"}
+
+- id: canon-rf-28mm-f28
+  name: RF 28mm f/2.8 STM pancake
+  brand: Canon
+  category: camera
+  verdict: My everyday lens on the R6. It's small enough that the camera stays clipped to my strap all day.
+  links:
+    - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+28mm+f%2F2.8+STM"}
+
+- id: canon-rf-100mm-macro
+  name: RF 100mm f/2.8L Macro IS USM
+  brand: Canon
+  category: camera
+  verdict: My macro lens for wildflowers, insects and the small things I log on iNaturalist.
+  links:
+    - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100mm+f%2F2.8L+Macro"}
+
+- id: canon-rf-100-500mm
+  name: RF 100-500mm f/4.5-7.1L IS USM
+  brand: Canon
+  category: camera
+  verdict: Comes along only when I expect birds or other wildlife.
+  links:
+    - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100-500mm"}
+
+- id: peak-design-capture
+  name: Capture camera clip
+  brand: Peak Design
+  category: camera
+  page: true
+  verdict: >-
+    The clip that holds my R6 on my pack's shoulder strap. It holds the camera very
+    securely, even with the long 100–500mm lens, once I added Peak Design's extended pad.
+  review: |
+    I mount the Capture on my shoulder strap, and it holds the R6 securely all day. For the
+    heavy 100–500mm lens I added Peak Design's extended pad, which keeps the load steady.
+
+    I also used to carry Peak Design's lens-changing mount, but they never made a version for
+    Canon RF lenses, so RF shooters are out of luck there.
+  pros:
+    - Holds a full-frame camera very securely on a shoulder strap
+    - Extended pad steadies a long telephoto
+  cons:
+    - Peak Design's lens-changing mount isn't made for Canon RF lenses
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Peak+Design+Capture+Clip"}
+    - {retailer: Peak Design, url: "https://www.peakdesign.com/"}
+
+- id: gaia-gps
+  name: Gaia GPS app
+  brand: Gaia GPS
+  category: navigation
+  acquired: 2017
+  page: true
+  verdict: >-
+    The app I've used since 2017 to plan routes, carry offline maps and record the tracks
+    you see on every map in this log. Offline routing occasionally refuses to work even
+    after I've downloaded it.
+  review: |
+    I bought Gaia GPS in 2017, when it was a one-time purchase, and that purchase still
+    covers me. New users pay a subscription for the offline maps and premium layers.
+
+    I use it for all three jobs: planning routes before a trip, navigating with offline maps
+    on the trail, and recording tracks. The GPX files behind the maps in this Trail Log come
+    from it. My one complaint is that it sometimes can't build a route offline, even after
+    I've downloaded the offline routing data.
+  pros:
+    - Plans routes, navigates offline and records tracks in one app
+    - Clean GPX export for trip maps
+  cons:
+    - Offline routing sometimes fails despite the routing data being downloaded
+  links:
+    - {retailer: Gaia GPS, url: "https://www.gaiagps.com/"}
+
+- id: trail-food-plan
+  name: six-day food list
+  brand: Trail food
+  page_title: My six-day backpacking food list
+  category: food
+  page: true
+  verdict: >-
+    I don't buy packaged backpacking meals. I cobble food together from grocery-store staples,
+    and this is my usual list for six days on trail, with the daily amounts.
+  review: |
+    | Item | Per day | Six days |
+    | --- | --- | --- |
+    | Instant oatmeal | 3 oz | 18 oz |
+    | Coffee | 1.35 oz | 8.1 oz |
+    | Flax and chia | 0.5 oz | 3 oz |
+    | Clif Bars | 2.5 oz | 15 oz |
+    | Dried fruit and fruit leather | about 3.5 oz combined | |
+    | Tortilla wraps | 2 | 12 |
+    | Cheese | 2 oz | 12 oz |
+    | Sun-dried tomatoes | 1 oz | 6 oz |
+    | Couscous, with salt | 3 oz | 18 oz |
+    | Peanut butter, trail mix, capers, nutritional yeast | to taste | |
+    | Cinnamon and pepper flakes | | half bottles |
+    | Nuun electrolyte tablets | | |
+    | Fuel canister | | 1 |
+
+    Dinner is usually fine-grain couscous, which cooks just by pouring boiling water over it
+    (my stove only boils water), dressed up with sun-dried tomatoes, capers, cheese and
+    nutritional yeast.
+  links:
+    - {retailer: Nuun, url: "https://nuunlife.com/"}
+    - {retailer: REI, url: "https://www.rei.com/search?q=Clif+Bar"}
+
+- id: garmin-inreach-mini-2
+  name: inReach Mini 2
+  brand: Garmin
+  category: navigation
+  verdict: My satellite messenger and SOS device.
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Garmin+inReach+Mini+2"}
+    - {retailer: Garmin, url: "https://www.garmin.com/"}
+
+- id: nemo-pillow
+  name: camp pillow
+  brand: Nemo
+  category: sleep
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Nemo+Fillo+pillow"}
+    - {retailer: Nemo, url: "https://www.nemoequipment.com/"}
+
+- id: bearvault
+  name: bear canister
+  brand: BearVault
+  category: storage
+  verdict: The clear, classic BearVault, required in the Sierra.
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=BearVault"}
+    - {retailer: BearVault, url: "https://www.bearvault.com/"}
+
+- id: sawyer-squeeze
+  name: Squeeze water filter
+  brand: Sawyer
+  category: water
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Sawyer+Squeeze"}
+    - {retailer: Sawyer, url: "https://www.sawyer.com/"}
+
+- id: patagonia-down-jacket
+  name: down jacket
+  brand: Patagonia
+  category: clothing
+  links:
+    - {retailer: REI, url: "https://www.rei.com/search?q=Patagonia+down+jacket"}
+    - {retailer: Patagonia, url: "https://www.patagonia.com/"}
