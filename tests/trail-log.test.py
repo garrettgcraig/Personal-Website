@@ -138,6 +138,13 @@ class GearTests(unittest.TestCase):
         self.assertLess(html.index('Body text.'), html.index('b.jpg'))
         self.assertIn('<figcaption>Second shot.</figcaption>', html)
 
+    def test_gear_page_puts_buy_buttons_above_the_photo_and_review(self):
+        item = dict(self.catalog['tent'], verdict='Good.', review='Body text.', photo='a.jpg')
+        html = self.gear.gear_page_body(item, [], str)
+        self.assertLess(html.index('gear-buy-box'), html.index('a.jpg'))
+        self.assertLess(html.index('gear-buy-box'), html.index('Body text.'))
+        self.assertEqual(html.count('gear-buy-primary'), 2)  # top box and "Where to buy"
+
     def test_every_built_page_with_a_sponsored_link_has_the_disclosure(self):
         for page in list(ROOT.glob('trail-*.html')) + list(ROOT.glob('gear*.html')):
             text = page.read_text()

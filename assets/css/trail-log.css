@@ -483,21 +483,44 @@ html.trail-log-page, .trail-log-page body { min-width: 0; }
 .gear-buy-label { font-size: var(--text-small); color: var(--color-muted); margin-right: 0.25rem; }
 .trail-entry a.gear-buy {
 	display: inline-block;
-	padding: 0.2rem 0.75rem;
-	border: 1px solid var(--color-border);
+	padding: 0.3rem 0.9rem;
+	border: 1.5px solid var(--color-accent);
 	border-radius: 999px;
-	font-size: 0.8rem;
-	font-weight: 600;
+	font-size: 0.85rem;
+	font-weight: 700;
 	line-height: 1.6;
 	color: var(--color-accent);
 	background: var(--color-raised);
 	text-decoration: none;
 }
 .trail-entry a.gear-buy:hover {
-	border-color: var(--color-accent);
-	background: color-mix(in srgb, var(--color-accent) 10%, var(--color-raised));
+	background: color-mix(in srgb, var(--color-accent) 14%, var(--color-raised));
 	color: var(--color-accent);
 }
+.trail-entry a.gear-buy,
+body.dark-mode .trail-entry a.gear-buy {
+	color: var(--color-accent) !important;
+	border: 1.5px solid var(--color-accent);
+}
+.trail-entry a.gear-buy-primary,
+body.dark-mode .trail-entry a.gear-buy-primary,
+.trail-entry a.gear-buy-primary:hover,
+body.dark-mode .trail-entry a.gear-buy-primary:hover {
+	background: var(--color-accent);
+	color: var(--color-bg) !important;
+}
+.trail-entry a.gear-buy-primary:hover { filter: brightness(1.1); }
+
+.gear-buy-box {
+	margin: 0 0 1.75rem;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: 0.75rem;
+	background: var(--color-raised);
+	gap: 0.6rem;
+}
+.gear-buy-box .gear-buy-label { font-size: 0.95rem; font-weight: 600; color: var(--color-text); }
+.trail-entry .gear-buy-box a.gear-buy { padding: 0.45rem 1.15rem; font-size: 0.95rem; }
 
 .gear-verdict {
 	font-size: 1.2rem;

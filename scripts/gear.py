@@ -149,13 +149,18 @@ def inline_sub(body, catalog, source='entry'):
     return GEAR_RE.sub(sub, body)
 
 
-def buy_row(item, label=True):
+def buy_row(item, label=True, box=False):
+    """Retailer buttons. The first link is styled as the primary button."""
     links = item.get('links') or []
     if not links:
         return ''
-    buttons = ''.join('<a class="gear-buy" %s>%s</a>' % (link_attrs(l), esc(l['retailer'])) for l in links)
-    head = '<span class="gear-buy-label">Find it at</span>' if label else ''
-    return '<div class="gear-buy-row">%s%s</div>' % (head, buttons)
+    buttons = ''.join(
+        '<a class="gear-buy%s" %s>%s <span aria-hidden="true">&#8599;</span></a>' % (
+            ' gear-buy-primary' if n == 0 else '', link_attrs(l), esc(l['retailer']))
+        for n, l in enumerate(links))
+    head = '<span class="gear-buy-label">%s</span>' % ('Check price at' if box else 'Find it at') if label else ''
+    cls = 'gear-buy-row gear-buy-box' if box else 'gear-buy-row'
+    return '<div class="%s">%s%s</div>' % (cls, head, buttons)
 
 
 def item_title_html(item):
@@ -243,6 +248,8 @@ def gear_page_body(item, trips, format_date):
     if item.get('got_free'):
         parts.append('<p class="gear-meta gear-free">%s</p>' % esc(
             item['got_free'] if isinstance(item['got_free'], str) else 'I received this item free or discounted.'))
+    if item.get('links'):
+        parts.append(buy_row(item, box=True))
     if item.get('photo'):
         parts.append(photo_figure(item['photo'], item.get('photo_caption'), full_name(item)))
     if item.get('review'):
