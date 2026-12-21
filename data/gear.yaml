@@ -80,6 +80,9 @@
   acquired: 2015
   status: retired
   page: true
+  photo: trail-log/photos/gear/rei-quarter-dome-2-ct.jpg
+  photo_caption: >-
+    The Quarter Dome (front) at camp on the Colorado Trail, July 2022.
   verdict: >-
     My tent for about ten years and a lot of trips, from the Smokies in 2020 through the
     Colorado Trail. It was very serviceable, but it isn't light, and the seam waterproofing
@@ -96,7 +99,7 @@
     - Not light
     - Seam waterproofing needed a lot of attention over time
   links:
-    - {retailer: REI, url: "https://www.rei.com/product/862423/rei-co-op-quarter-dome-2-tent"}
+    - {retailer: REI, url: "https://sovrn.co/1dd4xz5", program: sovrn}
 
 - id: big-agnes-copper-spur-ul2
   name: Copper Spur HV UL2

@@ -200,7 +200,7 @@ def pack_list(gear):
 # book link, say). Matching <a> tags get rel="sponsored" like catalog links.
 AFFILIATE_URL_RE = re.compile(
     r'<a href="(https://(?:bookshop\.org/a/|www\.avantlink\.com/click|classic\.avantlink\.com/click|'
-    r'[a-z0-9.-]*\.sjv\.io/|[a-z0-9.-]*\.pxf\.io/|[a-z0-9.-]*\.evyy\.net/|amzn\.to/|www\.amazon\.com/[^"]*[?&]tag=)[^"]*)">')
+    r'[a-z0-9.-]*\.sjv\.io/|[a-z0-9.-]*\.pxf\.io/|[a-z0-9.-]*\.evyy\.net/|sovrn\.co/|redirect\.viglink\.com/|amzn\.to/|www\.amazon\.com/[^"]*[?&]tag=)[^"]*)">')
 
 
 def mark_affiliate_links(body_html):
