@@ -4,6 +4,7 @@ date: 2026-07-04
 location: Sequoia and Kings Canyon National Parks, CA
 summary: Fifteen days through Kings Canyon and Sequoia, with a detour over Kearsarge Pass.
 cover: trail-log/photos/big-seki-loop/cover.jpg
+gear: [osprey-atmos-ag-65, big-agnes-copper-spur-ul2, big-agnes-king-solomon, thermarest-neoair-xtherm, msr-windburner, altra-lone-peak-9-plus, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, flexsolar-e10, anker-10000, bearvault, sawyer-squeeze, patagonia-down-jacket]
 tags: [backpacking, sierra-nevada, big-seki, natural-history]
 ---
 
