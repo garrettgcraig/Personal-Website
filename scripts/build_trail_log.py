@@ -99,7 +99,7 @@ SCRIPT_BLOCK = '''\t\t\t<script src="assets/js/jquery.min.js"></script>
 \t\t\t<script src="assets/js/util.js"></script>'''
 
 # Bump to cache-bust the locally-served assets we edit (trail-map.js / trail-log.css).
-ASSET_VERSION = "13"
+ASSET_VERSION = "14"
 
 # Leaflet head <link>s — only emitted when the entry has a map.
 # Includes Leaflet core + markercluster (used to spiderfy overlapping iNat pins).
@@ -436,7 +436,7 @@ def build_gear_pages(catalog, gear_entries):
         }
         category = gear.CATEGORY_LABELS[item["category"]]
         count = len(trips.get(gid, []))
-        line = "%s &middot; carried on %d trip%s" % (category, count, "" if count == 1 else "s")
+        line = " &middot; ".join(["%s" % category, "carried on %d trip%s" % (count, "" if count == 1 else "s")] + gear.meta_bits(item))
         write_page(name, build_page(
             item_meta, body, False, page_name=name, meta_line=line,
             extra_head=gear.json_ld(gear.product_ld(item, ORIGIN + "/" + name[:-5], ORIGIN)),

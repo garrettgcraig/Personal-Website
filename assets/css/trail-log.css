@@ -504,8 +504,7 @@ html.trail-log-page, .trail-log-page body { min-width: 0; }
 	line-height: 1.55;
 	color: var(--color-text);
 }
-.gear-specs { list-style: none; padding: 0; margin: 0 0 1.5rem; font-family: var(--font-ui); font-size: var(--text-small); }
-.gear-specs li { display: inline-block; margin: 0 1.25rem 0.25rem 0; color: var(--color-muted); }
+.gear-meta { margin: -0.5rem 0 1.5rem; font-family: var(--font-ui); font-size: var(--text-small); color: var(--color-muted); }
 .gear-proscons { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 2rem; }
 .gear-trips { padding-left: 1.1rem; }
 .gear-trips li { margin-bottom: 0.6rem; }

@@ -220,20 +220,23 @@ def trips_by_gear(entries):
     return out
 
 
+def meta_bits(item):
+    """Short facts for a gear page's subtitle line, after category and trip count."""
+    bits = []
+    if item.get('weight_oz') is not None:
+        bits.append(weight_text(item['weight_oz']))
+    if item.get('acquired'):
+        bits.append('owned since %s' % esc(item['acquired']))
+    if item.get('status') == 'retired':
+        bits.append('retired')
+    return bits
+
+
 def gear_page_body(item, trips, format_date):
     parts = ['<p class="gear-verdict">%s</p>' % esc(item['verdict'])]
-    specs = []
-    if item.get('weight_oz') is not None:
-        specs.append('<li><strong>Weight:</strong> %s</li>' % weight_text(item['weight_oz']))
-    if item.get('acquired'):
-        specs.append('<li><strong>Using since:</strong> %s</li>' % esc(item['acquired']))
-    if item.get('status') == 'retired':
-        specs.append('<li><strong>Status:</strong> retired from my kit</li>')
     if item.get('got_free'):
-        specs.append('<li><strong>Disclosure:</strong> %s</li>' % esc(
+        parts.append('<p class="gear-meta gear-free">%s</p>' % esc(
             item['got_free'] if isinstance(item['got_free'], str) else 'I received this item free or discounted.'))
-    if specs:
-        parts.append('<ul class="gear-specs">%s</ul>' % ''.join(specs))
     if item.get('photo'):
         parts.append('<figure class="trail-photo gear-page-photo"><img src="%s" alt="%s" loading="lazy" />%s</figure>' % (
             esc(item['photo']), esc(item.get('photo_caption') or full_name(item)),
