@@ -220,6 +220,12 @@ def trips_by_gear(entries):
     return out
 
 
+def photo_figure(src, caption, fallback_alt):
+    return '<figure class="trail-photo gear-page-photo"><img src="%s" alt="%s" loading="lazy" />%s</figure>' % (
+        esc(src), esc(caption or fallback_alt),
+        ('<figcaption>%s</figcaption>' % esc(caption)) if caption else '')
+
+
 def meta_bits(item):
     """Short facts for a gear page's subtitle line, after category and trip count."""
     bits = []
@@ -238,11 +244,11 @@ def gear_page_body(item, trips, format_date):
         parts.append('<p class="gear-meta gear-free">%s</p>' % esc(
             item['got_free'] if isinstance(item['got_free'], str) else 'I received this item free or discounted.'))
     if item.get('photo'):
-        parts.append('<figure class="trail-photo gear-page-photo"><img src="%s" alt="%s" loading="lazy" />%s</figure>' % (
-            esc(item['photo']), esc(item.get('photo_caption') or full_name(item)),
-            ('<figcaption>%s</figcaption>' % esc(item['photo_caption'])) if item.get('photo_caption') else ''))
+        parts.append(photo_figure(item['photo'], item.get('photo_caption'), full_name(item)))
     if item.get('review'):
         parts.append(markdown.markdown(item['review'], extensions=['extra', 'sane_lists']))
+    for extra in item.get('more_photos') or []:
+        parts.append(photo_figure(extra['src'], extra.get('caption'), full_name(item)))
     if item.get('pros') or item.get('cons'):
         cols = ''
         for key, label in (('pros', 'What works'), ('cons', 'What doesn\'t')):
