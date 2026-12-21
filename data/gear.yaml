@@ -65,14 +65,30 @@
     - {retailer: Zpacks, url: "https://zpacks.com/products/plexsolo-tent"}
 
 - id: rei-dome-2
-  name: Two-person dome tent
+  name: Quarter Dome 2
   brand: REI Co-op
   category: shelter
   acquired: 2015
   status: retired
+  page: true
   verdict: >-
-    Very serviceable for ten years and a lot of trips, though it isn't light and the
-    seam waterproofing has needed regular attention.
+    My tent for about ten years and a lot of trips, from the Smokies in 2020 through the
+    Colorado Trail. It was very serviceable, but it isn't light, and the seam waterproofing
+    needed regular attention. These days we prefer the Big Agnes Copper Spur.
+  review: |
+    I got the Quarter Dome 2 for Christmas in 2015, and it carried me through every trip in
+    this log until 2023. It held up to years of use, but the seam sealing wore out over time
+    and needed redoing more than once to keep it waterproof. It's also heavier than the
+    shelters I use now. For two people, my partner and I both prefer the Copper Spur HV UL2,
+    and solo I carry the Zpacks Plex Solo.
+  pros:
+    - About ten years of reliable use
+    - Roomy for two
+  cons:
+    - Not light
+    - Seam waterproofing needed a lot of attention over time
+  links:
+    - {retailer: REI, url: "https://www.rei.com/product/862423/rei-co-op-quarter-dome-2-tent"}
 
 - id: big-agnes-copper-spur-ul2
   name: Copper Spur HV UL2
