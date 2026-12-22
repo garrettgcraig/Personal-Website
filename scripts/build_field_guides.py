@@ -7,6 +7,7 @@
 
 Each state page lists guides written for that state, then the regional
 guides that cover it, then national guides for its half of the country.
+A region's `only` map limits a book to the states it actually covers.
 Book links go to Bookshop.org under KnowKi's affiliate ID and carry
 rel="sponsored".
 
@@ -33,11 +34,6 @@ OG_IMAGE = ORIGIN + '/knowki/assets/og-knowki.jpg'
 LOCAL_ORDER = ['Birds', 'Mammals', 'Plants', 'Reptiles & amphibians', 'Fish', 'All-round']
 NATIONAL_ORDER = ['Birds', 'Mammals', 'Reptiles & amphibians', 'Trees & shrubs', 'Fish',
                   'Butterflies & insects', 'Tracks & sign']
-CATEGORY_WORDS = {
-    'Birds': 'birds', 'Mammals': 'mammals', 'Plants': 'wildflowers and trees',
-    'Reptiles & amphibians': 'reptiles and amphibians', 'Fish': 'fish',
-}
-
 CSS = '''
 :root { --paper: #f7faf7; --card: #ffffff; --ink: #223328; --muted: #5c6657; --forest: #264a3b; --line: #dfe6dc; }
 @media (prefers-color-scheme: dark) { :root { --paper: #121714; --card: #212924; --ink: #e8efe8; --muted: #a8b5a6; --forest: #73b88c; --line: #2c3630; } }
@@ -180,9 +176,22 @@ def state_page(data, state, regions_by_state, states_by_code):
     path = BASE + '/' + state['slug']
     local = {cat: state['local'][cat] for cat in LOCAL_ORDER if state['local'].get(cat)}
     seen = {i for isbns in local.values() for i in isbns}
-    regions = regions_by_state.get(code, [])
+    nat = national_for(data, code)
+    nat_isbns = {i for v in nat.values() for i in v}
+    # Regional books this state should show: skip ones already listed, national picks
+    # (shown below), and books a region limits to other states.
+    region_books = []
+    taken = set(seen)
+    for region in regions_by_state.get(code, []):
+        isbns = []
+        for sec in region['sections'].values():
+            isbns += [i for i in sec if i not in taken and i not in isbns and i not in nat_isbns
+                      and code in region.get('only', {}).get(i, [code])]
+        if isbns[:6]:
+            region_books.append((region, isbns[:6]))
+            taken.update(isbns[:6])
+    regions = [r for r, _ in region_books]
 
-    covered = [CATEGORY_WORDS[c] for c in local if c in CATEGORY_WORDS]
     title = '%s Field Guides: Best Books for Birds, Wildflowers, Trees and Wildlife' % display
     if len(title) > 70:
         title = '%s Field Guides: Best Nature Books for Birds and Wildlife' % display
@@ -193,14 +202,12 @@ def state_page(data, state, regions_by_state, states_by_code):
     body = ['<p class="crumbs"><a href="%s">Field guides by state</a> › %s</p>' % (BASE, esc(display)),
             '<p class="kicker">KnowKi field guides</p>',
             '<h1>%s field guides</h1>' % esc(display)]
-    intro = 'Field guides for identifying the %s of %s. ' % (
-        join_words(covered) if covered else 'plants and animals', esc(display))
+    intro = 'Field guides for identifying the birds, mammals, wildflowers, trees, reptiles and amphibians, and fish of %s. ' % esc(display)
     if local:
         intro += 'Guides written for %s come first' % esc(display)
     if regions:
-        intro += ', then regional guides for the %s' % join_words(
-            '<a href="%s/%s">%s</a>' % (BASE, r['slug'], esc(r['name'])) for r in regions)
-    nat = national_for(data, code)
+        intro += ', then regional guides for %s' % join_words(
+            '<a href="%s/%s">%s</a>' % (BASE, r['slug'], esc(r['phrase'])) for r in regions)
     if nat:
         intro += ', then national guides that work anywhere in the %s.' % (
             'West' if code in data['west'] else 'East and Midwest')
@@ -218,15 +225,7 @@ def state_page(data, state, regions_by_state, states_by_code):
         part.append('</section>')
         body.append(''.join(part))
 
-    for region in regions:
-        isbns = []
-        for sec in region['sections'].values():
-            isbns += [i for i in sec if i not in seen and i not in isbns]
-        # National picks appear below; keep the regional list to regional books.
-        nat_isbns = {i for v in nat.values() for i in v}
-        isbns = [i for i in isbns if i not in nat_isbns][:6]
-        if not isbns:
-            continue
+    for region, isbns in region_books:
         seen.update(isbns)
         ld_isbns += isbns
         body.append('<section id="%s"><h2>%s guides</h2><p class="muted">Regional guides that cover %s. '
