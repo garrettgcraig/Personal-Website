@@ -1005,7 +1005,7 @@ states:
 - code: al
   name: Alabama
   list: alabama-field-guides
-  list_count: 40
+  list_count: 38
   local:
     Birds:
     - '9781647552954'
@@ -1051,7 +1051,7 @@ states:
 - code: ar
   name: Arkansas
   list: arkansas-field-guides
-  list_count: 36
+  list_count: 34
   local:
     Birds:
     - '9781647554354'
@@ -1065,7 +1065,7 @@ states:
 - code: ca
   name: California
   list: california-field-guides
-  list_count: 33
+  list_count: 32
   local:
     Birds:
     - '9781647551988'
@@ -1106,7 +1106,7 @@ states:
 - code: de
   name: Delaware
   list: delaware-field-guides
-  list_count: 32
+  list_count: 26
   local:
     Birds:
     - '9781647553708'
@@ -1114,7 +1114,7 @@ states:
 - code: dc
   name: District of Columbia
   list: washington-d-c-field-guides
-  list_count: 31
+  list_count: 25
   local:
     Birds:
     - '9781647553708'
@@ -1122,7 +1122,7 @@ states:
 - code: fl
   name: Florida
   list: florida-field-guides
-  list_count: 44
+  list_count: 42
   local:
     Birds:
     - '9781647550653'
@@ -1174,7 +1174,7 @@ states:
 - code: id
   name: Idaho
   list: idaho-field-guides
-  list_count: 33
+  list_count: 32
   local:
     Birds:
     - '9781647551483'
@@ -1198,7 +1198,7 @@ states:
 - code: ia
   name: Iowa
   list: iowa-field-guides
-  list_count: 30
+  list_count: 29
   local:
     Birds:
     - '9781647552411'
@@ -1206,7 +1206,7 @@ states:
 - code: ks
   name: Kansas
   list: kansas-field-guides
-  list_count: 29
+  list_count: 25
   local:
     Birds:
     - '9780700638598'
@@ -1214,7 +1214,7 @@ states:
 - code: ky
   name: Kentucky
   list: kentucky-field-guides
-  list_count: 35
+  list_count: 33
   local:
     Birds:
     - '9781647552978'
@@ -1222,7 +1222,7 @@ states:
 - code: la
   name: Louisiana
   list: louisiana-field-guides
-  list_count: 34
+  list_count: 32
   local:
     Birds:
     - '9781647552992'
@@ -1238,7 +1238,7 @@ states:
 - code: md
   name: Maryland
   list: maryland-field-guides
-  list_count: 32
+  list_count: 27
   local:
     Birds:
     - '9781647553708'
@@ -1283,7 +1283,7 @@ states:
 - code: ms
   name: Mississippi
   list: mississippi-field-guides
-  list_count: 34
+  list_count: 32
   local:
     Birds:
     - '9781647552992'
@@ -1291,7 +1291,7 @@ states:
 - code: mo
   name: Missouri
   list: missouri-field-guides
-  list_count: 31
+  list_count: 30
   local:
     Birds:
     - '9781647550851'
@@ -1307,7 +1307,7 @@ states:
 - code: ne
   name: Nebraska
   list: nebraska-field-guides
-  list_count: 29
+  list_count: 25
   local:
     Birds:
     - '9781647553722'
@@ -1315,7 +1315,7 @@ states:
 - code: nv
   name: Nevada
   list: nevada-field-guides
-  list_count: 29
+  list_count: 26
   local:
     Birds:
     - '9781647554217'
@@ -1331,7 +1331,7 @@ states:
 - code: nj
   name: New Jersey
   list: new-jersey-field-guides
-  list_count: 35
+  list_count: 31
   local:
     Birds:
     - '9781647553746'
@@ -1339,7 +1339,7 @@ states:
 - code: nm
   name: New Mexico
   list: new-mexico-field-guides
-  list_count: 28
+  list_count: 25
   local:
     Birds:
     - '9781647551964'
@@ -1347,7 +1347,7 @@ states:
 - code: ny
   name: New York
   list: new-york-field-guides
-  list_count: 34
+  list_count: 30
   local:
     Birds:
     - '9781647550912'
@@ -1366,7 +1366,7 @@ states:
 - code: nd
   name: North Dakota
   list: north-dakota-field-guides
-  list_count: 29
+  list_count: 25
   local:
     Birds:
     - '9781647551926'
@@ -1403,7 +1403,7 @@ states:
 - code: pa
   name: Pennsylvania
   list: pennsylvania-field-guides
-  list_count: 34
+  list_count: 30
   local:
     Birds:
     - '9781647550882'
@@ -1419,7 +1419,7 @@ states:
 - code: sc
   name: South Carolina
   list: south-carolina-field-guides
-  list_count: 36
+  list_count: 35
   local:
     Birds:
     - '9781647550684'
@@ -1430,7 +1430,7 @@ states:
 - code: sd
   name: South Dakota
   list: south-dakota-field-guides
-  list_count: 29
+  list_count: 25
   local:
     Birds:
     - '9781647551926'
@@ -1446,7 +1446,7 @@ states:
 - code: tx
   name: Texas
   list: texas-field-guides
-  list_count: 40
+  list_count: 35
   local:
     Birds:
     - '9781647550622'
@@ -1468,7 +1468,7 @@ states:
 - code: ut
   name: Utah
   list: utah-field-guides
-  list_count: 29
+  list_count: 26
   local:
     Birds:
     - '9781647554071'
@@ -1504,7 +1504,7 @@ states:
 - code: wv
   name: West Virginia
   list: west-virginia-field-guides
-  list_count: 31
+  list_count: 30
   local:
     Birds:
     - '9781647554514'
