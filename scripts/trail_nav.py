@@ -14,7 +14,10 @@ SUMMARY_MILES_RE = re.compile(r'about (\d+(?:\.\d+)?) miles')
 DAY_MILES_RE = re.compile(r'^\*\*Approx\. distance:\*\* about (\d+(?:\.\d+)?) miles', re.M)
 GPX_DIRECTIVE_RE = re.compile(r'^\[\[map:([^\]|]+)', re.M)
 DAYMAP_DIRECTIVE_RE = re.compile(r'^\[\[daymap:([^\]|]+)', re.M)
-TITLE_DATE_RE = re.compile(r' — (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$')
+MONTHS = '(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+TITLE_DATE_RE = re.compile(r' — %s(?:–%s)? \d{4}$' % (MONTHS, MONTHS))
+# A whole-trail line, drawn once for the trip instead of day by day.
+WHOLE_TRAIL_RE = re.compile(r'^\[\[daymap:([^\]|]+)[^\]]*\|day:all\b', re.M)
 SIMPLIFY_DEGREES = 0.0012  # about 130 m: plenty for the overview map
 
 
@@ -80,7 +83,9 @@ def miles_along(line):
 def read_lines(body, root):
     """Every recorded line an entry's maps draw, as lists of (lat, lng)."""
     lines = []
-    for path in GPX_DIRECTIVE_RE.findall(body):
+    # A whole-trail line already covers the partial daily recordings.
+    whole = WHOLE_TRAIL_RE.findall(body)
+    for path in [] if whole else GPX_DIRECTIVE_RE.findall(body):
         with open(os.path.join(root, path.strip()), encoding='utf-8') as fh:
             text = fh.read()
         for segment in re.findall(r'<trkseg>(.*?)</trkseg>', text, re.S):
@@ -89,7 +94,7 @@ def read_lines(body, root):
                 points.append((float(re.search(r'\blat="([^"]+)"', tag)[1]),
                                float(re.search(r'\blon="([^"]+)"', tag)[1])))
             lines.append(points)
-    for path in sorted(set(DAYMAP_DIRECTIVE_RE.findall(body))):
+    for path in sorted(set(whole or DAYMAP_DIRECTIVE_RE.findall(body))):
         with open(os.path.join(root, path.strip()), encoding='utf-8') as fh:
             for feature in json.load(fh)['features']:
                 lines.append([(c[1], c[0]) for c in feature['geometry']['coordinates']])
@@ -105,6 +110,8 @@ def trip_stats(meta, body, lines):
         miles = float(stated[1])
     elif daily:
         miles = sum(daily)
+    elif WHOLE_TRAIL_RE.search(body):
+        miles = 0  # A mapped trail, not a record of the miles walked: show none.
     else:
         # One chain, so a gap where recording stopped still counts.
         miles = miles_along([point for line in lines for point in line])

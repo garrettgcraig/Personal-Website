@@ -84,6 +84,13 @@ class TrailNavTests(unittest.TestCase):
         line = [(34.0, -119.0), (35.0, -119.0)]
         self.assertEqual(self.nav.trip_stats({'summary': 'One day.'}, '## Day 1: Up\n', [line]), (1, 69))
 
+    def test_a_whole_trail_line_replaces_partial_tracks_and_states_no_miles(self):
+        body = '[[daymap:data/jmt-route.geojson|day:all]]\n\n## Day 1 · August 23\n\n[[map:trail-log/gpx/eastern-sierra-2024-day1.gpx]]\n'
+        lines = self.nav.read_lines(body, str(ROOT))
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(self.nav.trip_stats({'summary': 'The full trail.'}, body, lines), (1, 0))
+        self.assertEqual(self.nav.short_title('John Muir Trail — August–September 2024'), 'John Muir Trail')
+
     def test_day_headings_get_ids_and_other_headings_do_not(self):
         html, days = self.nav.add_day_ids('<h2>Day 1 · May 1: A &amp; B</h2><h2>Along the way</h2>')
         self.assertIn('<h2 id="day-1">Day 1', html)
