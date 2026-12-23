@@ -3,7 +3,8 @@
 pieces build_trail_log.py places on pages.
 
     Pack list on a trip page   <- `gear:` list in the entry's frontmatter
-    Inline mention             <- [[gear:item-id|words]] in the entry body
+    Inline mention             <- [[gear:item-id|words]] in the entry body, or in any
+                                  verdict, review, pro, con or caption in gear.yaml
     Gear index (gear.html)     <- every item, grouped by category
     Gear page (gear-<id>.html) <- items with `page: true`
     Disclosure (disclosure.html)
@@ -94,6 +95,10 @@ def validate(raw):
         if item.get('page') and not item.get('verdict'):
             raise GearError('gear %r has page: true but no verdict' % item['id'])
         items[item['id']] = item
+    for item in items.values():
+        for gid, _ in GEAR_RE.findall(yaml.safe_dump(item, allow_unicode=True, width=float('inf'))):
+            if gid not in items:
+                raise GearError('gear %r mentions unknown gear id %r' % (item['id'], gid))
     return items
 
 
@@ -154,13 +159,42 @@ def inline_sub(body, catalog, source='entry'):
     return GEAR_RE.sub(sub, body)
 
 
-def buy_row(item, label=True):
+def plain(text):
+    """Catalog text with [[gear:id|words]] reduced to its words, for alt text and metadata."""
+    return GEAR_RE.sub(lambda m: m.group(2).strip(), str(text))
+
+
+def item_href(item):
+    """The item's own page, or else its row on the gear index."""
+    return page_name(item) if item.get('page') else 'gear.html#%s' % item['id']
+
+
+def link_mentions(text, catalog, escape=True):
+    """Catalog text as HTML, with each [[gear:id|words]] linked to that item.
+    escape=False leaves the rest of the text alone, for Markdown."""
+    clean = esc if escape else str
+    out, end = [], 0
+    text = str(text)
+    for match in GEAR_RE.finditer(text):
+        out.append(clean(text[end:match.start()]))
+        out.append('<a class="gear-mention" href="%s">%s</a>' % (
+            item_href(catalog[match.group(1)]), esc(match.group(2).strip())))
+        end = match.end()
+    return ''.join(out) + clean(text[end:])
+
+
+def buy_row(item, label=True, box=False):
+    """Retailer buttons. The first link is styled as the primary button."""
     links = item.get('links') or []
     if not links:
         return ''
-    buttons = ''.join('<a class="gear-buy" %s>%s</a>' % (link_attrs(l), esc(l['retailer'])) for l in links)
-    head = '<span class="gear-buy-label">Find it at</span>' if label else ''
-    return '<div class="gear-buy-row">%s%s</div>' % (head, buttons)
+    buttons = ''.join(
+        '<a class="gear-buy%s" %s>Shop %s <span aria-hidden="true">&#8599;</span></a>' % (
+            ' gear-buy-primary' if n == 0 else '', link_attrs(l), esc(l['retailer']))
+        for n, l in enumerate(links))
+    head = '<span class="gear-buy-label">Where to buy</span>' if label else ''
+    cls = 'gear-buy-row gear-buy-box' if box else 'gear-buy-row'
+    return '<div class="%s">%s%s</div>' % (cls, head, buttons)
 
 
 def item_title_html(item):
@@ -225,10 +259,10 @@ def trips_by_gear(entries):
     return out
 
 
-def photo_figure(src, caption, fallback_alt):
+def photo_figure(src, caption, fallback_alt, catalog):
     return '<figure class="trail-photo gear-page-photo"><img src="%s" alt="%s" loading="lazy" />%s</figure>' % (
-        esc(src), esc(caption or fallback_alt),
-        ('<figcaption>%s</figcaption>' % esc(caption)) if caption else '')
+        esc(src), esc(plain(caption or fallback_alt)),
+        ('<figcaption>%s</figcaption>' % link_mentions(caption, catalog)) if caption else '')
 
 
 def meta_bits(item):
@@ -243,22 +277,24 @@ def meta_bits(item):
     return bits
 
 
-def gear_page_body(item, trips, format_date):
-    parts = ['<p class="gear-verdict">%s</p>' % esc(item['verdict'])]
+def gear_page_body(item, trips, format_date, catalog):
+    parts = ['<p class="gear-verdict">%s</p>' % link_mentions(item['verdict'], catalog)]
     if item.get('got_free'):
         parts.append('<p class="gear-meta gear-free">%s</p>' % esc(
             item['got_free'] if isinstance(item['got_free'], str) else 'I received this item free or discounted.'))
+    if item.get('links'):
+        parts.append(buy_row(item, box=True))
     if item.get('photo'):
-        parts.append(photo_figure(item['photo'], item.get('photo_caption'), full_name(item)))
+        parts.append(photo_figure(item['photo'], item.get('photo_caption'), full_name(item), catalog))
     if item.get('review'):
-        parts.append(markdown.markdown(item['review'], extensions=['extra', 'sane_lists']))
+        parts.append(markdown.markdown(link_mentions(item['review'], catalog, escape=False), extensions=['extra', 'sane_lists']))
     for extra in item.get('more_photos') or []:
-        parts.append(photo_figure(extra['src'], extra.get('caption'), full_name(item)))
+        parts.append(photo_figure(extra['src'], extra.get('caption'), full_name(item), catalog))
     if item.get('pros') or item.get('cons'):
         cols = ''
         for key, label in (('pros', 'What works'), ('cons', 'What doesn\'t')):
             if item.get(key):
-                cols += '<div><h3>%s</h3><ul>%s</ul></div>' % (label, ''.join('<li>%s</li>' % esc(p) for p in item[key]))
+                cols += '<div><h3>%s</h3><ul>%s</ul></div>' % (label, ''.join('<li>%s</li>' % link_mentions(p, catalog) for p in item[key]))
         parts.append('<div class="gear-proscons">%s</div>' % cols)
     if trips:
         lis = []
@@ -270,16 +306,16 @@ def gear_page_body(item, trips, format_date):
             lis.append('<li>%s</li>' % line)
         parts.append('<h2>Trips it went on</h2><ul class="gear-trips">%s</ul>' % ''.join(lis))
     if item.get('links'):
-        parts.append('<h2>Where to buy</h2>' + buy_row(item))
+        parts.append('<h2>Where to buy</h2>' + buy_row(item, label=False, box=True))
     return '\n'.join(parts)
 
 
 def index_row(item, line):
     """One gear.html row, with the item's photo beside it when there is one."""
     if not item.get('photo'):
-        return '<li>%s</li>' % line
-    return '<li class="gear-has-thumb"><img class="gear-thumb" src="%s" alt="%s" loading="lazy" /><div>%s</div></li>' % (
-        esc(item['photo']), esc(item.get('photo_caption') or full_name(item)), line)
+        return '<li id="%s">%s</li>' % (item['id'], line)
+    return '<li id="%s" class="gear-has-thumb"><img class="gear-thumb" src="%s" alt="%s" loading="lazy" /><div>%s</div></li>' % (
+        item['id'], esc(item['photo']), esc(plain(item.get('photo_caption') or full_name(item))), line)
 
 
 def gear_index_body(catalog, trips):
@@ -302,7 +338,7 @@ def gear_index_body(catalog, trips):
                 line = '<div class="gear-line"><span class="gear-name">%s</span><span class="gear-weight">%s</span></div>' % (
                     item_title_html(item), ' &middot; '.join(meta))
                 if item.get('verdict'):
-                    line += '<p class="gear-note">%s</p>' % esc(item['verdict'])
+                    line += '<p class="gear-note">%s</p>' % link_mentions(item['verdict'], catalog)
                 line += buy_row(item, label=False)
                 lis.append(index_row(item, line))
             groups.append('<h3>%s</h3><ul class="gear-list">%s</ul>' % (label, ''.join(lis)))
@@ -339,7 +375,7 @@ def product_ld(item, url, origin):
         'review': {
             '@type': 'Review',
             'author': PERSON,
-            'reviewBody': item['verdict'],
+            'reviewBody': plain(item['verdict']),
         },
     }
     if item.get('photo'):

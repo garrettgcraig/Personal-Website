@@ -101,6 +101,21 @@ class GearTests(unittest.TestCase):
         self.assertIn('<a class="gear-mention" href="gear-tent.html">tent</a>', out)
         self.assertIn('href="https://f.example/x"', out)
 
+    def test_catalog_mentions_link_to_gear_pages_or_index_rows(self):
+        item = dict(self.catalog['tent'], verdict='Pairs with a [[gear:filter|filter]] & more.',
+                    review='**Bold** [[gear:filter|one]].', photo='a.jpg', photo_caption='By the [[gear:tent|tent]].')
+        html = self.gear.gear_page_body(item, [], str, self.catalog)
+        self.assertIn('<a class="gear-mention" href="gear.html#filter">filter</a> &amp; more.', html)
+        self.assertIn('<strong>Bold</strong> <a class="gear-mention" href="gear.html#filter">one</a>', html)
+        self.assertIn('alt="By the tent."', html)
+        self.assertIn('By the <a class="gear-mention" href="gear-tent.html">tent</a>.</figcaption>', html)
+        self.assertEqual(self.gear.product_ld(item, 'u', 'o')['review']['reviewBody'], 'Pairs with a filter & more.')
+        self.assertIn('<li id="filter">', self.gear.gear_index_body(self.catalog, {}))
+
+    def test_catalog_mentions_of_unknown_gear_fail(self):
+        with self.assertRaises(self.gear.GearError):
+            self.gear.validate([{'id': 'a', 'name': 'x', 'brand': 'y', 'category': 'shelter', 'verdict': '[[gear:nope|x]]'}])
+
     def test_unknown_gear_fails_the_build(self):
         with self.assertRaises(self.gear.GearError):
             self.gear.inline_sub('[[gear:nope|x]]', self.catalog)
@@ -133,10 +148,17 @@ class GearTests(unittest.TestCase):
     def test_gear_page_renders_extra_photos_after_the_review(self):
         item = dict(self.catalog['tent'], verdict='Good.', review='Body text.', photo='a.jpg',
                     more_photos=[{'src': 'b.jpg', 'caption': 'Second shot.'}])
-        html = self.gear.gear_page_body(item, [], str)
+        html = self.gear.gear_page_body(item, [], str, self.catalog)
         self.assertLess(html.index('a.jpg'), html.index('Body text.'))
         self.assertLess(html.index('Body text.'), html.index('b.jpg'))
         self.assertIn('<figcaption>Second shot.</figcaption>', html)
+
+    def test_gear_page_puts_buy_buttons_above_the_photo_and_review(self):
+        item = dict(self.catalog['tent'], verdict='Good.', review='Body text.', photo='a.jpg')
+        html = self.gear.gear_page_body(item, [], str, self.catalog)
+        self.assertLess(html.index('gear-buy-box'), html.index('a.jpg'))
+        self.assertLess(html.index('gear-buy-box'), html.index('Body text.'))
+        self.assertEqual(html.count('gear-buy-primary'), 2)  # top box and "Where to buy"
 
     def test_photo_row_keeps_captions_and_aspect_ratios(self):
         body, _ = builder.preprocess_directives('[[photos:a.jpg|Lake|1024x512||https://x.test/b.jpg|Peak|512x1024]]')

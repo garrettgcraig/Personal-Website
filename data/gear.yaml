@@ -14,7 +14,7 @@
     Climbing above a lake on the Big SEKI Loop, July 2026.
   more_photos:
     - src: trail-log/photos/gear/osprey-atmos-ag-65-chaparral.jpg
-      caption: "Fully loaded in the chaparral, while I look for wildlife with the 100-500mm."
+      caption: "Fully loaded in the chaparral, while I look for wildlife with the [[gear:canon-rf-100-500mm|100-500mm]]."
   verdict: >-
     I've carried an Atmos AG 65 on every trip in this log since 2017. It's comfortable
     under a full load and Osprey's lifetime warranty is real: I've used it once. My one
@@ -94,13 +94,13 @@
   verdict: >-
     My tent for about ten years and a lot of trips, from the Smokies in 2020 through the
     Colorado Trail. It was very serviceable, but it isn't light, and the seam waterproofing
-    needed regular attention. These days we prefer the Big Agnes Copper Spur.
+    needed regular attention. These days we prefer the [[gear:big-agnes-copper-spur-ul2|Big Agnes Copper Spur]].
   review: |
     I got the Quarter Dome 2 for Christmas in 2015, and it carried me through every trip in
     this log until 2023. It held up to years of use, but the seam sealing wore out over time
     and has needed a lot of attention to stay waterproof. It's also heavier than the
-    shelters I use now. For two people, my partner and I both prefer the Copper Spur HV UL2,
-    and solo I carry the Zpacks Plex Solo.
+    shelters I use now. For two people, my partner and I both prefer the [[gear:big-agnes-copper-spur-ul2|Copper Spur HV UL2]],
+    and solo I carry the [[gear:zpacks-plex-solo|Zpacks Plex Solo]].
   pros:
     - About ten years of reliable use
   cons:
@@ -116,7 +116,7 @@
   photo: https://live.staticflickr.com/65535/54670436251_a17e75a3ea_b.jpg
   photo_caption: >-
     A deer behind the tent on the John Muir Trail, August 2024.
-  verdict: My partner's tent and our shared shelter on two-person trips. We both prefer it to my old REI dome.
+  verdict: My partner's tent and our shared shelter on two-person trips. We both prefer it to my old [[gear:rei-dome-2|REI dome]].
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Big+Agnes+Copper+Spur+HV+UL2"}
     - {retailer: Big Agnes, url: "https://www.bigagnes.com/"}
@@ -301,14 +301,14 @@
     Strapped to the top of my pack lid on the Big SEKI Loop, July 2026.
   verdict: >-
     On the 15-day Big SEKI Loop this small panel, strapped to the top of my pack lid,
-    mostly kept my phone and camera charged by topping up a 10,000 mAh power bank.
+    mostly kept my phone and camera charged by topping up a [[gear:anker-10000|10,000 mAh power bank]].
     It took four carabiners to keep it in place.
   review: |
-    I charged an Anker 10,000 mAh power bank from the panel while hiking, then charged my
+    I charged an [[gear:anker-10000|Anker 10,000 mAh power bank]] from the panel while hiking, then charged my
     phone and camera batteries from the bank. Over fifteen days in the Sierra it mostly
     kept up.
 
-    The panel rode on top of my pack's lid. It took four carabiners at the corners before
+    The panel rode on top of my [[gear:osprey-atmos-ag-65|pack]]'s lid. It took four carabiners at the corners before
     it stopped shifting around, so plan your attachment points before the trip.
   pros:
     - Mostly kept a phone and camera charged over 15 days
@@ -320,7 +320,7 @@
   name: 10,000 mAh power bank
   brand: Anker
   category: electronics
-  verdict: The battery my solar panel charged during the day; it charged my phone and camera at night.
+  verdict: The battery my [[gear:flexsolar-e10|solar panel]] charged during the day; it charged my phone and camera at night.
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Anker+power+bank"}
     - {retailer: Anker, url: "https://www.anker.com/"}
@@ -333,10 +333,10 @@
   page: true
   photo: trail-log/photos/gear/canon-eos-r6-rf-100mm-overlook.jpg
   photo_caption: >-
-    Along for a cold, clear day in the mountains, with the RF 100mm macro attached.
+    Along for a cold, clear day in the mountains, with the [[gear:canon-rf-100mm-macro|RF 100mm macro]] attached.
   more_photos:
     - src: trail-log/photos/gear/canon-rf-100-500mm-in-use.jpg
-      caption: "With the RF 100-500mm, for birds and other wildlife."
+      caption: "With the [[gear:canon-rf-100-500mm|RF 100-500mm]], for birds and other wildlife."
     - src: https://live.staticflickr.com/65535/55415955636_f532cb02a0_b.jpg
       caption: "Taken with it: a pika on the Big SEKI Loop, July 2026 (RF 100mm macro)."
     - src: https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg
@@ -345,14 +345,14 @@
       caption: "Taken with it: Kenya, December 2024 (RF 100-500mm)."
   verdict: >-
     The full-frame camera I've carried on every trip since the Colorado Trail in 2022, on a
-    Peak Design clip on my shoulder strap. Most of the photos in this log came from it.
+    [[gear:peak-design-capture|Peak Design clip]] on my shoulder strap. Most of the photos in this log came from it.
   review: |
-    My usual kit is the original R6 with two lenses: the RF 28mm f/2.8 pancake for landscapes
-    and camp, and the RF 100mm f/2.8L Macro for wildflowers, insects and the other small
+    My usual kit is the original R6 with two lenses: the [[gear:canon-rf-28mm-f28|RF 28mm f/2.8 pancake]] for landscapes
+    and camp, and the [[gear:canon-rf-100mm-macro|RF 100mm f/2.8L Macro]] for wildflowers, insects and the other small
     things I end up logging on iNaturalist. When I expect birds or other wildlife, I add the
-    RF 100–500mm.
+    [[gear:canon-rf-100-500mm|RF 100–500mm]].
 
-    It rides on my shoulder strap in a Peak Design Capture clip, so it's out and ready
+    It rides on my shoulder strap in a [[gear:peak-design-capture|Peak Design Capture clip]], so it's out and ready
     without taking the pack off.
   pros:
     - Full-frame quality from a body that fits on a shoulder-strap clip
@@ -367,7 +367,7 @@
   photo: https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg
   photo_caption: >-
     Taken with it, at Moraine Lake, July 2026.
-  verdict: My everyday lens on the R6. It's small enough that the camera stays clipped to my strap all day.
+  verdict: My everyday lens on the [[gear:canon-eos-r6|R6]]. It's small enough that the camera stays clipped to my strap all day.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+28mm+f%2F2.8+STM"}
 
@@ -402,11 +402,11 @@
   photo_caption: >-
     The R6 riding on my shoulder strap, Big SEKI Loop, July 2026.
   verdict: >-
-    The clip that holds my R6 on my pack's shoulder strap. It holds the camera very
-    securely, even with the long 100–500mm lens, once I added Peak Design's extended pad.
+    The clip that holds my [[gear:canon-eos-r6|R6]] on my pack's shoulder strap. It holds the camera very
+    securely, even with the long [[gear:canon-rf-100-500mm|100–500mm lens]], once I added Peak Design's extended pad.
   review: |
-    I mount the Capture on my shoulder strap, and it holds the R6 securely all day. For the
-    heavy 100–500mm lens I added Peak Design's extended pad, which keeps the load steady.
+    I mount the Capture on my shoulder strap, and it holds the [[gear:canon-eos-r6|R6]] securely all day. For the
+    heavy [[gear:canon-rf-100-500mm|100–500mm lens]] I added Peak Design's extended pad, which keeps the load steady.
 
     I also used to carry Peak Design's lens-changing mount, but they never made a version for
     Canon RF lenses, so RF shooters are out of luck there.
@@ -472,7 +472,7 @@
     | Fuel canister | | 1 |
 
     Dinner is usually fine-grain couscous, which cooks just by pouring boiling water over it
-    (my stove only boils water), dressed up with sun-dried tomatoes, capers, cheese and
+    (my [[gear:msr-windburner|stove]] only boils water), dressed up with sun-dried tomatoes, capers, cheese and
     nutritional yeast.
   links:
     - {retailer: Nuun, url: "https://nuunlife.com/"}
