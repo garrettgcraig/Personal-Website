@@ -291,6 +291,15 @@
     - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
     - {retailer: Altra, url: "https://www.altrarunning.com/"}
 
+- id: dirty-girl-gaiters
+  name: Gaiters
+  brand: Dirty Girl
+  category: footwear
+  verdict: >-
+    Low trail gaiters that worked well at keeping grit out of my shoes, and they're very light.
+  links:
+    - {retailer: Dirty Girl, url: "https://www.dirtygirlgaiters.com/"}
+
 - id: flexsolar-e10
   name: E10 solar panel
   brand: FlexSolar
