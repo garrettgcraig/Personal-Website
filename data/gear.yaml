@@ -12,6 +12,9 @@
   photo: trail-log/photos/gear/osprey-atmos-ag-65-seki.jpg
   photo_caption: >-
     Climbing above a lake on the Big SEKI Loop, July 2026.
+  more_photos:
+    - src: trail-log/photos/gear/osprey-atmos-ag-65-chaparral.jpg
+      caption: "Fully loaded in the chaparral, while I look for wildlife with the 100-500mm."
   verdict: >-
     I've carried an Atmos AG 65 on every trip in this log since 2017. It's comfortable
     under a full load and Osprey's lifetime warranty is real: I've used it once. My one
@@ -328,10 +331,14 @@
   category: camera
   acquired: 2022
   page: true
-  photo: https://live.staticflickr.com/65535/55415955636_f532cb02a0_b.jpg
+  photo: trail-log/photos/gear/canon-eos-r6-rf-100mm-overlook.jpg
   photo_caption: >-
-    Taken with it: a pika on the Big SEKI Loop, July 2026 (RF 100mm macro).
+    Along for a cold, clear day in the mountains, with the RF 100mm macro attached.
   more_photos:
+    - src: trail-log/photos/gear/canon-rf-100-500mm-in-use.jpg
+      caption: "With the RF 100-500mm, for birds and other wildlife."
+    - src: https://live.staticflickr.com/65535/55415955636_f532cb02a0_b.jpg
+      caption: "Taken with it: a pika on the Big SEKI Loop, July 2026 (RF 100mm macro)."
     - src: https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg
       caption: "Taken with it: dawn at Moraine Lake, July 2026 (RF 28mm)."
     - src: https://live.staticflickr.com/65535/54668529637_871da8c53d_b.jpg
@@ -379,9 +386,9 @@
   name: RF 100-500mm f/4.5-7.1L IS USM
   brand: Canon
   category: camera
-  photo: https://live.staticflickr.com/65535/54668529637_871da8c53d_b.jpg
+  photo: trail-log/photos/gear/canon-rf-100-500mm-in-use.jpg
   photo_caption: >-
-    Taken with it, in Kenya, December 2024.
+    Looking for wildlife with the RF 100-500mm.
   verdict: Comes along only when I expect birds or other wildlife.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100-500mm"}
