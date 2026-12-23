@@ -145,6 +145,26 @@ class GearTests(unittest.TestCase):
         self.assertLess(html.index('gear-buy-box'), html.index('Body text.'))
         self.assertEqual(html.count('gear-buy-primary'), 2)  # top box and "Where to buy"
 
+    def test_photo_row_keeps_captions_and_aspect_ratios(self):
+        body, _ = builder.preprocess_directives('[[photos:a.jpg|Lake|1024x512||https://x.test/b.jpg|Peak|512x1024]]')
+        self.assertIn('--ratio:2.000', body)
+        self.assertIn('--ratios:2.500', body)
+        self.assertIn('src="https://x.test/b.jpg" alt="Peak" width="512" height="1024"', body)
+        self.assertIn('<figcaption>Lake</figcaption>', body)
+        with self.assertRaises(ValueError):
+            builder.preprocess_directives('[[photos:a.jpg|No size]]')
+
+    def test_hosted_photos_keep_their_own_url_in_structured_data(self):
+        item = dict(self.catalog['tent'], verdict='Good.', photo='https://x.test/a.jpg')
+        self.assertEqual(self.gear.product_ld(item, 'u', 'https://o.test')['image'], 'https://x.test/a.jpg')
+        item['photo'] = 'a.jpg'
+        self.assertEqual(self.gear.product_ld(item, 'u', 'https://o.test')['image'], 'https://o.test/a.jpg')
+
+    def test_gear_index_shows_a_thumbnail_only_for_items_with_a_photo(self):
+        catalog = {k: dict(v) for k, v in self.catalog.items()}
+        catalog['tent']['photo'] = 'a.jpg'
+        self.assertEqual(self.gear.gear_index_body(catalog, {}).count('gear-thumb'), 1)
+
     def test_every_built_page_with_a_sponsored_link_has_the_disclosure(self):
         for page in list(ROOT.glob('trail-*.html')) + list(ROOT.glob('gear*.html')):
             text = page.read_text()

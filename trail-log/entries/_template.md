@@ -44,6 +44,8 @@ tags: [backpacking, sierra]                    # list of short tags
     Photo:             [[photo:trail-log/photos/slug/lake.jpg|Optional caption]]
                        (caption is optional; omit the "|caption" for no caption)
     Gallery:           [[gallery:img1.jpg|img2.jpg|img3.jpg]]
+    Photo row:         [[photos:a.jpg|Caption|1024x683||b.jpg|Caption|683x1024]]
+                       2-3 captioned photos side by side, uncropped. Each needs its pixel size.
     iNaturalist link:  [[inat:123456|Species Name]]     (INLINE — use mid-sentence)
 -->
 

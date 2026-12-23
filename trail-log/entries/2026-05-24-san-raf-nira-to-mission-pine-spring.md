@@ -22,6 +22,10 @@ creek, built a small fire in the existing ring, and settled in with the first
 pages of [*Why Fish Don't Exist*](https://bookshop.org/a/17254/9781501160349) as
 the canyon went dark.
 
+[[photo:trail-log/photos/nira-mission-pine/monarch.jpg|Monarch]]
+
+[[photos:trail-log/photos/nira-mission-pine/yucca.jpg|Chaparral yucca|576x1024||trail-log/photos/nira-mission-pine/woolly-bluecurls.jpg|Woolly bluecurls|576x1024||trail-log/photos/nira-mission-pine/butterfly-mariposa-lily.jpg|Butterfly mariposa lily|576x1024]]
+
 [[map:trail-log/gpx/nira-mission-pine-day1.gpx|inat:data/inat-nira-day1.json]]
 
 ## Day 2: Up to Mission Pine Spring
@@ -44,6 +48,10 @@ quietly regenerating almost twenty years on from the Zaca Fire.
 Above 6,000 feet the pine forest was the payoff — open, cool, and quiet. I made
 camp on a south-facing overlook and got a moonlit night with faint views of
 Santa Cruz and Santa Rosa Islands floating out past the Santa Ynez Range.
+
+[[photos:trail-log/photos/nira-mission-pine/prickly-phlox.jpg|Prickly phlox|683x1024||trail-log/photos/nira-mission-pine/california-sister.jpg|California sister|674x1011||trail-log/photos/nira-mission-pine/paintbrush.jpg|Camp Martin paintbrush|576x1024]]
+
+[[photos:trail-log/photos/nira-mission-pine/grasshopper.jpg|A grasshopper blending into the sand|1024x682||trail-log/photos/nira-mission-pine/mountain-chickadee.jpg|Mountain chickadee|515x773]]
 
 [[map:trail-log/gpx/nira-mission-pine-day2.gpx|inat:data/inat-nira-day2.json]]
 

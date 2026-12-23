@@ -18,6 +18,12 @@ creek, built a small fire in the existing ring, and settled in with the first
 pages of [*Why Fish Don't Exist*](https://bookshop.org/a/17254/9781501160349) as
 the canyon went dark.
 
+![Monarch](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/monarch.jpg)
+
+![Chaparral yucca](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/yucca.jpg)
+![Woolly bluecurls](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/woolly-bluecurls.jpg)
+![Butterfly mariposa lily](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/butterfly-mariposa-lily.jpg)
+
 ## Day 2: Up to Mission Pine Spring
 
 The big day. At the first creek crossing I met a guy who generously talked me
@@ -38,6 +44,13 @@ quietly regenerating almost twenty years on from the Zaca Fire.
 Above 6,000 feet the pine forest was the payoff — open, cool, and quiet. I made
 camp on a south-facing overlook and got a moonlit night with faint views of
 Santa Cruz and Santa Rosa Islands floating out past the Santa Ynez Range.
+
+![Prickly phlox](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/prickly-phlox.jpg)
+![California sister](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/california-sister.jpg)
+![Camp Martin paintbrush](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/paintbrush.jpg)
+
+![A grasshopper blending into the sand](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/grasshopper.jpg)
+![Mountain chickadee](https://garrettgcraig.com/trail-log/photos/nira-mission-pine/mountain-chickadee.jpg)
 
 ## Day 3: Return to Nira
 

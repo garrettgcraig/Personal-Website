@@ -1,0 +1,1536 @@
+# KnowKi field guides: the data behind /knowki/field-guides and its state and region pages.
+# Edit here, then run: python scripts/build_field_guides.py
+# Every ISBN links to Bookshop.org under KnowKi's affiliate ID. Check new ISBNs on bookshop.org before adding.
+# A book's `note` is shown under it; keep notes factual.
+# In a region, `only: {isbn: [state codes]}` limits a book to the states it covers.
+updated: '2026-12-21'
+books:
+  '9781647552954':
+    title: Birds of Alabama Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780817357498':
+    title: Mammals of Alabama (Gosse Nature Guides)
+    by: Troy L. Best, Julian L. Dusi
+  '9780817359416':
+    title: Trees of Alabama
+    by: Lisa J. Samuelson, Michael E. Hogan
+  '9780817360665':
+    title: Frogs and Toads of Alabama (Gosse Nature Guides)
+    by: Craig Guyer, Mark A. Bailey
+  '9780817359164':
+    title: Lizards and Snakes of Alabama (Gosse Nature Guides)
+    by: Craig Guyer, Mark A. Bailey, Robert H. Mount
+  '9780817300548':
+    title: The Reptiles and Amphibians of Alabama
+    by: Robert H. Mount
+  '9780817358068':
+    title: Turtles of Alabama (Gosse Nature Guides)
+    by: Craig Guyer, Mark A. Bailey, Robert H. Mount
+  '9781647553661':
+    title: Birds of Alaska Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781941821428':
+    title: Guide to the Birds of Alaska, 6th Edition
+    by: Robert H. Armstrong, Nils Warnock
+  '9781566121675':
+    title: Guide to Marine Mammals of Alaska, Fourth Edition
+    by: Kate Wynne, Pieter Folkens
+  '9781889963860':
+    title: Alaska Trees and Shrubs, Second Edition
+    by: Leslie A. Viereck, Elbert L. Little
+  '9781647551940':
+    title: Birds of Arizona Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647554231':
+    title: Mammals of Arizona Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553975':
+    title: Cacti of Arizona Field Guide
+    by: Nora Bowers, Rick Bowers, Stan Tekiela
+    note: Photo guide to the chollas, prickly pears, hedgehogs and saguaros that define the low desert.
+  '9781647552176':
+    title: Trees of Arizona Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553951':
+    title: Wildflowers of Arizona Field Guide, 2nd Edition
+    by: Nora Bowers, Rick Bowers, Stan Tekiela
+  '9781591930815':
+    title: Fish of Arizona Field Guide
+    by: Dan Johnson
+  '9781647554354':
+    title: Birds of Arkansas Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780912456003':
+    title: Trees, Shrubs, and Woody Vines of Arkansas
+    by: Jennifer Ogle, Theo Witsell, Johnnie Gentry
+  '9781682262931':
+    title: The Amphibians and Reptiles of Arkansas, Second Edition
+    by: Stanley E. Trauth, Michael V. Plummer, Henry W. Robison, Chris T. McAllister
+  '9781682261033':
+    title: Fishes of Arkansas, Second Edition
+    by: Henry W. Robison, Thomas M. Buchanan
+  '9781647551988':
+    title: Birds of California Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780520235823':
+    title: Mammals of California, Revised Edition (California Natural History Guides 66)
+    by: E. W. Jameson Jr., Hans J. Peeters
+  '9780520221109':
+    title: Trees and Shrubs of California (California Natural History Guides 62)
+    by: John D. Stuart, John O. Sawyer
+  '9781643260594':
+    title: 'Wildflowers of California: A Timber Press Field Guide'
+    by: California Native Plant Society
+  '9780520270510':
+    title: Field Guide to Amphibians and Reptiles of California
+    by: Robert C. Stebbins, Samuel M. McGinnis
+    note: Covers every frog, salamander, lizard, snake and turtle in California, from desert tortoises to Yosemite toads.
+  '9781647550820':
+    title: Birds of Colorado Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647555108':
+    title: Mammals of Colorado Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781607320470':
+    title: Mammals of Colorado, Second Edition
+    by: David M. Armstrong, James P. Fitzgerald, Carron A. Meaney
+  '9781647552671':
+    title: Trees of Colorado Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552732':
+    title: Wildflowers of Colorado Field Guide
+    by: Don Mammoser, Stan Tekiela
+  '9780870815348':
+    title: Amphibians and Reptiles in Colorado, Revised Edition
+    by: Geoffrey A. Hammerson
+  '9781591932048':
+    title: Fish of Colorado Field Guide
+    by: Dan Johnson
+  '9781647554057':
+    title: Birds of Connecticut & Rhode Island Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553708':
+    title: Birds of Maryland & Delaware Field Guide
+    by: Stan Tekiela
+  '9781647550653':
+    title: Birds of Florida Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647555139':
+    title: Mammals of Florida Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780813044255':
+    title: 'Florida Wildflowers: A Comprehensive Guide'
+    by: Walter Kingsley Taylor
+  '9781561644759':
+    title: The Trees of Florida, Second Edition
+    by: Gil Nelson
+  '9781591932529':
+    title: Wildflowers of Florida Field Guide
+    by: Jaret C. Daniels, Stan Tekiela
+  '9781683400448':
+    title: Amphibians and Reptiles of Florida
+    by: Kenneth L. Krysko, Kevin M. Enge, Paul E. Moler (eds.)
+  '9780813036694':
+    title: 'Florida''s Frogs, Toads, and Other Amphibians: A Guide to Their Identification and Habits'
+    by: Richard D. Bartlett, Patricia Bartlett
+  '9780813026367':
+    title: 'Florida''s Snakes: A Guide to Their Identification and Habits'
+    by: Richard D. Bartlett, Patricia Bartlett
+  '9780813036687':
+    title: 'Florida''s Turtles, Lizards, and Crocodilians: A Guide to Their Identification and Habits'
+    by: Richard D. Bartlett, Patricia Bartlett
+  '9781683400332':
+    title: 'Fishes in the Freshwaters of Florida: An Identification Guide and Atlas'
+    by: Robert H. Robins, Lawrence M. Page, James D. Williams, Zachary S. Randall, Griffin E. Sheehy
+  '9781878348579':
+    title: 'Reef Fish Identification: Florida, Caribbean, Bahamas, 4th Edition'
+    by: Paul Humann, Ned DeLoach
+  '9781647552008':
+    title: Birds of Georgia Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780820331119':
+    title: Amphibians and Reptiles of Georgia
+    by: John B. Jensen, Carlos D. Camp, Whit Gibbons, Matt J. Elliott (eds.)
+  '9781591932635':
+    title: Freshwater Fish of Georgia Field Guide
+    by: Dave Bosanko
+  '9780691023991':
+    title: A Field Guide to the Birds of Hawaii and the Tropical Pacific
+    by: H. Douglas Pratt, Phillip L. Bruner, Delwyn G. Berrett
+  '9781566471459':
+    title: A Pocket Guide to Hawaii's Birds and Their Habitats
+    by: H. Douglas Pratt
+  '9780691151885':
+    title: Birds of Hawaii, New Zealand, and the Central and West Pacific (Princeton Illustrated Checklists)
+    by: Ber van Perlo
+  '9781472969972':
+    title: Field Guide to Whales, Dolphins and Porpoises
+    by: Mark Carwardine
+  '9781566472197':
+    title: A Pocket Guide to Hawaii's Trees and Shrubs
+    by: H. Douglas Pratt
+  '9781566478878':
+    title: The Ultimate Guide to Hawaiian Reef Fishes, Sea Turtles, Dolphins, Whales, and Seals
+    by: John P. Hoover
+  '9781939487162':
+    title: A Pocket Guide to Hawaii's Wildlife
+    by: H. Douglas Pratt, Michael Walther, Tom Dove, John Polhemus
+  '9781647551483':
+    title: Birds of Idaho Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552374':
+    title: Birds of Illinois Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552398':
+    title: Birds of Indiana Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552411':
+    title: Birds of Iowa Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780700638598':
+    title: The Guide to Kansas Birds and Birding Hotspots, Revised and Expanded Edition
+    by: Pete Janzen, Bob Gress
+  '9781647552978':
+    title: Birds of Kentucky Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552992':
+    title: Birds of Louisiana & Mississippi Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553692':
+    title: Birds of Maine Field Guide
+    by: Stan Tekiela
+  '9781647554033':
+    title: Birds of Massachusetts Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591939009':
+    title: Birds of Michigan Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647555634':
+    title: Mammals of Michigan Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647551001':
+    title: Wildflowers of Michigan Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591932802':
+    title: Reptiles & Amphibians of Minnesota, Wisconsin and Michigan Field Guide
+    by: Stan Tekiela
+  '9781591938972':
+    title: Birds of Minnesota Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647555160':
+    title: Mammals of Minnesota Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591939696':
+    title: Trees of Minnesota Field Guide
+    by: Stan Tekiela
+  '9781647551032':
+    title: Wildflowers of Minnesota Field Guide
+    by: Stan Tekiela
+  '9781647550851':
+    title: Birds of Missouri Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553012':
+    title: Birds of Montana Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553722':
+    title: Birds of Nebraska Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647554217':
+    title: Birds of Nevada Field Guide
+    by: Stan Tekiela
+  '9781647556273':
+    title: Birds of New Hampshire & Vermont Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553746':
+    title: Birds of New Jersey Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647551964':
+    title: Birds of New Mexico Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647550912':
+    title: Birds of New York Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647550684':
+    title: Birds of the Carolinas Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647550714':
+    title: Trees of the Carolinas Field Guide
+    by: Stan Tekiela
+  '9781647552213':
+    title: Wildflowers of the Carolinas Field Guide
+    by: Nora Bowers, Rick Bowers, Stan Tekiela
+  '9781647551926':
+    title: Birds of the Dakotas Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591939610':
+    title: Birds of Ohio Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647550943':
+    title: Trees of Ohio Field Guide
+    by: Stan Tekiela
+  '9781647551063':
+    title: Wildflowers of Ohio Field Guide
+    by: Stan Tekiela
+  '9781647554378':
+    title: Birds of Oklahoma Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647551513':
+    title: Birds of Oregon Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780870718731':
+    title: A Guide to Freshwater Fishes of Oregon
+    by: Douglas F. Markle
+  '9781647550882':
+    title: Birds of Pennsylvania Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647552152':
+    title: Birds of Tennessee Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647550622':
+    title: Birds of Texas Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647554255':
+    title: Mammals of Texas Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781477308868':
+    title: The Mammals of Texas, Seventh Edition
+    by: David J. Schmidly, Robert D. Bradley
+  '9781647552190':
+    title: Trees of Texas Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647553821':
+    title: Wildflowers of Texas Field Guide, 2nd Edition
+    by: Nora Bowers, Rick Bowers, Stan Tekiela
+  '9781604696462':
+    title: 'Wildflowers of Texas: A Timber Press Field Guide'
+    by: Michael Eason
+  '9781603447348':
+    title: Amphibians and Reptiles of Texas, Third Edition
+    by: James R. Dixon
+  '9780292737358':
+    title: 'Texas Amphibians: A Field Guide'
+    by: Bob L. Tipton, Terry L. Hibbitts, Troy D. Hibbitts, Toby J. Hibbitts, Travis J. LaDuc
+  '9781477320419':
+    title: 'Texas Snakes: A Field Guide, Revised Edition'
+    by: James R. Dixon, John E. Werler, Michael R. J. Forstner
+  '9781477307779':
+    title: 'Texas Turtles & Crocodilians: A Field Guide'
+    by: Troy D. Hibbitts, Terry L. Hibbitts
+  '9781585445707':
+    title: 'Freshwater Fishes of Texas: A Field Guide'
+    by: Chad Thomas, Timothy H. Bonner, Bobby G. Whiteside
+  '9781647554071':
+    title: Birds of Utah Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647552022':
+    title: Birds of Virginia Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647551544':
+    title: Birds of Washington Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9780295983387':
+    title: Inland Fishes of Washington, Second Edition, Revised and Expanded
+    by: Richard S. Wydoski, Richard R. Whitney
+  '9781647554514':
+    title: Birds of West Virginia Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591939559':
+    title: Birds of Wisconsin Field Guide, 3rd Edition
+    by: Stan Tekiela
+  '9781647555191':
+    title: Mammals of Wisconsin Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781647550974':
+    title: Trees of Wisconsin Field Guide
+    by: Stan Tekiela
+  '9781647551094':
+    title: Wildflowers of Wisconsin Field Guide, 2nd Edition
+    by: Stan Tekiela
+  '9781591937258':
+    title: 'Birds of Wyoming Field Guide: Includes Yellowstone & Grand Teton National Parks'
+    by: Stan Tekiela
+  '9781597140522':
+    title: The Laws Field Guide to the Sierra Nevada
+    by: John Muir Laws
+    note: More than 1,700 plants and animals, from wildflowers and conifers to butterflies, birds and mammals, all painted by the author in one pocketable book. If you buy one book for the Sierra, make it this one.
+  '9781597144674':
+    title: 'Sierra Wildflowers: A Hiker''s Guide'
+    by: John Muir Laws
+    note: A thin, trail-weight companion to the big Laws guide, sorted by flower color and shape so beginners can key out what they see.
+  '9780520240964':
+    title: Sierra Nevada Natural History
+    by: Tracy I. Storer, Robert L. Usinger, David Lukas
+    note: 'The classic natural history of the range from UC Press: geology, plant communities and the animals that live in them. More reading than field ID.'
+  '9780520287471':
+    title: A Natural History of the Sonoran Desert
+    by: Arizona-Sonora Desert Museum
+    note: The desert museum's encyclopedic natural history of the Sonoran Desert, with chapters on the plants, animals, sky islands and Sea of Cortez.
+  '9781493064809':
+    title: Mojave Desert Wildflowers
+    by: Pam MacKay Thomas, Timothy Thomas
+    note: Wildflowers, trees and shrubs of the Mojave, including Death Valley, Joshua Tree and Mojave National Preserve. Updated in 2024.
+  '9781604696653':
+    title: Birds of the Pacific Northwest
+    by: John Shewey, Tim Blount
+    note: A Timber Press photo guide to the birds of Washington, Oregon and Idaho, with notes on where and when to find them.
+  '9780881927450':
+    title: Wildflowers of the Pacific Northwest
+    by: Mark Turner, Phyllis Gustafson
+    note: Over 1,200 wildflowers from the coast to the Cascades and the dry interior, organized by color.
+  '9781604692631':
+    title: Trees and Shrubs of the Pacific Northwest
+    by: Mark Turner, Ellen Kuhlmann
+    note: The woody-plant companion to Turner's wildflower guide, with clear photos of bark, needles and cones.
+  '9781772130089':
+    title: Plants of the Pacific Northwest Coast
+    by: Jim Pojar, Andy MacKinnon
+    note: The regional plant bible for western Washington, Oregon and British Columbia, including mosses, ferns and lichens most guides skip.
+  '9780914516163':
+    title: Amphibians of the Pacific Northwest
+    by: Lawrence L. C. Jones, William P. Leonard, Deanna H. Olson
+    note: Salamanders and frogs of the region, with eggs and larvae, which matters in a place this wet.
+  '9780914516125':
+    title: Reptiles of Washington and Oregon
+    by: Robert M. Storm, William P. Leonard
+    note: Every lizard, snake and turtle in the two states.
+  '9780881929492':
+    title: Wildlife of the Pacific Northwest
+    by: David Moskowitz
+    note: Tracks, sign and natural history for the region's mammals, birds, reptiles and amphibians in one book.
+  '9781647555931':
+    title: Mammals of the Northwest Field Guide
+    by: Stan Tekiela
+    note: Tekiela's photo guide to the mammals of Washington, Oregon and Idaho.
+  '9781643260860':
+    title: Mushrooms of the Pacific Northwest, Revised Edition
+    by: Steve Trudell
+    note: The standard regional mushroom guide, revised in 2022 with updated names.
+  '9781774511381':
+    title: Birds of the Rocky Mountains
+    by: Chris Fisher, Gary Ross
+    note: Illustrated guide to the birds of the Rockies, from foothill scrub to above treeline.
+  '9781604696448':
+    title: Wildflowers of the Rocky Mountain Region
+    by: Denver Botanic Gardens
+    note: A photo guide to the wildflowers of the Rockies, from foothills to alpine, by the Denver Botanic Gardens' botanists.
+  '9780252081460':
+    title: The Essential Guide to Rocky Mountain Mushrooms by Habitat
+    by: Cathy L. Cripps, Vera S. Evenson, Michael Kuo
+    note: Organizes mushrooms by the habitat you're standing in, from aspen groves to alpine tundra.
+  '9780618456949':
+    title: Kaufman Field Guide to Nature of the Midwest
+    by: Kenn Kaufman, Kimberly Kaufman
+    note: Birds, trees, wildflowers, insects, mammals and more in one book. A good single guide for a day pack.
+  '9781591934066':
+    title: Birds of the Midwest Field Guide
+    by: Stan Tekiela
+    note: Tekiela's color-sorted photo guide for the Midwest as a whole.
+  '9781647555917':
+    title: Mammals of the Midwest Field Guide
+    by: Stan Tekiela
+    note: Photo guide to the region's mammals, from shrews to elk.
+  '9780472053452':
+    title: Mammals of the Great Lakes Region, Third Edition
+    by: Allen Kurta
+    note: The detailed reference for every mammal around the Great Lakes, with range maps and natural history.
+  '9780472053384':
+    title: Amphibians and Reptiles of the Great Lakes Region, Revised Edition
+    by: James H. Harding, David A. Mifsud
+    note: The standard herp guide for the Great Lakes states, updated with current names and ranges.
+  '9780472113712':
+    title: Fishes of the Great Lakes Region, Revised Edition
+    by: Carl L. Hubbs, Karl F. Lagler
+    note: The long-standing reference to the region's fishes, with identification keys.
+  '9781604699074':
+    title: Wildflowers of the Midwest
+    by: Michael Homoya, Scott Namestnik
+    note: A Timber Press photo guide to the Midwest's wildflowers, written by two working botanists.
+  '9781591937036':
+    title: Wildflowers of the Midwest Field Guide
+    by: Stan Tekiela
+    note: A simpler, color-sorted guide to the most common Midwest wildflowers.
+  '9780252079764':
+    title: Mushrooms of the Midwest
+    by: Michael Kuo, Andrew S. Methven
+    note: About 500 species, written by the creator of MushroomExpert.com.
+  '9780618456970':
+    title: Kaufman Field Guide to Nature of New England
+    by: Kenn Kaufman, Kimberly Kaufman
+    note: Birds, trees, wildflowers, insects, mammals and tidepool life in one portable guide.
+  '9781643262017':
+    title: Birds of New England
+    by: Zach Adams
+    note: A Timber Press photo guide to the birds of the six New England states.
+  '9781604694642':
+    title: Wildflowers of New England
+    by: Ted Elliman, Native Plant Trust
+    note: A photo guide to the region's wildflowers, written with the Native Plant Trust's botanists.
+  '9781647554538':
+    title: Trees of New England Field Guide
+    by: Stan Tekiela
+    note: Leaf, bark and fruit photos for the region's common trees.
+  '9780870234002':
+    title: Amphibians and Reptiles of New England
+    by: Richard M. DeGraaf, Deborah D. Rudis
+    note: Habitat and natural history for every frog, salamander, turtle and snake in New England.
+  '9780801437687':
+    title: Amphibians and Reptiles of Pennsylvania and the Northeast
+    by: Arthur C. Hulse, C. J. McCoy, Ellen J. Censky
+    note: Detailed accounts for every herp from Pennsylvania to New England.
+  '9780316604420':
+    title: Newcomb's Wildflower Guide
+    by: Lawrence Newcomb
+    note: A key-based guide that sorts flowers by petal count, leaf arrangement and leaf shape. Takes ten minutes to learn and then it's the fastest way to an ID in the Northeast.
+  '9781604696349':
+    title: Mushrooms of the Northeastern United States and Eastern Canada
+    by: Timothy J. Baroni
+    note: Hundreds of species from the Timber Press regional series, with clear photos and descriptions.
+  '9780801898389':
+    title: 'A Field Guide to Coastal Fishes: From Maine to Texas'
+    by: Val Kells, Kent Carpenter
+    note: Illustrated guide to the Atlantic and Gulf coast's inshore fishes.
+  '9780807871720':
+    title: Wildflowers and Plant Communities of the Southern Appalachian Mountains and Piedmont
+    by: Timothy P. Spira
+    note: Organized by plant community, so you learn what grows together in a cove forest, a heath bald or a granite outcrop.
+  '9781643260402':
+    title: 'The Plants of the Appalachian Trail: A Hiker''s Guide to 398 Species'
+    by: Kristen Wickert
+    note: Written by a thru-hiker and plant pathologist for people walking the AT, from Georgia to Maine.
+  '9780820322711':
+    title: Trees of the Southeastern United States
+    by: Wilbur H. Duncan, Marion B. Duncan
+    note: The standard tree guide for the Southeast, from the coastal plain to the mountains.
+  '9781591933519':
+    title: Wildflowers of the Southeast Field Guide
+    by: Jaret C. Daniels, Stan Tekiela
+    note: A color-sorted photo guide to the region's common wildflowers.
+  '9780820329222':
+    title: Frogs and Toads of the Southeast
+    by: Mike Dorcas, Whit Gibbons
+    note: Part of the University of Georgia Press herp series, with calls described for each species.
+  '9780820330358':
+    title: Salamanders of the Southeast
+    by: Joe Mitchell, Whit Gibbons
+    note: The Southern Appalachians are the world's salamander capital. This is the guide to them.
+  '9780820329024':
+    title: Turtles of the Southeast
+    by: Kurt Buhlmann, Tracey Tuberville, Whit Gibbons
+    note: Every turtle in the Southeast, from box turtles to sea turtles.
+  '9780820331584':
+    title: Lizards and Crocodilians of the Southeast
+    by: Judy Greene, Tony Mills, Whit Gibbons
+    note: Natives and the growing list of introduced lizards.
+  '9780820349701':
+    title: Snakes of the Eastern United States
+    by: Whit Gibbons
+    note: Every snake east of the Rockies' foothills, with a clear section on telling venomous species apart.
+  '9781604697308':
+    title: Mushrooms of the Southeast
+    by: Todd F. Elliott, Steven L. Stephenson
+    note: Over 500 species from Virginia to Florida and west to Louisiana.
+  '9781591932543':
+    title: Saltwater Sport Fish of the Gulf Field Guide
+    by: Dave Bosanko
+    note: The common inshore and offshore fish of the Gulf Coast.
+  '9780307957924':
+    title: The Sibley Field Guide to Birds of Western North America, Second Edition
+    by: David Allen Sibley
+    note: Sibley's paintings show the field marks that matter, side by side, for every western species. Many birders' first and last guide.
+  '9781328762221':
+    title: Peterson Field Guide to Birds of Western North America, Fifth Edition
+    by: Roger Tory Peterson
+    note: The guide that invented the arrows-to-field-marks system, updated with current species and maps.
+  '9781328715500':
+    title: Peterson Field Guide to Western Reptiles and Amphibians, Fourth Edition
+    by: Robert C. Stebbins, Samuel M. McGinnis
+    note: Stebbins's paintings have been the western herp standard for decades. Covers every species west of the Great Plains.
+  '9780691145808':
+    title: Trees of Western North America
+    by: Richard Spellenberg, Christopher J. Earle, Gil Nelson
+    note: Princeton's detailed illustrated guide to more than 600 western trees.
+  '9781421418322':
+    title: 'A Field Guide to Coastal Fishes: From Alaska to California'
+    by: Valerie A. Kells, Luiz A. Rocha, Larry G. Allen
+    note: Illustrated guide to the Pacific coast's inshore fishes, from tidepools to kelp forests.
+  '9780307957917':
+    title: The Sibley Field Guide to Birds of Eastern North America, Second Edition
+    by: David Allen Sibley
+    note: Sibley's paintings show every eastern species with its key field marks side by side.
+  '9781328771438':
+    title: Peterson Field Guide to Birds of Eastern and Central North America, Seventh Edition
+    by: Roger Tory Peterson
+    note: The guide that invented the arrows-to-field-marks system, updated with current species and maps.
+  '9780544129979':
+    title: Peterson Field Guide to Reptiles and Amphibians of Eastern and Central North America, Fourth Edition
+    by: Robert Powell, Roger Conant, Joseph T. Collins
+    note: The standard eastern herp guide, covering everything east of the Rockies.
+  '9780691145914':
+    title: Trees of Eastern North America
+    by: Gil Nelson, Christopher J. Earle, Richard Spellenberg
+    note: Princeton's detailed illustrated guide to more than 800 eastern trees.
+  '9780307957900':
+    title: The Sibley Guide to Birds, Second Edition
+    by: David Allen Sibley
+    note: All of North America's birds in one larger book. Better on a shelf than in a pocket.
+  '9780618574230':
+    title: Kaufman Field Guide to Birds of North America
+    by: Kenn Kaufman
+    note: Edited photos arranged by family make this the friendliest guide for new birders.
+  '9781426223082':
+    title: National Geographic Field Guide to the Birds of the United States and Canada, Eighth Edition
+    by: Ted Floyd
+    note: Dense, current and complete, with every species recorded in the US and Canada.
+  '9780691140926':
+    title: Mammals of North America
+    by: Roland W. Kays, Don E. Wilson
+    note: Princeton's illustrated guide to every mammal north of Mexico, with range maps and track drawings.
+  '9780395935965':
+    title: Peterson Field Guide to Mammals of North America, Fourth Edition
+    by: Fiona A. Reid
+    note: Includes skulls and tracks, which helps when the animal is long gone.
+  '9780547242064':
+    title: Peterson Field Guide to Freshwater Fishes of North America North of Mexico, Second Edition
+    by: Lawrence M. Page, Brooks M. Burr
+    note: The complete guide to North America's freshwater fishes, including the small darters and minnows most fish guides skip.
+  '9781647556068':
+    title: Freshwater Fish of North America Field Guide
+    by: Dave Bosanko, Dan Johnson
+    note: A simpler photo guide to the game and panfish anglers most often catch.
+  '9780375415197':
+    title: The Sibley Guide to Trees
+    by: David Allen Sibley
+    note: Sibley's tree guide, with paintings of leaves, buds, bark and fruit for more than 600 species.
+  '9780618517435':
+    title: Peterson Field Guide to Animal Tracks, Third Edition
+    by: Olaus J. Murie
+    Mark Elbroch: null
+    note: Tracks, scat and sign for North American wildlife. Useful anywhere there's mud or snow.
+  '9780618768264':
+    title: Kaufman Field Guide to Butterflies of North America
+    by: Jim P. Brock, Kenn Kaufman
+    note: Every butterfly in North America on edited photos, compact enough to carry.
+  '9780618153107':
+    title: Kaufman Field Guide to Insects of North America
+    by: Eric R. Eaton, Kenn Kaufman
+    note: Gets you to the family for most insects you'll find, which is as far as most insects can be identified by eye.
+national:
+  west:
+    Birds:
+    - '9780307957924'
+    - '9781328762221'
+    Reptiles & amphibians:
+    - '9781328715500'
+    Trees & shrubs:
+    - '9780691145808'
+  east:
+    Birds:
+    - '9780307957917'
+    - '9781328771438'
+    Reptiles & amphibians:
+    - '9780544129979'
+    - '9780820349701'
+    Trees & shrubs:
+    - '9780691145914'
+  all:
+    Birds:
+    - '9780618574230'
+    - '9780307957900'
+    - '9781426223082'
+    Mammals:
+    - '9780691140926'
+    - '9780395935965'
+    Trees & shrubs:
+    - '9780375415197'
+    Fish:
+    - '9780547242064'
+    - '9781647556068'
+    Butterflies & insects:
+    - '9780618768264'
+    - '9780618153107'
+    Tracks & sign:
+    - '9780618517435'
+  pacific_coast:
+  - '9781421418322'
+  atlantic_coast:
+  - '9780801898389'
+west:
+- ak
+- az
+- ca
+- co
+- id
+- mt
+- nv
+- nm
+- or
+- ut
+- wa
+- wy
+pacific_coast:
+- ak
+- ca
+- or
+- wa
+atlantic_coast:
+- me
+- nh
+- ma
+- ri
+- ct
+- ny
+- nj
+- de
+- md
+- va
+- nc
+- sc
+- ga
+- fl
+- al
+- ms
+- la
+- tx
+regions:
+- slug: sierra-nevada
+  name: Sierra Nevada
+  phrase: the Sierra Nevada
+  states:
+  - ca
+  - nv
+  title: 'Sierra Nevada Field Guides: The Laws Guide and the Best Books for Yosemite and Tahoe'
+  description: The best field guides for the Sierra Nevada, starting with John Muir Laws's Field Guide to the Sierra Nevada, plus wildflower, reptile, bird and natural history guides for Yosemite, Sequoia and Tahoe.
+  intro: 'The Sierra Nevada runs about 400 miles down eastern California, through Yosemite, Sequoia and Kings Canyon, and around Lake Tahoe. One book covers almost all of it: John Muir Laws painted more than 1,700 of the range''s plants and animals for his field guide, and it''s still the book Sierra naturalists carry. The guides below fill in the details.'
+  sections:
+    Start here:
+    - '9781597140522'
+    Wildflowers:
+    - '9781597144674'
+    Reptiles & amphibians:
+    - '9780520270510'
+    Birds:
+    - '9780307957924'
+    Trees & shrubs:
+    - '9780691145808'
+    Natural history:
+    - '9780520240964'
+    Tracks & sign:
+    - '9780618517435'
+  only:
+    '9780520270510':
+    - ca
+- slug: pacific-northwest
+  name: Pacific Northwest
+  phrase: the Pacific Northwest
+  states:
+  - wa
+  - or
+  - id
+  title: 'Pacific Northwest Field Guides: Best Books for Birds, Wildflowers, Trees, Mushrooms and Wildlife'
+  description: 'The best field guides for Washington, Oregon and Idaho: Pojar and MacKinnon''s plants, Turner''s wildflowers and trees, Trudell''s mushrooms, and the region''s bird, amphibian and wildlife guides.'
+  intro: From rainforest on the Olympic Peninsula to sagebrush east of the Cascades, the Pacific Northwest packs a lot of habitat into three states. The region has some of the best regional guides in the country, and most of them come from Timber Press, based in Portland.
+  sections:
+    Start here:
+    - '9780881929492'
+    Birds:
+    - '9781604696653'
+    - '9780307957924'
+    Plants:
+    - '9781772130089'
+    - '9780881927450'
+    - '9781604692631'
+    Mushrooms:
+    - '9781643260860'
+    Mammals:
+    - '9781647555931'
+    Reptiles & amphibians:
+    - '9780914516163'
+    - '9780914516125'
+    - '9781328715500'
+    Fish:
+    - '9781421418322'
+  only:
+    '9781772130089':
+    - wa
+    - or
+    '9780914516125':
+    - wa
+    - or
+    '9781421418322':
+    - wa
+    - or
+- slug: rocky-mountains
+  name: Rocky Mountains
+  phrase: the Rocky Mountains
+  states:
+  - co
+  - wy
+  - mt
+  - id
+  - ut
+  - nm
+  title: 'Rocky Mountain Field Guides: Best Books for Wildflowers, Birds, Mushrooms and Wildlife'
+  description: The best field guides for the Rocky Mountains of Colorado, Wyoming, Montana, Idaho, Utah and New Mexico, including Yellowstone, Glacier and Rocky Mountain National Park.
+  intro: The Rockies climb from sagebrush and ponderosa pine through aspen and spruce-fir forest to alpine tundra, and the species change with every thousand feet. These guides cover the range from New Mexico to Montana, including Yellowstone, Grand Teton, Glacier and Rocky Mountain National Park.
+  sections:
+    Wildflowers:
+    - '9781604696448'
+    Birds:
+    - '9781774511381'
+    - '9780307957924'
+    Mushrooms:
+    - '9780252081460'
+    Trees & shrubs:
+    - '9780691145808'
+    Reptiles & amphibians:
+    - '9781328715500'
+    Tracks & sign:
+    - '9780618517435'
+- slug: desert-southwest
+  name: Desert Southwest
+  phrase: the Desert Southwest
+  states:
+  - az
+  - ca
+  - nv
+  title: 'Desert Southwest Field Guides: Best Books for the Sonoran and Mojave Deserts'
+  description: 'The best field guides for the Sonoran and Mojave deserts of Arizona, Southern California and Nevada: wildflowers, cacti, reptiles and natural history.'
+  intro: The Sonoran and Mojave deserts hold more species than their reputation suggests, especially after winter rain brings out the wildflowers. These guides cover Saguaro, Organ Pipe, Joshua Tree, Anza-Borrego and Death Valley country.
+  sections:
+    Start here:
+    - '9780520287471'
+    Wildflowers:
+    - '9781493064809'
+    Cacti:
+    - '9781647553975'
+    Reptiles & amphibians:
+    - '9781328715500'
+    Birds:
+    - '9780307957924'
+  only:
+    '9780520287471':
+    - az
+    - ca
+    '9781647553975':
+    - az
+- slug: midwest-great-lakes
+  name: Midwest and Great Lakes
+  phrase: the Midwest and Great Lakes
+  states:
+  - mn
+  - wi
+  - mi
+  - il
+  - in
+  - oh
+  - ia
+  - mo
+  title: 'Midwest and Great Lakes Field Guides: Best Books for Birds, Wildflowers, Mushrooms and Wildlife'
+  description: 'The best field guides for the Midwest and Great Lakes states: Kaufman''s nature guide, Kurta''s mammals, Harding''s reptiles and amphibians, Midwest wildflowers and mushrooms.'
+  intro: Tallgrass prairie, northwoods, oak savanna and the shores of the Great Lakes. The University of Michigan Press guides below are the standard references for the region's mammals, herps and fish, and the Kaufman guide puts everything in one book.
+  sections:
+    Start here:
+    - '9780618456949'
+    Birds:
+    - '9781591934066'
+    - '9780307957917'
+    Mammals:
+    - '9780472053452'
+    - '9781647555917'
+    Wildflowers:
+    - '9781604699074'
+    - '9781591937036'
+    Mushrooms:
+    - '9780252079764'
+    Reptiles & amphibians:
+    - '9780472053384'
+    Fish:
+    - '9780472113712'
+  only:
+    '9780472053452': &id001
+    - mn
+    - wi
+    - mi
+    - il
+    - in
+    - oh
+    '9780472053384': *id001
+    '9780472113712': *id001
+- slug: new-england-northeast
+  name: New England and the Northeast
+  phrase: New England and the Northeast
+  states:
+  - me
+  - nh
+  - vt
+  - ma
+  - ct
+  - ri
+  - ny
+  - nj
+  - pa
+  title: 'New England and Northeast Field Guides: Best Books for Birds, Wildflowers, Mushrooms and Wildlife'
+  description: 'The best field guides for New England, New York, New Jersey and Pennsylvania: Newcomb''s Wildflower Guide, Kaufman''s nature guide, and regional bird, herp and mushroom guides.'
+  intro: The Northeast has the longest history of field guides in the country (Roger Tory Peterson's first guide was written here), and it shows. Newcomb's key-based wildflower guide is a regional classic that still beats photo guides for speed once you learn it.
+  sections:
+    Start here:
+    - '9780618456970'
+    Birds:
+    - '9781643262017'
+    - '9780307957917'
+    Wildflowers:
+    - '9780316604420'
+    - '9781604694642'
+    Trees & shrubs:
+    - '9781647554538'
+    - '9780691145914'
+    Mushrooms:
+    - '9781604696349'
+    Reptiles & amphibians:
+    - '9780870234002'
+    - '9780801437687'
+    Fish:
+    - '9780801898389'
+  only:
+    '9780618456970': &id002
+    - me
+    - nh
+    - vt
+    - ma
+    - ct
+    - ri
+    '9781643262017': *id002
+    '9781604694642': *id002
+    '9781647554538': *id002
+    '9780870234002': *id002
+    '9780801898389':
+    - me
+    - nh
+    - ma
+    - ct
+    - ri
+    - ny
+    - nj
+- slug: southeast-appalachians
+  name: Southeast and Southern Appalachians
+  phrase: the Southeast and Southern Appalachians
+  states:
+  - al
+  - ar
+  - fl
+  - ga
+  - ky
+  - la
+  - ms
+  - nc
+  - sc
+  - tn
+  - va
+  - wv
+  - md
+  title: 'Southeast and Appalachian Field Guides: Best Books for Salamanders, Snakes, Wildflowers and Mushrooms'
+  description: 'The best field guides for the Southeast and Southern Appalachians, including the Great Smoky Mountains and the Appalachian Trail: UGA Press herp guides, Southeast mushrooms, wildflowers and trees.'
+  intro: The Southern Appalachians are a global hotspot for salamanders, and the Southeast as a whole has more kinds of frogs, snakes and turtles than anywhere else in the country. The University of Georgia Press series below covers them group by group, and the plant guides cover everything from the Smokies to the coastal plain.
+  sections:
+    Wildflowers:
+    - '9780807871720'
+    - '9781643260402'
+    - '9781591933519'
+    Trees & shrubs:
+    - '9780820322711'
+    Salamanders:
+    - '9780820330358'
+    Frogs & toads:
+    - '9780820329222'
+    Snakes:
+    - '9780820349701'
+    Turtles & lizards:
+    - '9780820329024'
+    - '9780820331584'
+    Mushrooms:
+    - '9781604697308'
+    Fish:
+    - '9780801898389'
+    - '9781591932543'
+  only:
+    '9780807871720':
+    - nc
+    - sc
+    - va
+    - tn
+    - ga
+    '9781643260402':
+    - ga
+    - nc
+    - tn
+    - va
+    - wv
+    - md
+    '9780801898389':
+    - fl
+    - ga
+    - sc
+    - nc
+    - va
+    - md
+    - de
+    - al
+    - ms
+    - la
+    '9781591932543':
+    - fl
+    - al
+    - ms
+    - la
+    '9781591933519': &id003
+    - al
+    - ar
+    - fl
+    - ga
+    - ky
+    - la
+    - ms
+    - nc
+    - sc
+    - tn
+    - va
+    - wv
+    '9780820322711': *id003
+    '9780820330358': *id003
+    '9780820329222': *id003
+    '9780820329024': *id003
+    '9780820331584': *id003
+    '9781604697308': *id003
+states:
+- code: al
+  name: Alabama
+  list: alabama-field-guides
+  list_count: 38
+  local:
+    Birds:
+    - '9781647552954'
+    Mammals:
+    - '9780817357498'
+    Plants:
+    - '9780817359416'
+    Reptiles & amphibians:
+    - '9780817360665'
+    - '9780817359164'
+    - '9780817300548'
+    - '9780817358068'
+  slug: alabama
+- code: ak
+  name: Alaska
+  list: alaska-field-guides
+  list_count: 29
+  local:
+    Birds:
+    - '9781647553661'
+    - '9781941821428'
+    Mammals:
+    - '9781566121675'
+    Plants:
+    - '9781889963860'
+  slug: alaska
+- code: az
+  name: Arizona
+  list: arizona-field-guides
+  list_count: 29
+  local:
+    Birds:
+    - '9781647551940'
+    Mammals:
+    - '9781647554231'
+    Plants:
+    - '9781647553975'
+    - '9781647552176'
+    - '9781647553951'
+    Fish:
+    - '9781591930815'
+  slug: arizona
+- code: ar
+  name: Arkansas
+  list: arkansas-field-guides
+  list_count: 34
+  local:
+    Birds:
+    - '9781647554354'
+    Plants:
+    - '9780912456003'
+    Reptiles & amphibians:
+    - '9781682262931'
+    Fish:
+    - '9781682261033'
+  slug: arkansas
+- code: ca
+  name: California
+  list: california-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647551988'
+    Mammals:
+    - '9780520235823'
+    Plants:
+    - '9780520221109'
+    - '9781643260594'
+    Reptiles & amphibians:
+    - '9780520270510'
+  slug: california
+- code: co
+  name: Colorado
+  list: colorado-field-guides
+  list_count: 31
+  local:
+    Birds:
+    - '9781647550820'
+    Mammals:
+    - '9781647555108'
+    - '9781607320470'
+    Plants:
+    - '9781647552671'
+    - '9781647552732'
+    Reptiles & amphibians:
+    - '9780870815348'
+    Fish:
+    - '9781591932048'
+  slug: colorado
+- code: ct
+  name: Connecticut
+  list: connecticut-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647554057'
+  slug: connecticut
+- code: de
+  name: Delaware
+  list: delaware-field-guides
+  list_count: 26
+  local:
+    Birds:
+    - '9781647553708'
+  slug: delaware
+- code: dc
+  name: District of Columbia
+  list: washington-d-c-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9781647553708'
+  slug: washington-dc
+- code: fl
+  name: Florida
+  list: florida-field-guides
+  list_count: 42
+  local:
+    Birds:
+    - '9781647550653'
+    Mammals:
+    - '9781647555139'
+    Plants:
+    - '9780813044255'
+    - '9781561644759'
+    - '9781591932529'
+    Reptiles & amphibians:
+    - '9781683400448'
+    - '9780813036694'
+    - '9780813026367'
+    - '9780813036687'
+    Fish:
+    - '9781683400332'
+    - '9781878348579'
+  slug: florida
+- code: ga
+  name: Georgia
+  list: georgia-field-guides
+  list_count: 36
+  local:
+    Birds:
+    - '9781647552008'
+    Reptiles & amphibians:
+    - '9780820331119'
+    Fish:
+    - '9781591932635'
+  slug: georgia
+- code: hi
+  name: Hawaii
+  list: hawaii-field-guides
+  list_count: 9
+  local:
+    Birds:
+    - '9780691023991'
+    - '9781566471459'
+    - '9780691151885'
+    Mammals:
+    - '9781472969972'
+    Plants:
+    - '9781566472197'
+    Fish:
+    - '9781566478878'
+    All-round:
+    - '9781939487162'
+  slug: hawaii
+- code: id
+  name: Idaho
+  list: idaho-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647551483'
+  slug: idaho
+- code: il
+  name: Illinois
+  list: illinois-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647552374'
+  slug: illinois
+- code: in
+  name: Indiana
+  list: indiana-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647552398'
+  slug: indiana
+- code: ia
+  name: Iowa
+  list: iowa-field-guides
+  list_count: 29
+  local:
+    Birds:
+    - '9781647552411'
+  slug: iowa
+- code: ks
+  name: Kansas
+  list: kansas-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9780700638598'
+  slug: kansas
+- code: ky
+  name: Kentucky
+  list: kentucky-field-guides
+  list_count: 33
+  local:
+    Birds:
+    - '9781647552978'
+  slug: kentucky
+- code: la
+  name: Louisiana
+  list: louisiana-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647552992'
+  slug: louisiana
+- code: me
+  name: Maine
+  list: maine-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647553692'
+  slug: maine
+- code: md
+  name: Maryland
+  list: maryland-field-guides
+  list_count: 27
+  local:
+    Birds:
+    - '9781647553708'
+  slug: maryland
+- code: ma
+  name: Massachusetts
+  list: massachusetts-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647554033'
+  slug: massachusetts
+- code: mi
+  name: Michigan
+  list: michigan-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781591939009'
+    Mammals:
+    - '9781647555634'
+    Plants:
+    - '9781647551001'
+    Reptiles & amphibians:
+    - '9781591932802'
+  slug: michigan
+- code: mn
+  name: Minnesota
+  list: minnesota-field-guides
+  list_count: 36
+  local:
+    Birds:
+    - '9781591938972'
+    Mammals:
+    - '9781647555160'
+    Plants:
+    - '9781591939696'
+    - '9781647551032'
+    Reptiles & amphibians:
+    - '9781591932802'
+  slug: minnesota
+- code: ms
+  name: Mississippi
+  list: mississippi-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647552992'
+  slug: mississippi
+- code: mo
+  name: Missouri
+  list: missouri-field-guides
+  list_count: 30
+  local:
+    Birds:
+    - '9781647550851'
+  slug: missouri
+- code: mt
+  name: Montana
+  list: montana-field-guides
+  list_count: 26
+  local:
+    Birds:
+    - '9781647553012'
+  slug: montana
+- code: ne
+  name: Nebraska
+  list: nebraska-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9781647553722'
+  slug: nebraska
+- code: nv
+  name: Nevada
+  list: nevada-field-guides
+  list_count: 26
+  local:
+    Birds:
+    - '9781647554217'
+  slug: nevada
+- code: nh
+  name: New Hampshire
+  list: new-hampshire-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647556273'
+  slug: new-hampshire
+- code: nj
+  name: New Jersey
+  list: new-jersey-field-guides
+  list_count: 31
+  local:
+    Birds:
+    - '9781647553746'
+  slug: new-jersey
+- code: nm
+  name: New Mexico
+  list: new-mexico-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9781647551964'
+  slug: new-mexico
+- code: ny
+  name: New York
+  list: new-york-field-guides
+  list_count: 30
+  local:
+    Birds:
+    - '9781647550912'
+  slug: new-york
+- code: nc
+  name: North Carolina
+  list: north-carolina-field-guides
+  list_count: 26
+  local:
+    Birds:
+    - '9781647550684'
+    Plants:
+    - '9781647550714'
+    - '9781647552213'
+  slug: north-carolina
+- code: nd
+  name: North Dakota
+  list: north-dakota-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9781647551926'
+  slug: north-dakota
+- code: oh
+  name: Ohio
+  list: ohio-field-guides
+  list_count: 34
+  local:
+    Birds:
+    - '9781591939610'
+    Plants:
+    - '9781647550943'
+    - '9781647551063'
+  slug: ohio
+- code: ok
+  name: Oklahoma
+  list: oklahoma-field-guides
+  list_count: 24
+  local:
+    Birds:
+    - '9781647554378'
+  slug: oklahoma
+- code: or
+  name: Oregon
+  list: oregon-field-guides
+  list_count: 33
+  local:
+    Birds:
+    - '9781647551513'
+    Fish:
+    - '9780870718731'
+  slug: oregon
+- code: pa
+  name: Pennsylvania
+  list: pennsylvania-field-guides
+  list_count: 30
+  local:
+    Birds:
+    - '9781647550882'
+  slug: pennsylvania
+- code: ri
+  name: Rhode Island
+  list: rhode-island-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647554057'
+  slug: rhode-island
+- code: sc
+  name: South Carolina
+  list: south-carolina-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647550684'
+    Plants:
+    - '9781647550714'
+    - '9781647552213'
+  slug: south-carolina
+- code: sd
+  name: South Dakota
+  list: south-dakota-field-guides
+  list_count: 25
+  local:
+    Birds:
+    - '9781647551926'
+  slug: south-dakota
+- code: tn
+  name: Tennessee
+  list: tennessee-field-guides
+  list_count: 32
+  local:
+    Birds:
+    - '9781647552152'
+  slug: tennessee
+- code: tx
+  name: Texas
+  list: texas-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647550622'
+    Mammals:
+    - '9781647554255'
+    - '9781477308868'
+    Plants:
+    - '9781647552190'
+    - '9781647553821'
+    - '9781604696462'
+    Reptiles & amphibians:
+    - '9781603447348'
+    - '9780292737358'
+    - '9781477320419'
+    - '9781477307779'
+    Fish:
+    - '9781585445707'
+  slug: texas
+- code: ut
+  name: Utah
+  list: utah-field-guides
+  list_count: 26
+  local:
+    Birds:
+    - '9781647554071'
+    Reptiles & amphibians:
+    - '9780870815348'
+  slug: utah
+- code: vt
+  name: Vermont
+  list: vermont-field-guides
+  list_count: 34
+  local:
+    Birds:
+    - '9781647556273'
+  slug: vermont
+- code: va
+  name: Virginia
+  list: virginia-field-guides
+  list_count: 35
+  local:
+    Birds:
+    - '9781647552022'
+  slug: virginia
+- code: wa
+  name: Washington
+  list: washington-field-guides
+  list_count: 33
+  local:
+    Birds:
+    - '9781647551544'
+    Fish:
+    - '9780295983387'
+  slug: washington
+- code: wv
+  name: West Virginia
+  list: west-virginia-field-guides
+  list_count: 30
+  local:
+    Birds:
+    - '9781647554514'
+  slug: west-virginia
+- code: wi
+  name: Wisconsin
+  list: wisconsin-field-guides-nature-books
+  list_count: 36
+  local:
+    Birds:
+    - '9781591939559'
+    Mammals:
+    - '9781647555191'
+    Plants:
+    - '9781647550974'
+    - '9781647551094'
+    Reptiles & amphibians:
+    - '9781591932802'
+  slug: wisconsin
+- code: wy
+  name: Wyoming
+  list: wyoming-field-guides
+  list_count: 27
+  local:
+    Birds:
+    - '9781591937258'
+    Reptiles & amphibians:
+    - '9780870815348'
+  slug: wyoming
