@@ -70,21 +70,22 @@
       "miles": 44
     },
     {
-      "slug": "eastern-sierra-2024",
-      "title": "Yosemite and the Eastern Sierra — August 2024",
+      "slug": "john-muir-trail-2024",
+      "title": "John Muir Trail — August–September 2024",
       "date": "2024-08-23",
-      "location": "Yosemite and the Eastern Sierra, CA",
-      "summary": "Six days in Yosemite and the Eastern Sierra, August 23–28, about 42 miles.",
+      "location": "Yosemite Valley to Mount Whitney, CA",
+      "summary": "The full John Muir Trail in sixteen days, from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.",
       "cover": "trail-log/photos/eastern-sierra-2024/cover.jpg",
       "tags": [
         "backpacking",
+        "john-muir-trail",
         "sierra-nevada",
         "yosemite"
       ],
-      "url": "trail-eastern-sierra-2024.html",
+      "url": "trail-john-muir-trail-2024.html",
       "region": "Sierra Nevada",
-      "days": 6,
-      "miles": 42
+      "days": 16,
+      "miles": 0
     },
     {
       "slug": "boundary-waters-2024",
