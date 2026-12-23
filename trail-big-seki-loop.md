@@ -14,6 +14,11 @@ Day 1 was a real slog up the mountain out of Copper Creek. We took frequent brea
 
 The descent into the basin was lovely, with open views most of the way, but the low spots near Granite Creek were mosquito-infested. We arrived at Granite Lake around 6:45 pm with loads of daylight and not another soul in sight. The clouds lit up pink and orange a bit later, and by nightfall we were blanketed and warm, eerily too warm for 10,000 feet in early July. There was very little snow on the north faces of the basin peaks.
 
+![Last light over the basin](https://live.staticflickr.com/65535/55416231965_02dede3ee3_b.jpg)
+
+![Granite Lake](https://live.staticflickr.com/65535/55416227970_f446c14fe1_b.jpg)
+![Lupine on the shore](https://live.staticflickr.com/65535/55415958353_5729d6aa8a_b.jpg)
+
 **Approx. distance:** about 10.5 miles.
 
 **Camp:** Granite Lake.
@@ -23,6 +28,11 @@ The descent into the basin was lovely, with open views most of the way, but the 
 Day 2 started warm and cloudy, and we had to throw our flies on in the middle of the night for some drizzle. There were more gorgeous flowers on the way up to Granite Pass, and huge 360° views at the top, with massive peaks and layered landscapes. We lunched at Dougherty Creek (technically above it, away from the mosquitoes), then made a small climb before starting the descent I'd been dreading: 4,000 feet over four or five miles.
 
 Mi's knee started causing a lot of pain on the way down, so we went slowly for much of it. We passed through a few ecotones and an area that had burned in the last decade or so, judging by the manzanita scrub. Oaks reappeared around 7,000 feet, with lupines and thimbleberries (not yet fruiting) a little lower. We scrambled a bit to find a camp at Simpson Meadow, but G found an old trail crew camp near the river on the upper Middle Fork Kings. I slept super well. The meadow was dry and the river was running fast and low.
+
+![The view from high on the Granite Pass trail](https://live.staticflickr.com/65535/55414883082_6cc2eb9d24_b.jpg)
+
+![Lupine and yellow composites on the way up](https://live.staticflickr.com/65535/55416023209_23b7ab8ebd_b.jpg)
+![Peaks above the long descent to Simpson Meadow](https://live.staticflickr.com/65535/55415882056_a439d3f7f3_b.jpg)
 
 **Approx. distance:** about 13.5 miles.
 
@@ -36,6 +46,11 @@ Ma hit a wall about a third of the way into the day, and her feet were causing h
 
 I was hoping Ma would feel better on the way up to Palisades the next day. Is and Iz had gone back to the car and planned to reevaluate again that day.
 
+![One of the falls on the Middle Fork](https://live.staticflickr.com/65535/55416041403_f9cc75c7e8_b.jpg)
+![Evening on the river](https://live.staticflickr.com/65535/55416324305_155c0df1bc_b.jpg)
+
+![Following the canyon upstream](https://live.staticflickr.com/65535/55416318460_696f3fc664_b.jpg)
+
 **Approx. distance:** about 8 miles.
 
 **Camp:** Confluence of Palisade Creek and the Middle Fork Kings.
@@ -47,6 +62,11 @@ A short day up alongside Palisade Creek, our first retracing of the JMT. Ma's fe
 The Golden Staircase was a fun climb that got us into a good rhythm. We lunched partway up, maybe a third of the way, and I dunked my socks and shoes and looked at the twinberries fruiting alongside the little stream. We passed tons of northbound PCT folks, upwards of 40, I would guess.
 
 We arrived at Lower Palisade Lake around 2:30 and I immediately went for a dip and rinse off the gravelly sand bar. Frigid, but so refreshing. G fished some, then Ma and Mi arrived and we decided to just stay put for the night. The afternoon was reading, water play, dinner, and cards, then stargazing before bed. Very few mosquitoes up here.
+
+![Flowers along the trail](https://live.staticflickr.com/65535/55416111464_94dfafe31b_b.jpg)
+![Near Lower Palisade Lake](https://live.staticflickr.com/65535/55415941811_b2f54627c4_b.jpg)
+
+![Alpenglow from camp](https://live.staticflickr.com/65535/55416117594_ee56257081_b.jpg)
 
 **Approx. distance:** about 7 miles.
 
@@ -62,6 +82,13 @@ There are some red-rock peaks up here, and the granite chunks around the lake ar
 
 The JMT crew was set to meet us at Marjorie the next day. Ma was struggling with foot pain and might choose to get off the trail at Kearsarge. I'd probably finish David Sedaris's new book while we waited for the other crew. Is and Iz had texted the night before to say they'd do the second half with us, so we'd see them on Saturday.
 
+![The pika](https://live.staticflickr.com/65535/55415955636_f532cb02a0_b.jpg)
+
+![Climbing out of the Palisades](https://live.staticflickr.com/65535/55415951566_797706cb6a_b.jpg)
+![Heading up toward Mather Pass](https://live.staticflickr.com/65535/55416346495_e38001f959_b.jpg)
+
+![Looking back from the Mather Pass trail](https://live.staticflickr.com/65535/55414989852_e614b872e2_b.jpg)
+
 **Approx. distance:** about 12 miles.
 
 **Camp:** Lake Marjorie, 11,115 feet.
@@ -74,6 +101,11 @@ Before lunch we had a message from Is to reply to, then a message from the JMT c
 
 The descent from Pinchot was fine for me, but Ma's feet were hurting again, so she would likely head out at Onion Valley. We saw grouse at Twin Lakes.
 
+![Looking back from the climb to Pinchot Pass](https://live.staticflickr.com/65535/55416359545_1c60b58731_b.jpg)
+![Yellow-bellied marmot](https://live.staticflickr.com/65535/55415965366_71ed45773c_b.jpg)
+
+![Grouse near Twin Lakes](https://live.staticflickr.com/65535/55416365660_e1f030b9dc_b.jpg)
+
 **Approx. distance:** about 4.5 miles.
 
 **Camp:** Twin Lakes, south of Pinchot Pass.
@@ -84,6 +116,11 @@ We headed up from Twin Lakes through some pretty meadows in the morning and towa
 
 I scrambled a bit at Rae Lakes looking for an ideal site but ended up on the middle isthmus. I skinny dipped upon arrival, and the water was relatively warm. The resident baby bear strolled through right after we tented, and I chased him around for a while to try to rehabituate him. D and W fished most of the evening.
 
+![The young bear at Rae Lakes](https://live.staticflickr.com/65535/55416103848_0fc025d241_b.jpg)
+![Arriving at Rae Lakes](https://live.staticflickr.com/65535/55416103453_9a921b5d63_b.jpg)
+
+![Morning reflection near Twin Lakes](https://live.staticflickr.com/65535/55416368145_d3b92e49d9_b.jpg)
+
 **Approx. distance:** about 11.5 miles.
 
 **Camp:** Rae Lakes, on the middle isthmus.
@@ -93,6 +130,9 @@ I scrambled a bit at Rae Lakes looking for an ideal site but ended up on the mid
 We packed up early-ish and topped Glen Pass around 8:30 after a nice climb out of the Rae Lakes basin. The descent was fast (I ran) and increasingly hot. There was so much less snow on this trip than two years ago. No bears today.
 
 We paused on Kearsarge for our last group pass, then I ran down to Gilbert Lake after arranging a burrito delivery from Is and Iz. On the way down I went for a mucky skinny dip with W and E. I reached Onion Valley around 2:30, found our resupply buckets, and loaded up under a tree's shade. Is and Iz rolled up shortly after Ma, K, and D made it down to the parking lot. We apparently looked like chimney sweeps. I said a sad goodbye to Ma and W.
+
+![Fin Dome in the morning](https://live.staticflickr.com/65535/55416171324_2f100aa6c2_b.jpg)
+![Lake below the trail to Kearsarge Pass](https://live.staticflickr.com/65535/55416122168_d3889a3d8f_b.jpg)
 
 **Approx. distance:** about 9.5 miles.
 
@@ -106,6 +146,11 @@ I got to camp (which, again, I only remembered once I saw it) around 4 or 4:30, 
 
 I hoped our morning climb would go off without a hitch. Lots of laughs with friends tonight, and I'm so glad to be with this crew. I just wish Ma were here to share in it.
 
+![Golden-mantled ground squirrel](https://live.staticflickr.com/65535/55416191799_7895f1a503_b.jpg)
+![Kearsarge Lakes](https://live.staticflickr.com/65535/55416405895_e873e37e66_b.jpg)
+
+![Clark’s nutcracker](https://live.staticflickr.com/65535/55416405465_9fbbace2a9_b.jpg)
+
 **Approx. distance:** about 11.5 miles.
 
 **Camp:** Base of Forester Pass, just below treeline.
@@ -118,6 +163,11 @@ The first sprinkles fell as we reached the base of the pass, and except for a br
 
 I turned down into a valley full of twisted, maimed-looking junipers, stately trees that resembled giant bonsais. This morning the skies are clear and we've seen deer and squirrels around last night's campfire.
 
+![Morning light on the way to Forester](https://live.staticflickr.com/65535/55416195814_f05be7aba4_b.jpg)
+![Sky pilot](https://live.staticflickr.com/65535/55416415045_8e341958df_b.jpg)
+
+![The storm moving in](https://live.staticflickr.com/65535/55416426250_dd065dd511_b.jpg)
+
 **Approx. distance:** about 14.5 miles.
 
 **Camp:** Junction Meadow, on the Kern.
@@ -129,6 +179,12 @@ Relatively comfortable walking down the Kern, shaded until we hit a burn scar th
 Just before reaching the Kern Hot Springs, at a small creek crossing, I had probably my closest run-in with a rattlesnake. I couldn't hear it over the babbling of the creek, and by the time I did I was only 3–4 feet from it. If it had wanted to strike, it could have. Coiled atop a log in the shade, it blended in perfectly, and when I finally became aware, its head was raised and glaring straight at me.
 
 I stopped for a dip in the Kern and the hot spring tub, which was really hot. Then I crossed a bridge built partially atop a giant boulder to begin our roughly 2,600-foot ascent back out of Kern Canyon. Thankfully the clouds had started building by that point in the afternoon, and the views down the Kern were breathtaking. Around 8,800 feet we hit a cool fern forest with gilia and lupines interspersed. We saw another deer passing around Sky Parlor Meadow. Moraine Lake has gorgeous views to the south. No fish, but some bird visitors.
+
+![Fireweed in the burn scar](https://live.staticflickr.com/65535/55416225839_2f1d62c661_b.jpg)
+![Looking down the Kern](https://live.staticflickr.com/65535/55416444645_464e7be739_b.jpg)
+![Moraine Lake](https://live.staticflickr.com/65535/55416058901_fdc553cf70_b.jpg)
+
+![The rattlesnake](https://live.staticflickr.com/65535/55416226149_5dd3fa69b4_b.jpg)
 
 **Approx. distance:** about 14.5 miles.
 
@@ -144,6 +200,14 @@ With storm clouds seemingly building in a few directions, we set off on the rest
 
 On the picturesque descent we followed part of a never-completed road carved and blasted into the mountainside. We met a deer and a snake on the trail, and Is caught a trout for the group to share.
 
+![Dawn at Moraine Lake](https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg)
+
+![Mountain pride on the climb to Kaweah Gap](https://live.staticflickr.com/65535/55416462425_644625c8c4_b.jpg)
+![Precipice Lake](https://live.staticflickr.com/65535/55416247189_e05fa877e2_b.jpg)
+
+![Descending toward Hamilton Lakes](https://live.staticflickr.com/65535/55416080596_6c9fb926bc_b.jpg)
+![Sunset at Hamilton Lakes](https://live.staticflickr.com/65535/55416269244_f3cfd8bdaf_b.jpg)
+
 **Approx. distance:** about 14.5 miles.
 
 **Camp:** Hamilton Lakes.
@@ -156,6 +220,12 @@ After the Bearpaw junction it got real brushy, like two to six years of neglect 
 
 Then came the descent from hell. Despite recent trail work up high, the talus was so bad underfoot that I was in pain before reaching its end. Then came the mystery trail, where you couldn't see where your feet were going to land with each step. I fell or tripped more times in those 3,000 feet of descent than in the whole trip. There were cool little woodlands near our camp, on a ledge overlooking Ranger Meadow.
 
+![First light above Hamilton Lakes](https://live.staticflickr.com/65535/55416491475_8a9204d490_b.jpg)
+![Mule deer](https://live.staticflickr.com/65535/55416491325_7ba8bfb578_b.jpg)
+
+![Climbing toward Elizabeth Pass](https://live.staticflickr.com/65535/55416106421_802e8ef47d_b.jpg)
+![Steep, loose going near the pass](https://live.staticflickr.com/65535/55416284274_3e730865d4_b.jpg)
+
 **Approx. distance:** about 10.5 miles.
 
 **Camp:** A ledge overlooking Ranger Meadow.
@@ -166,6 +236,13 @@ An uneventful day. We got up a little earlier to make our 15 miles, which meant 
 
 The climb up Avalanche Pass was fine, a pretty monotonous section of forest, to be frank. There was no view at the top, then a pretty easy descent down to Screwball Camp, where we had a fire and chatted with a couple of guys from Berkeley, N and A.
 
+![Walking through Ranger Meadow](https://live.staticflickr.com/65535/55416288069_23bb1359a0_b.jpg)
+
+![Morning creek near camp](https://live.staticflickr.com/65535/55415145862_2ee544c8d9_b.jpg)
+![Out the far end of the meadow](https://live.staticflickr.com/65535/55416115311_870c5e9057_b.jpg)
+
+![Mariposa lily](https://live.staticflickr.com/65535/55415148592_65ab6d5c1d_b.jpg)
+
 **Approx. distance:** about 15 miles.
 
 **Camp:** Screwball Camp, on Aplin Creek.
@@ -173,6 +250,11 @@ The climb up Avalanche Pass was fine, a pretty monotonous section of forest, to 
 ## Day 15 · July 18: Back to Roads End
 
 Down from Screwball Camp to Bubbs Creek and back to Roads End.
+
+![The last descent](https://live.staticflickr.com/65535/55416233188_b2069765da_b.jpg)
+![One more creek crossing](https://live.staticflickr.com/65535/55416290174_eaa379389f_b.jpg)
+
+![Beetles on a flower head](https://live.staticflickr.com/65535/55415149592_cee9d69dee_b.jpg)
 
 **Approx. distance:** about 7.5 miles.
 

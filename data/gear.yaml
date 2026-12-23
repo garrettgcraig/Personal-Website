@@ -83,6 +83,9 @@
   photo: trail-log/photos/gear/rei-quarter-dome-2-ct.jpg
   photo_caption: >-
     The Quarter Dome (front) at camp on the Colorado Trail, July 2022.
+  more_photos:
+    - src: https://live.staticflickr.com/65535/52360784798_2bd0a74223_b.jpg
+      caption: By a misty lake on the Colorado Trail, August 2022.
   verdict: >-
     My tent for about ten years and a lot of trips, from the Smokies in 2020 through the
     Colorado Trail. It was very serviceable, but it isn't light, and the seam waterproofing
@@ -105,6 +108,9 @@
   name: Copper Spur HV UL2
   brand: Big Agnes
   category: shelter
+  photo: https://live.staticflickr.com/65535/54670436251_a17e75a3ea_b.jpg
+  photo_caption: >-
+    A deer behind the tent on the John Muir Trail, August 2024.
   verdict: My partner's tent and our shared shelter on two-person trips. We both prefer it to my old REI dome.
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Big+Agnes+Copper+Spur+HV+UL2"}
@@ -246,6 +252,9 @@
   category: footwear
   acquired: 2026
   page: true
+  photo: trail-log/photos/gear/altra-lone-peak-9-plus-seki.jpg
+  photo_caption: >-
+    Dusty on the Big SEKI Loop, July 2026.
   verdict: >-
     The trail runners I switched to for the Big SEKI Loop. They're light and comfortable,
     but the toe guard started peeling early, and zero drop took my legs some getting used to.
@@ -305,6 +314,14 @@
   category: camera
   acquired: 2022
   page: true
+  photo: https://live.staticflickr.com/65535/55415955636_f532cb02a0_b.jpg
+  photo_caption: >-
+    Taken with it: a pika on the Big SEKI Loop, July 2026 (RF 100mm macro).
+  more_photos:
+    - src: https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg
+      caption: "Taken with it: dawn at Moraine Lake, July 2026 (RF 28mm)."
+    - src: https://live.staticflickr.com/65535/54668529637_871da8c53d_b.jpg
+      caption: "Taken with it: Kenya, December 2024 (RF 100-500mm)."
   verdict: >-
     The full-frame camera I've carried on every trip since the Colorado Trail in 2022, on a
     Peak Design clip on my shoulder strap. Most of the photos in this log came from it.
@@ -326,6 +343,9 @@
   name: RF 28mm f/2.8 STM pancake
   brand: Canon
   category: camera
+  photo: https://live.staticflickr.com/65535/55416450245_ba7b8991a4_b.jpg
+  photo_caption: >-
+    Taken with it, at Moraine Lake, July 2026.
   verdict: My everyday lens on the R6. It's small enough that the camera stays clipped to my strap all day.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+28mm+f%2F2.8+STM"}
@@ -334,6 +354,9 @@
   name: RF 100mm f/2.8L Macro IS USM
   brand: Canon
   category: camera
+  photo: https://live.staticflickr.com/65535/55415148592_65ab6d5c1d_b.jpg
+  photo_caption: >-
+    Taken with it, on the Big SEKI Loop, July 2026.
   verdict: My macro lens for wildflowers, insects and the small things I log on iNaturalist.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100mm+f%2F2.8L+Macro"}
@@ -342,6 +365,9 @@
   name: RF 100-500mm f/4.5-7.1L IS USM
   brand: Canon
   category: camera
+  photo: https://live.staticflickr.com/65535/54668529637_871da8c53d_b.jpg
+  photo_caption: >-
+    Taken with it, in Kenya, December 2024.
   verdict: Comes along only when I expect birds or other wildlife.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100-500mm"}
@@ -351,6 +377,9 @@
   brand: Peak Design
   category: camera
   page: true
+  photo: trail-log/photos/gear/peak-design-capture-seki.jpg
+  photo_caption: >-
+    The R6 riding on my shoulder strap, Big SEKI Loop, July 2026.
   verdict: >-
     The clip that holds my R6 on my pack's shoulder strap. It holds the camera very
     securely, even with the long 100–500mm lens, once I added Peak Design's extended pad.

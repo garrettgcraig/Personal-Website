@@ -1,0 +1,275 @@
+/* Photography pages: hero, filter bar, justified mosaic, lightbox.
+   Loaded after site.css; button rules there use !important, so the ones
+   here that restyle a button must too. */
+
+.photo-page { display: block; }
+
+/* ── Hero ── */
+.photo-hero {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	height: clamp(20rem, 68vh, 46rem);
+	overflow: hidden;
+	background: var(--gc-ink);
+}
+
+.photo-page[data-photo-page]:not([data-photo-page="all"]) .photo-hero { height: clamp(17rem, 48vh, 32rem); }
+
+.photo-hero-slide {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 1.4s ease;
+}
+
+.photo-hero-slide.is-on { opacity: 1; }
+
+.photo-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(18, 26, 33, 0.78), rgba(18, 26, 33, 0.25) 45%, rgba(18, 26, 33, 0) 70%);
+	pointer-events: none;
+}
+
+.photo-hero-text {
+	position: relative;
+	z-index: 1;
+	padding: 0 clamp(16px, 4vw, 40px) clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.photo-hero-text h1,
+body.dark-mode .photo-hero-text h1 {
+	margin: 0;
+	font-size: clamp(2.75rem, 8vw, 6rem);
+	line-height: 1;
+	color: #fff !important;
+}
+
+.photo-hero-text p,
+body.dark-mode .photo-hero-text p {
+	max-width: 34rem;
+	margin: 0.75rem 0 0;
+	font-style: normal;
+	font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+	line-height: 1.45;
+	color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ── Filter bar ── */
+.photo-bar {
+	position: sticky;
+	top: var(--nav-height, 0);
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.6rem clamp(10px, 4vw, 40px);
+	background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	font-family: var(--font-ui);
+}
+
+.photo-filters {
+	position: relative;
+	display: flex;
+	flex: 1;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	list-style: none;
+	scrollbar-width: none;
+}
+
+.photo-filters::-webkit-scrollbar { display: none; }
+.photo-filters li { padding: 0; flex: none; }
+
+.photo-filters a,
+body.dark-mode .photo-filters a {
+	display: block;
+	padding: 0.45rem 1rem;
+	border-radius: var(--radius-pill);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+	color: var(--color-text) !important;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.photo-filters a:hover { background: var(--color-surface); }
+
+.photo-filters a[aria-current="page"],
+body.dark-mode .photo-filters a[aria-current="page"] {
+	background: var(--color-text);
+	color: var(--color-bg) !important;
+}
+
+.photo-status {
+	flex: none;
+	margin: 0;
+	font-size: var(--text-small);
+	font-variant-numeric: tabular-nums;
+	color: var(--color-muted);
+}
+
+.photo-shuffle {
+	flex: none;
+	height: auto;
+	padding: 0.45rem 1rem;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+/* ── Mosaic ── */
+.photo-grid {
+	position: relative;
+	margin: 0 clamp(6px, 4vw, 40px) 4rem;
+	min-height: 60vh;
+}
+
+.photo-tile,
+body.dark-mode .photo-tile {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 0;
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--color-surface) !important;
+	box-shadow: none !important;
+	cursor: zoom-in;
+	transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+		height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s, visibility 0.35s;
+}
+
+.photo-tile.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.photo-grid.is-resizing .photo-tile { transition: none; }
+
+.photo-tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.photo-tile.is-loaded img { opacity: 1; }
+
+.photo-tile-label {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 1.75rem 0.75rem 0.5rem;
+	background: linear-gradient(to top, rgba(18, 26, 33, 0.7), transparent);
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 500;
+	line-height: 1.4;
+	text-align: left;
+	opacity: 0;
+	transition: opacity 0.25s;
+}
+
+.photo-tile:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+.photo-tile:focus-visible .photo-tile-label { opacity: 1; }
+
+@media (hover: hover) {
+	.photo-tile:hover img { transform: scale(1.04); }
+	.photo-tile:hover .photo-tile-label { opacity: 1; }
+}
+
+/* ── Lightbox ── */
+.photo-lightbox {
+	width: 100vw;
+	height: 100vh;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: rgba(12, 17, 22, 0.96);
+	color: #fff;
+	font-family: var(--font-ui);
+}
+
+.photo-lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: photo-lightbox-in 0.25s ease; }
+.photo-lightbox::backdrop { background: rgba(12, 17, 22, 0.96); }
+@keyframes photo-lightbox-in { from { opacity: 0; } }
+html.photo-lightbox-open { overflow: hidden; }
+
+.photo-lightbox-stage {
+	display: grid;
+	place-items: center;
+	min-height: 0;
+	padding: 1rem clamp(0.5rem, 5vw, 5rem) 0.5rem;
+}
+
+/* Sized from the ratio so the small copy fills the same box as the large one. */
+.photo-lightbox-image {
+	display: block;
+	width: min(100%, calc((100vh - 6rem) * var(--ratio, 1.5)));
+	width: min(100%, calc((100dvh - 6rem) * var(--ratio, 1.5)));
+	aspect-ratio: var(--ratio, 1.5);
+	border-radius: 4px;
+}
+
+.photo-lightbox-foot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem 1.25rem;
+	min-height: 3.5rem;
+	padding: 0 4.5rem 0.75rem;
+	font-size: 0.9rem;
+	line-height: 1.4;
+}
+
+.photo-lightbox-count { color: rgba(255, 255, 255, 0.7); font-variant-numeric: tabular-nums; }
+.photo-lightbox a.photo-lightbox-flickr { color: #fff !important; }
+
+.photo-lightbox button {
+	position: absolute;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border-radius: 50%;
+	background: rgba(12, 17, 22, 0.55) !important;
+	box-shadow: none !important;
+	color: #fff !important;
+}
+
+.photo-lightbox button:hover { background: rgba(255, 255, 255, 0.2) !important; }
+.photo-lightbox button svg { width: 1.5rem; height: 1.5rem; }
+.photo-lightbox [data-action="close"] { top: 0.75rem; right: 0.75rem; }
+.photo-lightbox [data-action="previous"] { top: calc(50% - 1.5rem); left: 0.75rem; }
+.photo-lightbox [data-action="next"] { top: calc(50% - 1.5rem); right: 0.75rem; }
+
+@media (max-width: 700px) {
+	.photo-status { display: none; }
+	.photo-filters a, body.dark-mode .photo-filters a { padding: 0.45rem 0.8rem; }
+	.photo-shuffle { padding: 0.45rem 0.8rem; }
+	.photo-lightbox-foot { padding: 0 0.75rem 1rem; }
+	.photo-lightbox [data-action="previous"], .photo-lightbox [data-action="next"] { top: auto; bottom: 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.photo-tile, .photo-tile img, .photo-hero-slide, .photo-tile-label { transition: none; }
+	.photo-lightbox[open] { animation: none; }
+	.photo-tile:hover img { transform: none; }
+}

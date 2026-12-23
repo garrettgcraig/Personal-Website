@@ -24,6 +24,7 @@ CUSTOM DIRECTIVE SYNTAX (see trail-log/entries/_template.md for examples):
         [[map:trail-log/gpx/day1.gpx]]
         [[photo:path/img.jpg|Optional caption]]
         [[gallery:a.jpg|b.jpg|c.jpg]]
+        [[photos:a.jpg|Caption|1024x683||b.jpg|Caption|683x1024]]
     Inline (may appear mid-sentence):
         [[inat:123456|Pacific Chorus Frog]]
 
@@ -99,7 +100,7 @@ SCRIPT_BLOCK = '''\t\t\t<script src="assets/js/jquery.min.js"></script>
 \t\t\t<script src="assets/js/util.js"></script>'''
 
 # Bump to cache-bust the locally-served assets we edit (trail-map.js / trail-log.css).
-ASSET_VERSION = "14"
+ASSET_VERSION = "16"
 
 # Leaflet head <link>s — only emitted when the entry has a map.
 # Includes Leaflet core + markercluster (used to spiderfy overlapping iNat pins).
@@ -194,6 +195,7 @@ def parse_frontmatter(raw):
 MAP_RE = re.compile(r"^[ \t]*\[\[map:([^\]]+)\]\][ \t]*$", re.MULTILINE)
 PHOTO_RE = re.compile(r"^[ \t]*\[\[photo:([^\]]+)\]\][ \t]*$", re.MULTILINE)
 GALLERY_RE = re.compile(r"^[ \t]*\[\[gallery:([^\]]+)\]\][ \t]*$", re.MULTILINE)
+PHOTOS_RE = re.compile(r"^[ \t]*\[\[photos:([^\]]+)\]\][ \t]*$", re.MULTILINE)
 # Inline directive can appear anywhere.
 OBSERVATIONS_RE = re.compile(r"^[ \t]*\[\[observations:([^\]]+)\]\][ \t]*$", re.MULTILINE)
 DAYMAP_RE = re.compile(r"^[ \t]*\[\[daymap:([^\]]+)\]\][ \t]*$", re.MULTILINE)
@@ -243,6 +245,26 @@ def _gallery_sub(match):
     return '\n<div class="trail-gallery">%s</div>\n' % imgs
 
 
+def _photos_sub(match):
+    """A justified row of captioned photos. Each figure's flex-grow is its
+    aspect ratio, so every photo in the row renders uncropped at one height."""
+    figures = ""
+    total = 0
+    for raw in match.group(1).split("||"):
+        try:
+            src, caption, size = (part.strip() for part in raw.split("|"))
+            width, height = (int(n) for n in size.split("x"))
+        except ValueError:
+            raise ValueError("[[photos:]] items need src|caption|WIDTHxHEIGHT, got %r" % raw)
+        total += width / height
+        figures += (
+            '<figure style="--ratio:%.3f"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" />'
+            "<figcaption>%s</figcaption></figure>"
+            % (width / height, html_escape(src), html_escape(caption), width, height, html_escape(caption))
+        )
+    return '\n<div class="trail-photo-row" style="--ratios:%.3f">%s</div>\n' % (total, figures)
+
+
 def _inat_sub(match):
     obs_id = match.group(1).strip()
     label = match.group(2).strip()
@@ -271,6 +293,7 @@ def preprocess_directives(body):
     body = MAP_RE.sub(_map_sub, body)
     body = PHOTO_RE.sub(_photo_sub, body)
     body = GALLERY_RE.sub(_gallery_sub, body)
+    body = PHOTOS_RE.sub(_photos_sub, body)
     body = INAT_RE.sub(_inat_sub, body)
     return body, has_map
 
@@ -292,7 +315,7 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name="",
 
     cover = meta.get("cover", "")
     page_url = ORIGIN + "/" + page_name[:-5] if page_name else ORIGIN + "/trail-log"
-    image_url = ORIGIN + "/" + cover if cover else DEFAULT_IMAGE
+    image_url = gear.absolute_url(cover, ORIGIN) if cover else DEFAULT_IMAGE
     if extra_head is None:
         extra_head = gear.json_ld(gear.blog_posting_ld(meta, page_url, image_url))
     seo_tags = seo_block(

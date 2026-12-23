@@ -9,6 +9,12 @@
 
 <!-- Day notes go here. -->
 
+![Land snail](https://garrettgcraig.com/trail-log/photos/smokies-2024/snail.jpg)
+![American alumroot](https://garrettgcraig.com/trail-log/photos/smokies-2024/alumroot.jpg)
+
+![Hemlock varnish shelf](https://garrettgcraig.com/trail-log/photos/smokies-2024/varnish-shelf.jpg)
+![Barometer earthstars](https://garrettgcraig.com/trail-log/photos/smokies-2024/earthstars.jpg)
+
 **Approx. distance:** about 12 miles.
 
 <!-- Camp: -->
@@ -19,6 +25,14 @@
 
 <!-- Day notes go here. -->
 
+![Elk resting in the trees](https://garrettgcraig.com/trail-log/photos/smokies-2024/elk.jpg)
+
+![Fluted bird’s nest fungus](https://garrettgcraig.com/trail-log/photos/smokies-2024/birds-nest-fungus.jpg)
+![Turkey tail](https://garrettgcraig.com/trail-log/photos/smokies-2024/turkey-tail.jpg)
+![American giant millipede](https://garrettgcraig.com/trail-log/photos/smokies-2024/millipede.jpg)
+
+![Swallowtail and a duskywing](https://garrettgcraig.com/trail-log/photos/smokies-2024/swallowtail.jpg)
+
 **Approx. distance:** about 12 miles.
 
 <!-- Camp: -->
@@ -28,6 +42,12 @@
 ## Day 3 · April 28
 
 <!-- Day notes go here. -->
+
+![Pink lady’s slipper](https://garrettgcraig.com/trail-log/photos/smokies-2024/ladys-slipper.jpg)
+![Xeromphalina mushrooms](https://garrettgcraig.com/trail-log/photos/smokies-2024/xeromphalina.jpg)
+![Dwarf crested iris](https://garrettgcraig.com/trail-log/photos/smokies-2024/dwarf-crested-iris.jpg)
+
+![Purple phacelia](https://garrettgcraig.com/trail-log/photos/smokies-2024/purple-phacelia.jpg)
 
 **Approx. distance:** about 18 miles.
 

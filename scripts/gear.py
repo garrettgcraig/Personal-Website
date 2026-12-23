@@ -58,6 +58,11 @@ def esc(text):
     return html.escape(str(text), quote=True)
 
 
+def absolute_url(src, origin):
+    """Photos are repo-relative paths or full URLs (Flickr)."""
+    return src if src.startswith('https://') else origin + '/' + src
+
+
 class GearError(ValueError):
     pass
 
@@ -269,6 +274,14 @@ def gear_page_body(item, trips, format_date):
     return '\n'.join(parts)
 
 
+def index_row(item, line):
+    """One gear.html row, with the item's photo beside it when there is one."""
+    if not item.get('photo'):
+        return '<li>%s</li>' % line
+    return '<li class="gear-has-thumb"><img class="gear-thumb" src="%s" alt="%s" loading="lazy" /><div>%s</div></li>' % (
+        esc(item['photo']), esc(item.get('photo_caption') or full_name(item)), line)
+
+
 def gear_index_body(catalog, trips):
     sections = []
     for status, heading in (('current', None), ('retired', 'Retired gear')):
@@ -291,7 +304,7 @@ def gear_index_body(catalog, trips):
                 if item.get('verdict'):
                     line += '<p class="gear-note">%s</p>' % esc(item['verdict'])
                 line += buy_row(item, label=False)
-                lis.append('<li>%s</li>' % line)
+                lis.append(index_row(item, line))
             groups.append('<h3>%s</h3><ul class="gear-list">%s</ul>' % (label, ''.join(lis)))
         block = ''.join(groups)
         if heading:
@@ -330,7 +343,7 @@ def product_ld(item, url, origin):
         },
     }
     if item.get('photo'):
-        data['image'] = origin + '/' + item['photo']
+        data['image'] = absolute_url(item['photo'], origin)
     if item.get('weight_oz') is not None:
         data['weight'] = {'@type': 'QuantitativeValue', 'value': float(item['weight_oz']), 'unitCode': 'ONZ'}
     return data
