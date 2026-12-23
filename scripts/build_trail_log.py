@@ -448,12 +448,12 @@ def build_gear_pages(catalog, gear_entries):
         if not item.get("page"):
             continue
         name = gear.page_name(item)
-        body = gear.gear_page_body(item, trips.get(gid, []), format_date)
+        body = gear.gear_page_body(item, trips.get(gid, []), format_date, catalog)
         if gear.needs_disclosure(body):
             body = gear.DISCLOSURE_LINE + "\n" + body
         item_meta = {
             "title": item.get("page_title") or "%s review" % gear.full_name(item),
-            "summary": item.get("description") or item["verdict"],
+            "summary": gear.plain(item.get("description") or item["verdict"]),
             "cover": item.get("photo", ""),
             "date": date.today(),
         }
