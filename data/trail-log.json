@@ -13,7 +13,10 @@
         "big-seki",
         "natural-history"
       ],
-      "url": "trail-big-seki-loop.html"
+      "url": "trail-big-seki-loop.html",
+      "region": "Sierra Nevada",
+      "days": 15,
+      "miles": 165
     },
     {
       "slug": "san-raf-nira-to-mission-pine-spring",
@@ -27,7 +30,10 @@
         "san-rafael-wilderness",
         "central-coast"
       ],
-      "url": "trail-san-raf-nira-to-mission-pine-spring.html"
+      "url": "trail-san-raf-nira-to-mission-pine-spring.html",
+      "region": "Central Coast",
+      "days": 3,
+      "miles": 34
     },
     {
       "slug": "sespe-2025",
@@ -41,7 +47,10 @@
         "sespe-wilderness",
         "central-coast"
       ],
-      "url": "trail-sespe-2025.html"
+      "url": "trail-sespe-2025.html",
+      "region": "Central Coast",
+      "days": 4,
+      "miles": 34
     },
     {
       "slug": "san-rafael-2025",
@@ -55,7 +64,10 @@
         "san-rafael-wilderness",
         "central-coast"
       ],
-      "url": "trail-san-rafael-2025.html"
+      "url": "trail-san-rafael-2025.html",
+      "region": "Central Coast",
+      "days": 3,
+      "miles": 44
     },
     {
       "slug": "john-muir-trail-2024",
@@ -70,7 +82,10 @@
         "sierra-nevada",
         "yosemite"
       ],
-      "url": "trail-john-muir-trail-2024.html"
+      "url": "trail-john-muir-trail-2024.html",
+      "region": "Sierra Nevada",
+      "days": 16,
+      "miles": 0
     },
     {
       "slug": "boundary-waters-2024",
@@ -84,7 +99,10 @@
         "boundary-waters",
         "superior-national-forest"
       ],
-      "url": "trail-boundary-waters-2024.html"
+      "url": "trail-boundary-waters-2024.html",
+      "region": "Northwoods",
+      "days": 4,
+      "miles": 43
     },
     {
       "slug": "isle-royale-2024",
@@ -98,7 +116,10 @@
         "isle-royale",
         "lake-superior"
       ],
-      "url": "trail-isle-royale-2024.html"
+      "url": "trail-isle-royale-2024.html",
+      "region": "Northwoods",
+      "days": 7,
+      "miles": 49
     },
     {
       "slug": "smokies-2024",
@@ -112,7 +133,10 @@
         "great-smoky-mountains",
         "appalachians"
       ],
-      "url": "trail-smokies-2024.html"
+      "url": "trail-smokies-2024.html",
+      "region": "Smokies",
+      "days": 3,
+      "miles": 42
     },
     {
       "slug": "isle-royale-2023",
@@ -126,7 +150,10 @@
         "isle-royale",
         "lake-superior"
       ],
-      "url": "trail-isle-royale-2023.html"
+      "url": "trail-isle-royale-2023.html",
+      "region": "Northwoods",
+      "days": 9,
+      "miles": 65
     },
     {
       "slug": "colorado-trail-2022",
@@ -140,7 +167,10 @@
         "colorado-trail",
         "rockies"
       ],
-      "url": "trail-colorado-trail-2022.html"
+      "url": "trail-colorado-trail-2022.html",
+      "region": "Rockies",
+      "days": 3,
+      "miles": 57
     },
     {
       "slug": "sylvania-2022",
@@ -154,7 +184,10 @@
         "ottawa-national-forest",
         "northwoods"
       ],
-      "url": "trail-sylvania-2022.html"
+      "url": "trail-sylvania-2022.html",
+      "region": "Northwoods",
+      "days": 7,
+      "miles": 42
     },
     {
       "slug": "pictured-rocks-2022",
@@ -168,7 +201,10 @@
         "pictured-rocks",
         "lake-superior"
       ],
-      "url": "trail-pictured-rocks-2022.html"
+      "url": "trail-pictured-rocks-2022.html",
+      "region": "Northwoods",
+      "days": 4,
+      "miles": 43
     },
     {
       "slug": "isle-royale-2022",
@@ -182,7 +218,10 @@
         "isle-royale",
         "lake-superior"
       ],
-      "url": "trail-isle-royale-2022.html"
+      "url": "trail-isle-royale-2022.html",
+      "region": "Northwoods",
+      "days": 7,
+      "miles": 54
     },
     {
       "slug": "smokies-2020",
@@ -196,7 +235,10 @@
         "great-smoky-mountains",
         "appalachians"
       ],
-      "url": "trail-smokies-2020.html"
+      "url": "trail-smokies-2020.html",
+      "region": "Smokies",
+      "days": 4,
+      "miles": 31
     }
   ]
 }

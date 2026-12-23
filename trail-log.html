@@ -4,7 +4,7 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html class="trail-log-page">
 	<head>
 		<title>Trail Log - Garrett G. Craig</title>
 		<meta charset="utf-8" />
@@ -22,11 +22,12 @@
 		<!-- /SEO -->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/darkmode.css" />
-		<link rel="stylesheet" href="assets/css/trail-log.css" />
+		<link rel="stylesheet" href="assets/css/trail-log.css?v=20" />
 		<!-- BRAND-CSS -->
 		<link rel="stylesheet" href="assets/css/brand.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
 		<!-- /BRAND-CSS -->
+		<link rel="stylesheet" href="assets/css/trail-nav.css?v=20" />
 		<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<script src="assets/js/darkmode.js"></script>
@@ -45,29 +46,70 @@
 			<span class="dm-toggle-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/></svg></span>
 		</button>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="divided">
-
-				<!-- Header -->
-					<section class="wrapper style1 align-center">
-						<div class="inner">
-							<h1><strong>Trail Log</strong></h1>
-							<p class="major">Field notes, maps, and photos from the trail.</p>
-
+		<!-- Trips. scripts/build_trail_log.py fills the LATEST TRIP, REGIONS and TRIPS blocks from trail-log/entries. -->
+			<main class="trail-index" id="trail-index">
+				<header class="trail-hero">
+					<img src="trail-log/photos/eastern-sierra-2024/cover.jpg" alt="Thousand Island Lake below Banner Peak" />
+					<div class="trail-hero-text">
+						<h1>Trail Log</h1>
+						<p>Field notes, maps, and photos from the trail.</p>
+						<div class="trail-hero-links">
 							<ul class="dh-tabs">
 								<li><a href="trail-log.html" aria-current="page">Trips</a></li>
 								<li><a href="day-hikes.html">Day hikes</a></li>
 								<li><a href="gear.html">Gear</a></li>
 							</ul>
-
-							<!-- Entry cards (populated at runtime from data/trail-log.json) -->
-							<div id="trail-list" class="trail-grid"></div>
-
-							<ul class="actions stacked" style="margin-top: 3rem;">
-								<li><a href="index.html" class="button big wide">Back to Home</a></li>
-							</ul>
+<!-- LATEST TRIP -->
+<a class="trail-hero-latest" href="trail-big-seki-loop.html"><span>Latest trip</span> Big SEKI Loop &rarr;</a>
+<!-- /LATEST TRIP -->
 						</div>
+					</div>
+				</header>
+
+				<div class="trail-bar" id="trail-filters" role="group" aria-label="Filter trips by region" hidden>
+					<ul class="trail-pills">
+<!-- REGIONS -->
+<li><button type="button" data-region="" aria-pressed="true">All <span>14</span></button></li>
+<li><button type="button" data-region="sierra-nevada" aria-pressed="false">Sierra Nevada <span>2</span></button></li>
+<li><button type="button" data-region="central-coast" aria-pressed="false">Central Coast <span>3</span></button></li>
+<li><button type="button" data-region="northwoods" aria-pressed="false">Northwoods <span>6</span></button></li>
+<li><button type="button" data-region="smokies" aria-pressed="false">Smokies <span>2</span></button></li>
+<li><button type="button" data-region="rockies" aria-pressed="false">Rockies <span>1</span></button></li>
+<!-- /REGIONS -->
+					</ul>
+				</div>
+
+				<div class="trail-browse" id="trail-browse">
+					<section aria-label="Trips">
+						<p class="trail-status" id="trail-status" role="status"></p>
+						<ul class="trip-grid" id="trip-grid">
+<!-- TRIPS -->
+<li class="trip-card" data-trip="big-seki-loop" data-region="sierra-nevada"><a href="trail-big-seki-loop.html"><img src="trail-log/photos/big-seki-loop/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">July 2026</span><strong class="trip-card-title">Big SEKI Loop</strong><span class="trip-card-meta">15 days · 165 miles · CA</span></span></a></li>
+<li class="trip-card" data-trip="san-raf-nira-to-mission-pine-spring" data-region="central-coast"><a href="trail-san-raf-nira-to-mission-pine-spring.html"><img src="trail-log/photos/nira-mission-pine/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">May 2026</span><strong class="trip-card-title">San Raf — Nira to Mission Pine Spring</strong><span class="trip-card-meta">3 days · 34 miles · CA</span></span></a></li>
+<li class="trip-card" data-trip="sespe-2025" data-region="central-coast"><a href="trail-sespe-2025.html"><img src="trail-log/photos/sespe-2025/bighorn-sheep.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">November 2025</span><strong class="trip-card-title">Sespe Wilderness</strong><span class="trip-card-meta">4 days · 34 miles · CA</span></span></a></li>
+<li class="trip-card" data-trip="san-rafael-2025" data-region="central-coast"><a href="trail-san-rafael-2025.html"><img src="trail-log/photos/san-rafael-2025/pale-swallowtail.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">March 2025</span><strong class="trip-card-title">San Rafael Wilderness</strong><span class="trip-card-meta">3 days · 44 miles · CA</span></span></a></li>
+<li class="trip-card" data-trip="john-muir-trail-2024" data-region="sierra-nevada"><a href="trail-john-muir-trail-2024.html"><img src="trail-log/photos/eastern-sierra-2024/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">August 2024</span><strong class="trip-card-title">John Muir Trail</strong><span class="trip-card-meta">16 days · CA</span></span></a></li>
+<li class="trip-card" data-trip="boundary-waters-2024" data-region="northwoods"><a href="trail-boundary-waters-2024.html"><img src="trail-log/photos/boundary-waters-2024/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">July 2024</span><strong class="trip-card-title">Boundary Waters</strong><span class="trip-card-meta">4 days · 43 miles · MN</span></span></a></li>
+<li class="trip-card" data-trip="isle-royale-2024" data-region="northwoods"><a href="trail-isle-royale-2024.html"><img src="trail-log/photos/isle-royale-2024/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">May 2024</span><strong class="trip-card-title">Isle Royale</strong><span class="trip-card-meta">7 days · 49 miles · MI</span></span></a></li>
+<li class="trip-card" data-trip="smokies-2024" data-region="smokies"><a href="trail-smokies-2024.html"><img src="trail-log/photos/smokies-2024/snail.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">April 2024</span><strong class="trip-card-title">Great Smoky Mountains</strong><span class="trip-card-meta">3 days · 42 miles · NC</span></span></a></li>
+<li class="trip-card" data-trip="isle-royale-2023" data-region="northwoods"><a href="trail-isle-royale-2023.html"><img src="trail-log/photos/isle-royale-2023/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">May 2023</span><strong class="trip-card-title">Isle Royale</strong><span class="trip-card-meta">9 days · 65 miles · MI</span></span></a></li>
+<li class="trip-card" data-trip="colorado-trail-2022" data-region="rockies"><a href="trail-colorado-trail-2022.html"><img src="trail-log/photos/colorado-trail-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">July 2022</span><strong class="trip-card-title">Colorado Trail</strong><span class="trip-card-meta">3 days · 57 miles · CO</span></span></a></li>
+<li class="trip-card" data-trip="sylvania-2022" data-region="northwoods"><a href="trail-sylvania-2022.html"><img src="trail-log/photos/sylvania-2022/52391990164.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">June 2022</span><strong class="trip-card-title">Sylvania Wilderness</strong><span class="trip-card-meta">7 days · 42 miles · MI</span></span></a></li>
+<li class="trip-card" data-trip="pictured-rocks-2022" data-region="northwoods"><a href="trail-pictured-rocks-2022.html"><img src="trail-log/photos/pictured-rocks-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">June 2022</span><strong class="trip-card-title">Pictured Rocks</strong><span class="trip-card-meta">4 days · 43 miles · MI</span></span></a></li>
+<li class="trip-card" data-trip="isle-royale-2022" data-region="northwoods"><a href="trail-isle-royale-2022.html"><img src="trail-log/photos/isle-royale-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">June 2022</span><strong class="trip-card-title">Isle Royale</strong><span class="trip-card-meta">7 days · 54 miles · MI</span></span></a></li>
+<li class="trip-card" data-trip="smokies-2020" data-region="smokies"><a href="trail-smokies-2020.html"><img src="trail-log/photos/smokies-2020/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">June 2020</span><strong class="trip-card-title">Great Smoky Mountains</strong><span class="trip-card-meta">4 days · 31 miles · TN</span></span></a></li>
+<!-- /TRIPS -->
+						</ul>
 					</section>
+					<section class="trail-overview" id="trail-overview" aria-label="Map of trips" hidden>
+						<div id="trail-overview-map"></div>
+					</section>
+				</div>
+				<button type="button" class="trail-map-toggle" id="trail-map-toggle" aria-controls="trail-overview" aria-expanded="false" hidden>Map</button>
+			</main>
+
+		<!-- Wrapper -->
+			<div id="wrapper" class="divided">
 
 				<!-- Footer -->
 					<footer class="wrapper style1 align-center">
@@ -84,79 +126,6 @@
 
 			</div>
 
-		<!-- Trail Log index loader -->
-			<script>
-				(function () {
-					var list = document.getElementById('trail-list');
-					if (!list) return;
-
-					function escapeHtml(s) {
-						return String(s == null ? '' : s)
-							.replace(/&/g, '&amp;')
-							.replace(/</g, '&lt;')
-							.replace(/>/g, '&gt;')
-							.replace(/"/g, '&quot;');
-					}
-
-					function formatDate(iso) {
-						// Expect "YYYY-MM-DD"; render as "August 15, 2025".
-						var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
-						if (!m) return escapeHtml(iso);
-						var months = ['January', 'February', 'March', 'April', 'May', 'June',
-							'July', 'August', 'September', 'October', 'November', 'December'];
-						var month = months[parseInt(m[2], 10) - 1] || '';
-						return month + ' ' + parseInt(m[3], 10) + ', ' + m[1];
-					}
-
-					function showEmpty() {
-						list.innerHTML = '<p class="trail-empty">No entries yet — check back soon!</p>';
-					}
-
-					function render(data) {
-						var entries = (data && data.entries) || [];
-						if (!entries.length) { showEmpty(); return; }
-
-						var html = '';
-						entries.forEach(function (e) {
-							var meta = [formatDate(e.date), escapeHtml(e.location)]
-								.filter(Boolean).join(' &middot; ');
-
-							var tags = '';
-							if (e.tags && e.tags.length) {
-								tags = '<div class="trail-card-tags">' +
-									e.tags.map(function (t) {
-										return '<span>' + escapeHtml(t) + '</span>';
-									}).join('') + '</div>';
-							}
-
-							var cover = e.cover
-								? '<img class="card-image" src="' + escapeHtml(e.cover) +
-									'" alt="' + escapeHtml(e.title) + '" loading="lazy" />'
-								: '';
-
-							html += '<a class="trail-card" href="' + escapeHtml(e.url) + '">' +
-								cover +
-								'<div class="card-body">' +
-									'<h3>' + escapeHtml(e.title) + '</h3>' +
-									'<p class="trail-card-meta">' + meta + '</p>' +
-									(e.summary ? '<p>' + escapeHtml(e.summary) + '</p>' : '') +
-									tags +
-								'</div>' +
-							'</a>';
-						});
-						list.innerHTML = html;
-					}
-
-					fetch('data/trail-log.json', { cache: 'no-store' })
-						.then(function (res) {
-							if (!res.ok) throw new Error('status ' + res.status);
-							return res.json();
-						})
-						.then(render)
-						.catch(function () { showEmpty(); });
-				})();
-			</script>
-
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
@@ -164,6 +133,7 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
+			<script src="assets/js/trail-log.js?v=20"></script>
 			<script src="assets/js/main.js"></script>
 
 	</body>

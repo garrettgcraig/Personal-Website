@@ -17,11 +17,12 @@
 		<!-- /SEO -->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/darkmode.css" />
-		<link rel="stylesheet" href="assets/css/trail-log.css?v=19" />
+		<link rel="stylesheet" href="assets/css/trail-log.css?v=20" />
 		<!-- BRAND-CSS -->
 		<link rel="stylesheet" href="assets/css/brand.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
 		<!-- /BRAND-CSS -->
+		<link rel="stylesheet" href="assets/css/trail-nav.css?v=20" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -38,6 +39,10 @@
 			<ul><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="trail-log.html" aria-current="page">Trail Log</a></li><li><a href="photography.html">Photography</a></li></ul>
 		</nav>
 		<!-- /NAV -->
+		<nav class="trail-bar trip-bar" aria-label="This trip">
+			<a class="trip-bar-back" href="trail-log.html">&larr; All trips</a>
+			<ul class="trail-pills"><li><a href="#day-1" title="Day 1 · May 24">Day 1</a></li><li><a href="#day-2" title="Day 2 · May 25">Day 2</a></li><li><a href="#day-3" title="Day 3 · May 26">Day 3</a></li><li><a href="#day-4" title="Day 4 · May 27">Day 4</a></li><li><a href="#day-5" title="Day 5 · May 28">Day 5</a></li><li><a href="#day-6" title="Day 6 · May 29">Day 6</a></li><li><a href="#day-7" title="Day 7 · May 30">Day 7</a></li><li><a href="#day-8" title="Day 8 · May 31">Day 8</a></li><li><a href="#day-9" title="Day 9 · June 1">Day 9</a></li><li><a href="#gear">Gear</a></li></ul>
+		</nav>
 
 		<!-- Dark mode toggle -->
 		<button id="dark-mode-toggle" aria-label="Switch to dark mode">
@@ -58,7 +63,7 @@
 
 <!-- Day 9 track is trimmed at Windigo; the ferry ride back is left off the map and mileage. -->
 
-<h2>Day 1 · May 24</h2>
+<h2 id="day-1">Day 1 · May 24</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52975058877.jpg" alt="Moose." loading="lazy" /><figcaption>Moose.</figcaption></figure>
@@ -75,7 +80,7 @@
 <p><strong>Observed:</strong> <a href="https://www.inaturalist.org/observations/167969941" target="_blank" rel="noopener">American Marten</a>, <a href="https://www.inaturalist.org/observations/167343679" target="_blank" rel="noopener">Yellow-rumped Warbler</a>.</p>
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day1.gpx" data-inat="data/inat-isle-royale-2023-day1.json"></div>
 
-<h2>Day 2 · May 25</h2>
+<h2 id="day-2">Day 2 · May 25</h2>
 <!-- No GPS track this day. Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52976040385.jpg" alt="Beaver pond." loading="lazy" /><figcaption>Beaver pond.</figcaption></figure>
@@ -86,7 +91,7 @@
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52976141973.jpg" alt="Lake Superior from rock outcrop." loading="lazy" /><figcaption>Lake Superior from rock outcrop.</figcaption></figure>
 
-<h2>Day 3 · May 26</h2>
+<h2 id="day-3">Day 3 · May 26</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52976068270.jpg" alt="Sunrise over lake." loading="lazy" /><figcaption>Sunrise over lake.</figcaption></figure>
@@ -102,7 +107,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day3.gpx"></div>
 
-<h2>Day 4 · May 27</h2>
+<h2 id="day-4">Day 4 · May 27</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52976472276.jpg" alt="Boat with Sleeping Giant behind." loading="lazy" /><figcaption>Boat with Sleeping Giant behind.</figcaption></figure>
@@ -118,7 +123,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day4.gpx"></div>
 
-<h2>Day 5 · May 28</h2>
+<h2 id="day-5">Day 5 · May 28</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52979979077.jpg" alt="Cliffs above Superior." loading="lazy" /><figcaption>Cliffs above Superior.</figcaption></figure>
@@ -134,7 +139,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day5.gpx"></div>
 
-<h2>Day 6 · May 29</h2>
+<h2 id="day-6">Day 6 · May 29</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52981268358.jpg" alt="Loon on a beaver pond at dawn." loading="lazy" /><figcaption>Loon on a beaver pond at dawn.</figcaption></figure>
@@ -150,7 +155,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day6.gpx"></div>
 
-<h2>Day 7 · May 30</h2>
+<h2 id="day-7">Day 7 · May 30</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52980258217.jpg" alt="Packs loaded with antlers and skulls." loading="lazy" /><figcaption>Packs loaded with antlers and skulls.</figcaption></figure>
@@ -164,7 +169,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day7.gpx"></div>
 
-<h2>Day 8 · May 31</h2>
+<h2 id="day-8">Day 8 · May 31</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/isle-royale-2023/52980269897.jpg" alt="Marsh marigolds." loading="lazy" /><figcaption>Marsh marigolds.</figcaption></figure>
@@ -179,7 +184,7 @@
 <p><strong>Observed:</strong> <a href="https://www.inaturalist.org/observations/165222173" target="_blank" rel="noopener">Callobius</a>.</p>
 <div class="trail-map" data-gpx="trail-log/gpx/isle-royale-2023-day8.gpx" data-inat="data/inat-isle-royale-2023-day8.json"></div>
 
-<h2>Day 9 · June 1</h2>
+<h2 id="day-9">Day 9 · June 1</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 4.5 miles.</p>
@@ -194,9 +199,7 @@
 </section>
 
 					</article>
-					<ul class="actions" style="margin-top:3rem;">
-						<li><a href="trail-log.html" class="button">&larr; Back to Trail Log</a></li>
-					</ul>
+					<nav class="trip-links" aria-label="More trips"><a class="trip-link trip-link-newer" href="trail-smokies-2024.html"><img src="trail-log/photos/smokies-2024/snail.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Newer trip</span><strong class="trip-card-title">Great Smoky Mountains</strong><span class="trip-card-meta">April 2024</span></span></a><a class="trip-link trip-link-older" href="trail-colorado-trail-2022.html"><img src="trail-log/photos/colorado-trail-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Older trip</span><strong class="trip-card-title">Colorado Trail</strong><span class="trip-card-meta">July 2022</span></span></a></nav>
 				</div>
 			</section>
 
@@ -223,7 +226,8 @@
 			<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 			<script src="https://cdn.jsdelivr.net/npm/leaflet-gpx@1.7.0/gpx.min.js"></script>
 			<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-			<script src="assets/js/trail-map.js?v=19"></script>
+			<script src="assets/js/trail-map.js?v=20"></script>
+			<script src="assets/js/trip-bar.js?v=20"></script>
 			<script src="assets/js/main.js"></script>
 
 	</body>

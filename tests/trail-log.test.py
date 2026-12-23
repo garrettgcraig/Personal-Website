@@ -74,6 +74,50 @@ class TrailLogTests(unittest.TestCase):
             self.assertEqual(group[0]['id'], day['first_id'])
             self.assertEqual(group[-1]['id'], day['last_id'])
 
+class TrailNavTests(unittest.TestCase):
+    nav = builder.trail_nav
+
+    def test_miles_prefer_the_summary_then_day_notes_then_tracks(self):
+        body = '## Day 1 · May 1\n\n**Approx. distance:** about 7.5 miles.\n\n## Day 2 · May 2\n\n**Approx. distance:** about 4 miles.\n\n## Along the way\n'
+        self.assertEqual(self.nav.trip_stats({'summary': 'Two days, about 12 miles.'}, body, []), (2, 12))
+        self.assertEqual(self.nav.trip_stats({'summary': 'Two days.'}, body, []), (2, 12))
+        line = [(34.0, -119.0), (35.0, -119.0)]
+        self.assertEqual(self.nav.trip_stats({'summary': 'One day.'}, '## Day 1: Up\n', [line]), (1, 69))
+
+    def test_a_whole_trail_line_replaces_partial_tracks_and_states_no_miles(self):
+        body = '[[daymap:data/jmt-route.geojson|day:all]]\n\n## Day 1 · August 23\n\n[[map:trail-log/gpx/eastern-sierra-2024-day1.gpx]]\n'
+        lines = self.nav.read_lines(body, str(ROOT))
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(self.nav.trip_stats({'summary': 'The full trail.'}, body, lines), (1, 0))
+        self.assertEqual(self.nav.short_title('John Muir Trail — August–September 2024'), 'John Muir Trail')
+
+    def test_day_headings_get_ids_and_other_headings_do_not(self):
+        html, days = self.nav.add_day_ids('<h2>Day 1 · May 1: A &amp; B</h2><h2>Along the way</h2>')
+        self.assertIn('<h2 id="day-1">Day 1', html)
+        self.assertIn('<h2>Along the way</h2>', html)
+        self.assertEqual(days, [(1, 'Day 1 · May 1: A &amp; B')])
+        self.assertIn('title="Day 1 · May 1: A &amp; B"', self.nav.day_bar(days, False))
+
+    def test_titles_lose_only_a_trailing_month(self):
+        self.assertEqual(self.nav.short_title('Isle Royale — May 2023'), 'Isle Royale')
+        self.assertEqual(self.nav.short_title('San Raf — Nira to Mission Pine Spring'), 'San Raf — Nira to Mission Pine Spring')
+
+    def test_index_lists_every_trip_with_a_region_filter_and_a_route(self):
+        entries = json.loads((ROOT / 'data/trail-log.json').read_text())['entries']
+        routes = json.loads((ROOT / 'data/trail-routes.json').read_text())
+        page = (ROOT / 'trail-log.html').read_text()
+        for entry in entries:
+            self.assertIn('data-trip="%s"' % entry['slug'], page)
+            self.assertIn('<button type="button" data-region="%s"' % self.nav.region_id(entry['region']), page)
+            self.assertIn(entry['slug'], routes)
+
+    def test_neighbor_links_skip_a_missing_side(self):
+        entry = {'url': 'a.html', 'cover': 'a.jpg', 'title': 'A', 'date': '2025-01-01'}
+        html = self.nav.trip_links(None, entry)
+        self.assertIn('Older trip', html)
+        self.assertNotIn('Newer trip', html)
+
+
 class GearTests(unittest.TestCase):
     def setUp(self):
         import sys

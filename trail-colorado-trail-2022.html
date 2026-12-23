@@ -17,11 +17,12 @@
 		<!-- /SEO -->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/darkmode.css" />
-		<link rel="stylesheet" href="assets/css/trail-log.css?v=19" />
+		<link rel="stylesheet" href="assets/css/trail-log.css?v=20" />
 		<!-- BRAND-CSS -->
 		<link rel="stylesheet" href="assets/css/brand.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
 		<!-- /BRAND-CSS -->
+		<link rel="stylesheet" href="assets/css/trail-nav.css?v=20" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -38,6 +39,10 @@
 			<ul><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="trail-log.html" aria-current="page">Trail Log</a></li><li><a href="photography.html">Photography</a></li></ul>
 		</nav>
 		<!-- /NAV -->
+		<nav class="trail-bar trip-bar" aria-label="This trip">
+			<a class="trip-bar-back" href="trail-log.html">&larr; All trips</a>
+			<ul class="trail-pills"><li><a href="#day-1" title="Day 1 · July 19">Day 1</a></li><li><a href="#day-2" title="Day 2 · July 20">Day 2</a></li><li><a href="#day-3" title="Day 3 · July 21">Day 3</a></li><li><a href="#gear">Gear</a></li></ul>
+		</nav>
 
 		<!-- Dark mode toggle -->
 		<button id="dark-mode-toggle" aria-label="Switch to dark mode">
@@ -56,7 +61,7 @@
 					<article class="trail-entry">
 <p class="gear-disclosure">Some gear links on this page are affiliate links. If you buy through one, I may earn a commission at no extra cost to you. <a href="disclosure.html">How this works</a>.</p>
 <!-- Intro: a few sentences about the trip. -->
-<h2>Day 1 · July 19</h2>
+<h2 id="day-1">Day 1 · July 19</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/colorado-trail-2022/52391924773.jpg" alt="Pike National Forest sign." loading="lazy" /><figcaption>Pike National Forest sign.</figcaption></figure>
@@ -71,7 +76,7 @@
 <p><strong>Observed:</strong> <a href="https://www.inaturalist.org/observations/194676040" target="_blank" rel="noopener">Bighorn Sheep</a>.</p>
 <div class="trail-map" data-gpx="trail-log/gpx/colorado-trail-2022-day1.gpx" data-inat="data/inat-colorado-trail-2022-day1.json"></div>
 
-<h2>Day 2 · July 20</h2>
+<h2 id="day-2">Day 2 · July 20</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/colorado-trail-2022/52391927043.jpg" alt="Peaks from the trail." loading="lazy" /><figcaption>Peaks from the trail.</figcaption></figure>
@@ -85,7 +90,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/colorado-trail-2022-day2.gpx"></div>
 
-<h2>Day 3 · July 21</h2>
+<h2 id="day-3">Day 3 · July 21</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/colorado-trail-2022/52377992308.jpg" alt="Dawn light on the cliffs." loading="lazy" /><figcaption>Dawn light on the cliffs.</figcaption></figure>
@@ -108,9 +113,7 @@
 </section>
 
 					</article>
-					<ul class="actions" style="margin-top:3rem;">
-						<li><a href="trail-log.html" class="button">&larr; Back to Trail Log</a></li>
-					</ul>
+					<nav class="trip-links" aria-label="More trips"><a class="trip-link trip-link-newer" href="trail-isle-royale-2023.html"><img src="trail-log/photos/isle-royale-2023/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Newer trip</span><strong class="trip-card-title">Isle Royale</strong><span class="trip-card-meta">May 2023</span></span></a><a class="trip-link trip-link-older" href="trail-sylvania-2022.html"><img src="trail-log/photos/sylvania-2022/52391990164.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Older trip</span><strong class="trip-card-title">Sylvania Wilderness</strong><span class="trip-card-meta">June 2022</span></span></a></nav>
 				</div>
 			</section>
 
@@ -137,7 +140,8 @@
 			<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 			<script src="https://cdn.jsdelivr.net/npm/leaflet-gpx@1.7.0/gpx.min.js"></script>
 			<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-			<script src="assets/js/trail-map.js?v=19"></script>
+			<script src="assets/js/trail-map.js?v=20"></script>
+			<script src="assets/js/trip-bar.js?v=20"></script>
 			<script src="assets/js/main.js"></script>
 
 	</body>
