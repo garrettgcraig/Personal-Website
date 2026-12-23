@@ -5,6 +5,7 @@ location: Yosemite Valley to Mount Whitney, CA
 summary: The full John Muir Trail in sixteen days, from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.
 cover: trail-log/photos/eastern-sierra-2024/cover.jpg
 gear: [osprey-atmos-ag-65, big-agnes-copper-spur-ul2, big-agnes-king-solomon, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, bearvault, sawyer-squeeze, patagonia-down-jacket]
+region: Sierra Nevada
 tags: [backpacking, john-muir-trail, sierra-nevada, yosemite]
 ---
 The full John Muir Trail, southbound: sixteen days from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.
