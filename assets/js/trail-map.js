@@ -108,7 +108,7 @@
   status.setAttribute('role', 'status'); status.textContent = 'Loading trail map…'; el.after(status);
   function load() {
    status.textContent = 'Loading trail map…';
-   Promise.allSettled([fetchJson(el.dataset.route), fetchJson(el.dataset.inat)]).then(function (results) {
+   Promise.allSettled([fetchJson(el.dataset.route), el.dataset.inat ? fetchJson(el.dataset.inat) : Promise.resolve({ observations: [] })]).then(function (results) {
     var bounds = L.latLngBounds([]), routeOK = false;
     if (results[0].status === 'fulfilled') {
      var feature = results[0].value.features.find(function (f) { return f.properties.day === el.dataset.day; });
@@ -116,17 +116,17 @@
       routeOK = true;
       var route = L.geoJSON(feature, { style: { color: '#ffd23f', weight: 4, opacity: 0.95 } }).addTo(map);
       layers.addOverlay(route, 'Trail route'); bounds.extend(route.getBounds());
-      map.attributionControl.addAttribution('Trails: <a href="https://www.nps.gov/seki/planyourvisit/park_atlas.htm">NPS / USFS</a>');
+      map.attributionControl.addAttribution(results[0].value.attribution || 'Trails: <a href="https://www.nps.gov/seki/planyourvisit/park_atlas.htm">NPS / USFS</a>');
       var props = feature.properties;
       var start = L.circleMarker([props.start[1], props.start[0]], { pane: 'trail-stops', radius: 5, color: '#fff', weight: 2, fillColor: '#ffd23f', fillOpacity: 1 }).addTo(map);
-      start.bindPopup('Start of day');
+      start.bindPopup(props.start_label ? esc(props.start_label) : 'Start of day');
       var end = L.circleMarker([props.end[1], props.end[0]], { pane: 'trail-stops', radius: 8, color: '#fff', weight: 2, fillColor: '#9a5521', fillOpacity: 1 }).addTo(map);
-      end.bindPopup(props.camp ? '<strong>Camp</strong><br>' + esc(props.camp) + (props.camp_uncertain ? '<br>If I remember right.' : '') : 'Back to Roads End');
+      end.bindPopup(props.end_label ? esc(props.end_label) : props.camp ? '<strong>Camp</strong><br>' + esc(props.camp) + (props.camp_uncertain ? '<br>If I remember right.' : '') : 'Back to Roads End');
      }
     }
     if (results[1].status === 'fulfilled') {
      var obs = results[1].value.observations.filter(function (o) { return o.day === el.dataset.day; });
-     var nature = observationsLayer(obs, true); nature.layer.addTo(map); layers.addOverlay(nature.layer, 'Nature sightings');
+     var nature = observationsLayer(obs, true); nature.layer.addTo(map); if (obs.length) layers.addOverlay(nature.layer, 'Nature sightings');
      obs.forEach(function (o) { bounds.extend([o.lat, o.lng]); });
     }
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
