@@ -1,6 +1,6 @@
 // trail-map.js — Trail Log maps.
 // For each .trail-map[data-gpx] element this builds a Leaflet map with a
-// hybrid satellite/topo basemap (toggleable), overlays the GPX track WITHOUT
+// blended satellite/topo basemap (toggleable), overlays the GPX track WITHOUT
 // joining disjoint track segments, renders an elevation profile beneath the
 // map, and (if data-inat is set) plots matching iNaturalist observations.
 // Hovering the profile (or arrowing through it) marks that spot on the map
@@ -35,32 +35,8 @@
 	};
 
 	function setupMap(el) {
-		// --- Basemaps -------------------------------------------------------
-		// USGS National Map: imagery with topographic labels baked in (named
-		// peaks, creeks, springs, trail camps) — the default "hybrid" view.
-		var usgsImageryTopo = L.tileLayer(
-			'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}',
-			{ maxNativeZoom: 16, maxZoom: 19, attribution: 'USGS The National Map' });
-		var usgsTopo = L.tileLayer(
-			'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',
-			{ maxNativeZoom: 16, maxZoom: 19, attribution: 'USGS The National Map' });
-
-		// Plain satellite (Esri imagery + place/road labels) as an alternative.
-		var esriSat = L.tileLayer(
-			'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-			{ maxZoom: 19, attribution: 'Imagery &copy; Esri' });
-		var esriPlaces = L.tileLayer(
-			'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-			{ maxZoom: 19 });
-		var satPlain = L.layerGroup([esriSat, esriPlaces]);
-
-		var map = L.map(el, { layers: [usgsImageryTopo] });
-
-		var baseLayers = {
-			'Satellite + Topo labels': usgsImageryTopo,
-			'Satellite': satPlain,
-			'Topographic': usgsTopo
-		};
+		var base = basemaps(), baseLayers = base.choices;
+		var map = L.map(el, { layers: [base.initial] });
 		var overlays = {};
 
 		// --- GPX track (disjoint segments left disconnected) ----------------
@@ -100,12 +76,14 @@
   }).catch(function (error) { delete jsonCache[url]; throw error; });
   return jsonCache[url];
  }
- // Shared basemaps for the itinerary and observation maps. Satellite with named
- // peaks, creeks and camps (USGS) is the default; plain satellite, topo and street are alternatives.
+ // Shared basemaps for every trail map. Satellite with named peaks, creeks and
+ // trails is the default; plain satellite, topo and street are alternatives.
+ // USGS retired its ready-made version of the default (USGSImageryTopo) in
+ // November 2026, so its imagery and topo layers are blended in trail-log.css.
  function basemaps() {
-  var usgs = function (name) {
+  var usgs = function (name, className) {
    return L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/' + name + '/MapServer/tile/{z}/{y}/{x}',
-    { maxNativeZoom: 16, maxZoom: 19, attribution: 'USGS The National Map' });
+    { maxNativeZoom: 16, maxZoom: 19, className: className || '', attribution: 'USGS The National Map' });
   };
   var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
    { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
@@ -113,7 +91,7 @@
   var street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   });
-  var hybrid = usgs('USGSImageryTopo');
+  var hybrid = L.layerGroup([usgs('USGSImageryOnly', 'trail-hybrid-imagery'), usgs('USGSTopo', 'trail-hybrid-topo')]);
   return { initial: hybrid, choices: {
    'Satellite + trail names': hybrid,
    'Satellite + place names': L.layerGroup([esriSat, esriPlaces]),
