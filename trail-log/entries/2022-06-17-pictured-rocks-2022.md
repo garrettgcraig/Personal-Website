@@ -2,6 +2,7 @@
 title: Pictured Rocks — June 2022
 date: 2022-06-17
 location: Pictured Rocks National Lakeshore, MI
+region: Northwoods
 summary: Four days along Pictured Rocks, June 17–20, about 43 miles.
 cover: trail-log/photos/pictured-rocks-2022/cover.jpg
 gear: [osprey-atmos-ag-65, rei-dome-2, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, salomon-quest-4-gtx, gaia-gps, sawyer-squeeze, patagonia-down-jacket]

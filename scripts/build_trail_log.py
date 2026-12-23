@@ -18,6 +18,8 @@ INPUTS:
 OUTPUTS:
     trail-<slug>.html        (one per entry, at repo root)
     data/trail-log.json      (manifest, sorted newest date first)
+    data/trail-routes.json   (simplified routes for the map on trail-log.html)
+    trail-log.html           (only the cards, filters and latest-trip link)
 
 CUSTOM DIRECTIVE SYNTAX (see trail-log/entries/_template.md for examples):
     Block-level (each on its own line, blank line before & after):
@@ -44,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_meta import ORIGIN, DEFAULT_IMAGE, seo_block  # noqa: E402
 import site_chrome  # noqa: E402
 import gear  # noqa: E402
+import trail_nav  # noqa: E402
 from datetime import date, datetime
 
 try:
@@ -65,6 +68,8 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 ENTRIES_DIR = os.path.join(REPO_ROOT, "trail-log", "entries")
 DATA_DIR = os.path.join(REPO_ROOT, "data")
 MANIFEST_PATH = os.path.join(DATA_DIR, "trail-log.json")
+ROUTES_PATH = os.path.join(DATA_DIR, "trail-routes.json")
+INDEX_PATH = os.path.join(REPO_ROOT, "trail-log.html")
 
 
 # --------------------------------------------------------------------------
@@ -100,7 +105,7 @@ SCRIPT_BLOCK = '''\t\t\t<script src="assets/js/jquery.min.js"></script>
 \t\t\t<script src="assets/js/util.js"></script>'''
 
 # Bump to cache-bust the locally-served assets we edit (trail-map.js / trail-log.css).
-ASSET_VERSION = "18"
+ASSET_VERSION = "19"
 
 # Leaflet head <link>s — only emitted when the entry has a map.
 # Includes Leaflet core + markercluster (used to spiderfy overlapping iNat pins).
@@ -303,9 +308,11 @@ def preprocess_directives(body):
 # --------------------------------------------------------------------------
 
 def build_page(meta, body_html, has_map, markdown_url="", page_name="",
-               meta_line=None, extra_head=None, back=("trail-log.html", "Back to Trail Log")):
+               meta_line=None, extra_head=None, back=("trail-log.html", "Back to Trail Log"),
+               trip_bar="", trip_links=""):
     """Assemble the full HTML document string for an entry (or a gear page,
-    which passes its own meta_line, JSON-LD and back link)."""
+    which passes its own meta_line, JSON-LD and back link). Trip pages pass
+    trip_bar and trip_links, which take the place of the back link."""
     title = html_escape(meta["title"])
     if meta_line is None:
         meta_line = "%s &middot; %s" % (
@@ -372,9 +379,10 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name="",
         + '\t\t\t\t\t<article class="trail-entry">\n'
         + body_html
         + "\n\t\t\t\t\t</article>\n"
-        + '\t\t\t\t\t<ul class="actions" style="margin-top:3rem;">\n'
-        + '\t\t\t\t\t\t<li><a href="%s" class="button">&larr; %s</a></li>\n' % back
-        + "\t\t\t\t\t</ul>\n"
+        + (trip_links or (
+            '\t\t\t\t\t<ul class="actions" style="margin-top:3rem;">\n'
+            '\t\t\t\t\t\t<li><a href="%s" class="button">&larr; %s</a></li>\n'
+            "\t\t\t\t\t</ul>\n" % back))
         + "\t\t\t\t</div>\n"
         + "\t\t\t</section>\n\n"
         + FOOTER
@@ -391,6 +399,11 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name="",
     page = site_chrome.replace_or_insert(
         page, site_chrome.NAV_START, site_chrome.NAV_END, site_chrome.nav_html("trail-log.html"),
         r'(<body[^>]*>\n)')
+    # After site.css, whose link and button colors it overrides.
+    page = page.replace(site_chrome.CSS_END, site_chrome.CSS_END + '\n\t\t<link rel="stylesheet" href="assets/css/trail-nav.css?v=%s" />' % ASSET_VERSION, 1)
+    if trip_bar:
+        page = page.replace(site_chrome.NAV_END + "\n", site_chrome.NAV_END + "\n" + trip_bar, 1)
+        page = page.replace('\t\t\t<script src="assets/js/main.js">', '\t\t\t<script src="assets/js/trip-bar.js?v=%s"></script>\n\t\t\t<script src="assets/js/main.js">' % ASSET_VERSION, 1)
     return page
 
 
@@ -435,9 +448,10 @@ def build_gear_pages(catalog, gear_entries):
         '<li><a href="day-hikes.html">Day hikes</a></li>'
         '<li><a href="gear.html" aria-current="page">Gear</a></li></ul>\n'
     )
-    body = tabs + gear.gear_index_body(catalog, trips)
+    body = gear.gear_index_body(catalog, trips)
     if gear.needs_disclosure(body):
         body = gear.DISCLOSURE_LINE + "\n" + body
+    body = tabs + body
     index_meta = {"title": "Gear", "summary": GEAR_SUMMARY, "date": date.today()}
     write_page("gear.html", build_page(
         index_meta, body, False, page_name="gear.html",
@@ -480,6 +494,8 @@ def build():
 
     entries = []
     gear_entries = []
+    pages = {}
+    lines_by_slug = {}
     files = sorted(
         f
         for f in os.listdir(ENTRIES_DIR)
@@ -511,20 +527,21 @@ def build():
         slug = slugify(fname)
         carried = gear.entry_gear(meta, catalog, fname)
         gear_entries.append((meta, slug, carried))
+        lines_by_slug[slug] = trail_nav.read_lines(body, REPO_ROOT)
+        days, miles = trail_nav.trip_stats(meta, body, lines_by_slug[slug])
         body = gear.inline_sub(body, catalog, fname)
         body, has_map = preprocess_directives(body)
 
         md.reset()
         body_html = gear.mark_affiliate_links(md.convert(body)) + gear.pack_list(carried)
+        body_html, day_list = trail_nav.add_day_ids(body_html)
         if gear.needs_disclosure(body_html):
             body_html = gear.DISCLOSURE_LINE + "\n" + body_html
 
         out_name = "trail-%s.html" % slug
-        page = build_page(meta, body_html, has_map, "trail-%s.md" % slug, out_name)
-        out_path = os.path.join(REPO_ROOT, out_name)
-        with open(out_path, "w", encoding="utf-8") as out:
-            out.write(page)
-
+        # Written after the sort below, once each trip's neighbors are known.
+        pages[slug] = (meta, body_html, has_map, "trail-%s.md" % slug, out_name,
+                       trail_nav.day_bar(day_list, bool(carried)))
         entries.append(
             {
                 "slug": slug,
@@ -535,12 +552,23 @@ def build():
                 "cover": meta.get("cover", ""),
                 "tags": meta.get("tags", []) or [],
                 "url": out_name,
+                "region": meta.get("region", ""),
+                "days": days,
+                "miles": miles,
             }
         )
-        print("  built %-45s -> %s" % (fname, out_name))
 
     # Sort newest date first.
     entries.sort(key=lambda e: e["date"], reverse=True)
+
+    for i, entry in enumerate(entries):
+        *page_args, trip_bar = pages[entry["slug"]]
+        links = trail_nav.trip_links(
+            entries[i - 1] if i else None,
+            entries[i + 1] if i + 1 < len(entries) else None)
+        with open(os.path.join(REPO_ROOT, entry["url"]), "w", encoding="utf-8") as out:
+            out.write(build_page(*page_args, trip_bar=trip_bar, trip_links=links))
+        print("  built %-45s -> %s" % (entry["slug"], entry["url"]))
 
     build_gear_pages(catalog, gear_entries)
 
@@ -548,6 +576,12 @@ def build():
     with open(MANIFEST_PATH, "w", encoding="utf-8") as fh:
         json.dump({"entries": entries}, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
+    with open(ROUTES_PATH, "w", encoding="utf-8") as fh:
+        fh.write(trail_nav.route_data(entries, lines_by_slug))
+    with open(INDEX_PATH, encoding="utf-8") as fh:
+        index = fh.read()
+    with open(INDEX_PATH, "w", encoding="utf-8") as fh:
+        fh.write(trail_nav.fill_index(index, entries))
 
     print(
         "\nTrail Log build complete: %d entr%s -> %s"
