@@ -2,6 +2,7 @@
 title: San Raf — Nira to Mission Pine Spring
 date: 2026-05-24
 location: San Rafael Wilderness, Santa Barbara County, CA
+region: Central Coast
 summary: Three days up the Manzana and into the high country to Mission Pine Spring.
 cover: trail-log/photos/nira-mission-pine/cover.jpg
 gear: [osprey-atmos-ag-65, zpacks-plex-solo, thermarest-parsec-20, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, sawyer-squeeze, patagonia-down-jacket]

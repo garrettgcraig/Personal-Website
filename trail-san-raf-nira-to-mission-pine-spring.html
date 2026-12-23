@@ -17,11 +17,12 @@
 		<!-- /SEO -->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/darkmode.css" />
-		<link rel="stylesheet" href="assets/css/trail-log.css?v=18" />
+		<link rel="stylesheet" href="assets/css/trail-log.css?v=19" />
 		<!-- BRAND-CSS -->
 		<link rel="stylesheet" href="assets/css/brand.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
 		<!-- /BRAND-CSS -->
+		<link rel="stylesheet" href="assets/css/trail-nav.css?v=19" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -38,6 +39,10 @@
 			<ul><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="trail-log.html" aria-current="page">Trail Log</a></li><li><a href="photography.html">Photography</a></li></ul>
 		</nav>
 		<!-- /NAV -->
+		<nav class="trail-bar trip-bar" aria-label="This trip">
+			<a class="trip-bar-back" href="trail-log.html">&larr; All trips</a>
+			<ul class="trail-pills"><li><a href="#day-1" title="Day 1: Nira to Manzana Narrows">Day 1</a></li><li><a href="#day-2" title="Day 2: Up to Mission Pine Spring">Day 2</a></li><li><a href="#day-3" title="Day 3: Return to Nira">Day 3</a></li><li><a href="#gear">Gear</a></li></ul>
+		</nav>
 
 		<!-- Dark mode toggle -->
 		<button id="dark-mode-toggle" aria-label="Switch to dark mode">
@@ -59,7 +64,7 @@
 the high country and the pine forest around Mission Pine Spring before dropping
 back down to the trailhead. Three days, a lot of solitude, and more wildflowers
 and pollinators than I could keep up with.</p>
-<h2>Day 1: Nira to Manzana Narrows</h2>
+<h2 id="day-1">Day 1: Nira to Manzana Narrows</h2>
 <p>An afternoon start from Nira, working up-canyon to the Narrows. I was genuinely
 surprised by how empty it was — by nightfall it was just me and one other solo
 backpacker the whole place to ourselves. I scavenged a little driftwood from the
@@ -72,7 +77,7 @@ the canyon went dark.</p>
 
 <div class="trail-map" data-gpx="trail-log/gpx/nira-mission-pine-day1.gpx" data-inat="data/inat-nira-day1.json"></div>
 
-<h2>Day 2: Up to Mission Pine Spring</h2>
+<h2 id="day-2">Day 2: Up to Mission Pine Spring</h2>
 <p>The big day. At the first creek crossing I met a guy who generously talked me
 through the Big Cone Spruce trail: bushwhacky through the first stretch, then
 steep above Big Cone Spruce Camp, with reliable water at McKinley Spring and
@@ -95,7 +100,7 @@ Santa Cruz and Santa Rosa Islands floating out past the Santa Ynez Range.</p>
 
 <div class="trail-map" data-gpx="trail-log/gpx/nira-mission-pine-day2.gpx" data-inat="data/inat-nira-day2.json"></div>
 
-<h2>Day 3: Return to Nira</h2>
+<h2 id="day-3">Day 3: Return to Nira</h2>
 <p>Almost all downhill — the one exception being the early-morning climb back up
 from Mission Pine Spring to San Rafael Peak to start the day. From there it was
 a long descent, dropping down through a thick deck of clouds parked between
@@ -109,9 +114,7 @@ about 5,000 and 4,000 feet, then out the canyon and back to Nira.</p>
 </section>
 
 					</article>
-					<ul class="actions" style="margin-top:3rem;">
-						<li><a href="trail-log.html" class="button">&larr; Back to Trail Log</a></li>
-					</ul>
+					<nav class="trip-links" aria-label="More trips"><a class="trip-link trip-link-newer" href="trail-big-seki-loop.html"><img src="trail-log/photos/big-seki-loop/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Newer trip</span><strong class="trip-card-title">Big SEKI Loop</strong><span class="trip-card-meta">July 2026</span></span></a><a class="trip-link trip-link-older" href="trail-sespe-2025.html"><img src="trail-log/photos/sespe-2025/bighorn-sheep.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Older trip</span><strong class="trip-card-title">Sespe Wilderness</strong><span class="trip-card-meta">November 2025</span></span></a></nav>
 				</div>
 			</section>
 
@@ -138,7 +141,8 @@ about 5,000 and 4,000 feet, then out the canyon and back to Nira.</p>
 			<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 			<script src="https://cdn.jsdelivr.net/npm/leaflet-gpx@1.7.0/gpx.min.js"></script>
 			<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-			<script src="assets/js/trail-map.js?v=18"></script>
+			<script src="assets/js/trail-map.js?v=19"></script>
+			<script src="assets/js/trip-bar.js?v=19"></script>
 			<script src="assets/js/main.js"></script>
 
 	</body>

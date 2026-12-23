@@ -1,0 +1,398 @@
+/* Trail Log navigation: the trips page (hero, filters, cards, map), the day
+   bar and next/previous links on trip pages, and the section switcher.
+   Loaded after site.css; button rules there use !important, so the ones here
+   that restyle a button must too. */
+
+/* ── Section switcher: Trips / Day hikes / Gear ── */
+.dh-tabs {
+	width: fit-content;
+	max-width: 100%;
+	gap: 0.2rem;
+	margin: 0 auto 1.75rem;
+	padding: 0.25rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	background: var(--color-surface);
+	font-family: var(--font-ui);
+}
+
+.dh-tabs li { padding: 0; }
+
+.dh-tabs a,
+body.dark-mode .dh-tabs a,
+.trail-entry .dh-tabs a,
+body.dark-mode .trail-entry .dh-tabs a {
+	padding: 0.4rem 1.1rem;
+	border: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+	color: var(--color-muted) !important;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.dh-tabs a:hover,
+body.dark-mode .dh-tabs a:hover,
+.trail-entry .dh-tabs a:hover { color: var(--color-text) !important; }
+
+.dh-tabs a[aria-current="page"],
+body.dark-mode .dh-tabs a[aria-current="page"],
+.trail-entry .dh-tabs a[aria-current="page"],
+body.dark-mode .trail-entry .dh-tabs a[aria-current="page"] {
+	background: var(--color-text);
+	color: var(--color-bg) !important;
+}
+
+/* ── Sticky bar and its pills (region filters, days) ── */
+.trail-bar {
+	position: sticky;
+	top: var(--nav-height, 0);
+	z-index: 1100; /* over the map's controls */
+	padding: 0.6rem clamp(10px, 4vw, 40px);
+	background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	font-family: var(--font-ui);
+}
+
+.trail-pills {
+	position: relative;
+	display: flex;
+	flex: 1;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	list-style: none;
+	scrollbar-width: none;
+}
+
+.trail-pills::-webkit-scrollbar { display: none; }
+.trail-pills li { flex: none; padding: 0; }
+
+.trail-pills a,
+.trail-pills button,
+body.dark-mode .trail-pills a {
+	display: block;
+	height: auto;
+	min-width: 0;
+	padding: 0.45rem 1rem;
+	border-radius: var(--radius-pill);
+	box-shadow: none !important;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+	white-space: nowrap;
+	color: var(--color-text) !important;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.trail-pills button span { margin-left: 0.2rem; font-weight: 500; opacity: 0.65; }
+
+.trail-pills a:hover,
+.trail-pills button:hover { background: var(--color-surface) !important; box-shadow: none !important; color: var(--color-text) !important; }
+
+.trail-pills a[aria-current],
+.trail-pills button[aria-pressed="true"],
+body.dark-mode .trail-pills a[aria-current] {
+	background: var(--color-text) !important;
+	color: var(--color-bg) !important;
+}
+
+.trail-pills a:focus-visible,
+.trail-pills button:focus-visible { outline-offset: -3px; }
+
+/* ── Trips page: hero ── */
+.trail-index { display: block; }
+.trail-index [hidden] { display: none !important; }
+
+.trail-hero {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	height: clamp(19rem, 44vh, 30rem);
+	overflow: hidden;
+	background: var(--gc-ink);
+}
+
+.trail-hero > img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 30%;
+}
+
+.trail-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(18, 26, 33, 0.85), rgba(18, 26, 33, 0.4) 50%, rgba(18, 26, 33, 0) 80%);
+	pointer-events: none;
+}
+
+.trail-hero-text {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 0 clamp(16px, 4vw, 40px) clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.trail-hero-text h1,
+body.dark-mode .trail-hero-text h1 {
+	margin: 0;
+	font-size: clamp(2.75rem, 7vw, 5rem);
+	line-height: 1;
+	color: #fff !important;
+}
+
+.trail-hero-text p,
+body.dark-mode .trail-hero-text p {
+	margin: 0.6rem 0 0;
+	font-style: normal;
+	font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+	line-height: 1.45;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.trail-hero-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	margin-top: 1.25rem;
+	font-family: var(--font-ui);
+}
+
+.trail-hero .dh-tabs {
+	margin: 0;
+	border-color: rgba(255, 255, 255, 0.25);
+	background: rgba(18, 26, 33, 0.55);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.trail-hero .dh-tabs a,
+body.dark-mode .trail-hero .dh-tabs a { color: #fff !important; }
+.trail-hero .dh-tabs a:hover { background: rgba(255, 255, 255, 0.16); color: #fff !important; }
+.trail-hero .dh-tabs a[aria-current="page"],
+body.dark-mode .trail-hero .dh-tabs a[aria-current="page"] { background: #fff; color: var(--gc-ink) !important; }
+
+.trail-hero a.trail-hero-latest,
+body.dark-mode .trail-hero a.trail-hero-latest {
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	color: #fff;
+}
+.trail-hero a.trail-hero-latest:hover { text-decoration: underline; }
+.trail-hero-latest span { margin-right: 0.4rem; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+
+/* ── Trips page: cards beside the map ── */
+.trail-browse {
+	padding: 0.4rem clamp(10px, 4vw, 40px) 4rem;
+}
+
+.trail-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.trip-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trip-card { padding: 0; }
+
+.trip-card > a,
+.trip-link {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	aspect-ratio: 3 / 2;
+	max-height: 340px;
+	width: 100%;
+	border-radius: var(--radius-md);
+	background: var(--gc-ink);
+	text-decoration: none;
+}
+
+.trip-card img,
+.trip-link img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 35%;
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.trip-card-text {
+	position: relative;
+	width: 100%;
+	padding: 3.5rem 1rem 0.9rem;
+	background: linear-gradient(to top, rgba(18, 26, 33, 0.88), rgba(18, 26, 33, 0.58) 50%, rgba(18, 26, 33, 0));
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	text-align: left;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.trip-card-text > * { display: block; }
+
+.trip-card-title,
+body.dark-mode .trip-card-title {
+	margin: 0.1rem 0 0.2rem;
+	font-family: var(--font-display);
+	font-size: 1.3rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+	color: #fff;
+}
+
+.trip-card.is-active > a { box-shadow: 0 0 0 3px var(--color-highlight); }
+
+@media (hover: hover) {
+	.trip-card > a:hover img,
+	.trip-link:hover img { transform: scale(1.04); }
+}
+
+.trail-map-toggle,
+.trail-map-toggle:hover {
+	position: fixed;
+	bottom: 1.5rem;
+	left: 50%;
+	z-index: 1200;
+	height: 3rem;
+	padding: 0 1.75rem;
+	transform: translateX(-50%);
+	background: var(--color-text) !important;
+	box-shadow: 0 4px 18px rgba(18, 26, 33, 0.35) !important;
+	color: var(--color-bg) !important;
+	font-size: 1rem;
+	line-height: 3rem;
+}
+
+#trail-overview-map { width: 100%; height: 100%; background: var(--color-surface); }
+
+@media (min-width: 1000px) {
+	.trail-map-toggle { display: none; }
+	.trail-browse.has-map {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+		gap: 1rem;
+		align-items: start;
+	}
+	.trail-overview {
+		position: sticky;
+		top: calc(var(--nav-height, 0px) + var(--bar-height, 0px) + 0.4rem);
+		height: calc(100vh - var(--nav-height, 0px) - var(--bar-height, 0px) - 1.4rem);
+		overflow: hidden;
+		border-radius: var(--radius-md);
+	}
+}
+
+@media (max-width: 999px) {
+	.trail-overview { display: none; }
+	.trail-browse.is-map .trail-overview {
+		display: block;
+		height: calc(100vh - var(--nav-height, 0px) - var(--bar-height, 0px));
+		height: calc(100dvh - var(--nav-height, 0px) - var(--bar-height, 0px));
+	}
+	.trail-browse.is-map { padding: 0; }
+	.trail-browse.is-map > :first-child { display: none; }
+}
+
+/* ── Map pins and popups ── */
+.trip-pin {
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: var(--gc-ink) center / cover;
+	box-shadow: 0 2px 8px rgba(18, 26, 33, 0.45);
+	transition: border-color 0.2s;
+}
+
+.trip-pin.is-active { border-color: var(--gc-ochre); z-index: 10000 !important; }
+
+.trip-pin b {
+	position: absolute;
+	top: -8px;
+	right: -10px;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 5px;
+	border-radius: 11px;
+	background: var(--gc-ink);
+	color: #fff !important;
+	font: 600 12px/22px var(--font-ui);
+	text-align: center;
+}
+
+.trail-overview .leaflet-popup-content-wrapper,
+.trail-overview .leaflet-popup-tip { background: var(--color-raised); color: var(--color-text); }
+.trail-overview .leaflet-popup-content { margin: 0.75rem 1rem; font-size: 0.9rem; line-height: 1.4; }
+.trail-overview .leaflet-popup-content a { display: block; padding: 0.35rem 0; color: var(--color-link); text-decoration: none; }
+.trail-overview .leaflet-popup-content a strong { display: block; font-size: 1rem; color: var(--color-text); }
+
+/* ── Trip pages: day bar ── */
+.trip-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.trip-bar-back,
+body.dark-mode .trip-bar-back {
+	flex: none;
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--color-link);
+}
+
+.trail-entry h2[id^="day-"],
+.gear-carried { scroll-margin-top: calc(var(--nav-height, 0px) + var(--bar-height, 3.5rem)); }
+
+/* ── Trip pages: newer and older trips ── */
+.trip-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 0.75rem;
+	max-width: 50rem;
+	margin: 3.5rem auto 0;
+}
+
+.trip-link { aspect-ratio: auto; height: 13rem; }
+.trip-link-older .trip-card-text { text-align: right; }
+
+/* Two sticky bars take too much of a phone screen, so only the lower one sticks. */
+@media (max-width: 760px) {
+	.trail-log-page .site-nav { position: static; }
+	.trail-pills a, .trail-pills button, body.dark-mode .trail-pills a { padding: 0.45rem 0.8rem; }
+	.trail-hero-links { align-items: flex-start; flex-direction: column; }
+	.dh-tabs a, body.dark-mode .dh-tabs a, .trail-entry .dh-tabs a, body.dark-mode .trail-entry .dh-tabs a { padding: 0.4rem 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trip-card img, .trip-link img { transition: none; }
+	.trip-card > a:hover img, .trip-link:hover img { transform: none; }
+	::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

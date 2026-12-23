@@ -4,7 +4,8 @@
 title: Your Trail Title Here
 date: 2025-08-15            # YYYY-MM-DD. Used for sorting (newest first) and shown formatted.
 location: Trail Name, State # e.g. "John Muir Trail, CA"
-summary: One-sentence teaser shown on the Trail Log index card.
+region: Sierra Nevada        # Filter on the Trail Log page. Reuse one: Sierra Nevada, Central Coast, Northwoods, Rockies, Smokies.
+summary: One-sentence teaser for search results and the home page. "about N miles" here sets the mileage on the card.
 cover: trail-log/photos/your-slug/cover.jpg   # card cover image (repo-root-relative)
 tags: [backpacking, sierra]                    # list of short tags
 ---

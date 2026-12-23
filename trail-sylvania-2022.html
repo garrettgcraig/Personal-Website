@@ -17,11 +17,12 @@
 		<!-- /SEO -->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/darkmode.css" />
-		<link rel="stylesheet" href="assets/css/trail-log.css?v=18" />
+		<link rel="stylesheet" href="assets/css/trail-log.css?v=19" />
 		<!-- BRAND-CSS -->
 		<link rel="stylesheet" href="assets/css/brand.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
 		<!-- /BRAND-CSS -->
+		<link rel="stylesheet" href="assets/css/trail-nav.css?v=19" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
@@ -38,6 +39,10 @@
 			<ul><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="trail-log.html" aria-current="page">Trail Log</a></li><li><a href="photography.html">Photography</a></li></ul>
 		</nav>
 		<!-- /NAV -->
+		<nav class="trail-bar trip-bar" aria-label="This trip">
+			<a class="trip-bar-back" href="trail-log.html">&larr; All trips</a>
+			<ul class="trail-pills"><li><a href="#day-1" title="Day 1 · June 26">Day 1</a></li><li><a href="#day-2" title="Day 2 · June 27">Day 2</a></li><li><a href="#day-3" title="Day 3 · June 28">Day 3</a></li><li><a href="#day-4" title="Day 4 · June 29">Day 4</a></li><li><a href="#day-5" title="Day 5 · June 30">Day 5</a></li><li><a href="#day-6" title="Day 6 · July 1">Day 6</a></li><li><a href="#day-7" title="Day 7 · July 2">Day 7</a></li><li><a href="#gear">Gear</a></li></ul>
+		</nav>
 
 		<!-- Dark mode toggle -->
 		<button id="dark-mode-toggle" aria-label="Switch to dark mode">
@@ -56,7 +61,7 @@
 					<article class="trail-entry">
 <p class="gear-disclosure">Some gear links on this page are affiliate links. If you buy through one, I may earn a commission at no extra cost to you. <a href="disclosure.html">How this works</a>.</p>
 <!-- Intro: a few sentences about the trip. -->
-<h2>Day 1 · June 26</h2>
+<h2 id="day-1">Day 1 · June 26</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 5.5 miles.</p>
@@ -64,7 +69,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/sylvania-2022-day1.gpx"></div>
 
-<h2>Day 2 · June 27</h2>
+<h2 id="day-2">Day 2 · June 27</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 3 miles.</p>
@@ -72,7 +77,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/sylvania-2022-day2.gpx"></div>
 
-<h2>Day 3 · June 28</h2>
+<h2 id="day-3">Day 3 · June 28</h2>
 <!-- Day notes go here. -->
 
 <figure class="trail-photo"><img src="trail-log/photos/sylvania-2022/52391990164.jpg" alt="Evening paddle on the lake." loading="lazy" /><figcaption>Evening paddle on the lake.</figcaption></figure>
@@ -82,10 +87,10 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/sylvania-2022-day3.gpx"></div>
 
-<h2>Day 4 · June 29</h2>
+<h2 id="day-4">Day 4 · June 29</h2>
 <!-- No GPS track this day. Day notes go here. -->
 
-<h2>Day 5 · June 30</h2>
+<h2 id="day-5">Day 5 · June 30</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 9 miles.</p>
@@ -93,7 +98,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/sylvania-2022-day5.gpx"></div>
 
-<h2>Day 6 · July 1</h2>
+<h2 id="day-6">Day 6 · July 1</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 11 miles.</p>
@@ -101,7 +106,7 @@
 
 <div class="trail-map" data-gpx="trail-log/gpx/sylvania-2022-day6.gpx"></div>
 
-<h2>Day 7 · July 2</h2>
+<h2 id="day-7">Day 7 · July 2</h2>
 <!-- Day notes go here. -->
 
 <p><strong>Approx. distance:</strong> about 1.5 miles.</p>
@@ -116,9 +121,7 @@
 </section>
 
 					</article>
-					<ul class="actions" style="margin-top:3rem;">
-						<li><a href="trail-log.html" class="button">&larr; Back to Trail Log</a></li>
-					</ul>
+					<nav class="trip-links" aria-label="More trips"><a class="trip-link trip-link-newer" href="trail-colorado-trail-2022.html"><img src="trail-log/photos/colorado-trail-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Newer trip</span><strong class="trip-card-title">Colorado Trail</strong><span class="trip-card-meta">July 2022</span></span></a><a class="trip-link trip-link-older" href="trail-pictured-rocks-2022.html"><img src="trail-log/photos/pictured-rocks-2022/cover.jpg" alt="" loading="lazy" /><span class="trip-card-text"><span class="trip-card-date">Older trip</span><strong class="trip-card-title">Pictured Rocks</strong><span class="trip-card-meta">June 2022</span></span></a></nav>
 				</div>
 			</section>
 
@@ -145,7 +148,8 @@
 			<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 			<script src="https://cdn.jsdelivr.net/npm/leaflet-gpx@1.7.0/gpx.min.js"></script>
 			<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-			<script src="assets/js/trail-map.js?v=18"></script>
+			<script src="assets/js/trail-map.js?v=19"></script>
+			<script src="assets/js/trip-bar.js?v=19"></script>
 			<script src="assets/js/main.js"></script>
 
 	</body>
