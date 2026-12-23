@@ -208,6 +208,7 @@
 				Array.prototype.forEach.call(previous, function (old) { old.remove(); });
 			}, 1500);
 		};
+		slide.fetchPriority = 'high';
 		slide.src = photo.large;
 	}
 
@@ -248,8 +249,8 @@
 
 		shown = interleave(photos.filter(function (photo) { return matches(photo, name); }));
 		status.textContent = shown.length + ' photos';
+		startHero(); // first, so its photo isn't queued behind the mosaic
 		render();
-		startHero();
 	}
 
 	function filterFromAddress() {
