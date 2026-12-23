@@ -86,6 +86,8 @@
   more_photos:
     - src: https://live.staticflickr.com/65535/52360784798_2bd0a74223_b.jpg
       caption: By a misty lake on the Colorado Trail, August 2022.
+    - src: trail-log/photos/gear/camp-chair-windburner-quarter-dome.jpg
+      caption: "In use at a campground, September 2022."
   verdict: >-
     My tent for about ten years and a lot of trips, from the Smokies in 2020 through the
     Colorado Trail. It was very serviceable, but it isn't light, and the seam waterproofing
@@ -192,6 +194,12 @@
   category: cook
   acquired: 2015
   page: true
+  photo: trail-log/photos/gear/msr-windburner-camp.jpg
+  photo_caption: >-
+    My WindBurner at camp, September 2022.
+  more_photos:
+    - src: trail-log/photos/gear/camp-chair-windburner-quarter-dome.jpg
+      caption: "Camp morning, September 2022, with the WindBurner in red."
   verdict: >-
     My stove since Christmas 2015, on every trip in this log. It boils fast and stretches
     a fuel canister further than I expected. It's a water boiler, though, and I've
@@ -220,6 +228,12 @@
   category: footwear
   status: retired
   page: true
+  photo: trail-log/photos/gear/salomon-quest-4-gtx-worn.jpg
+  photo_caption: >-
+    Split at the sides, August 2022.
+  more_photos:
+    - src: trail-log/photos/gear/salomon-quest-4-gtx-soles.jpg
+      caption: "The soles, August 2022."
   verdict: >-
     I swore by these boots' comfort and wore them on every trip through 2022. Each pair
     I bought lasted fewer miles than the last before the seams split.
@@ -495,6 +509,9 @@
   name: down jacket
   brand: Patagonia
   category: clothing
+  photo: trail-log/photos/gear/patagonia-down-jacket.jpg
+  photo_caption: >-
+    By the lake, October 2022.
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Patagonia+down+jacket"}
     - {retailer: Patagonia, url: "https://www.patagonia.com/"}
