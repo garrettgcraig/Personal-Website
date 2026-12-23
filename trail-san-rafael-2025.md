@@ -9,6 +9,15 @@
 
 <!-- Day notes go here. -->
 
+![Pale swallowtail on blue dicks](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/pale-swallowtail.jpg)
+
+![Silver rock-lettuce](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/rock-lettuce.jpg)
+![A Nemognatha blister beetle](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/blister-beetle.jpg)
+![Pacific velvet ant](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/velvet-ant.jpg)
+
+![California dogface](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/california-dogface.jpg)
+![Mountain lion track](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/mountain-lion-track.jpg)
+
 **Approx. distance:** about 14 miles.
 
 <!-- Camp: -->
@@ -19,6 +28,9 @@
 
 <!-- Day notes go here. -->
 
+![California quail](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/california-quail.jpg)
+![Sara orangetip](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/sara-orangetip.jpg)
+
 **Approx. distance:** about 22 miles.
 
 <!-- Camp: -->
@@ -28,6 +40,9 @@
 ## Day 3 · March 28
 
 <!-- Day notes go here. -->
+
+![Hummingbird sage](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/hummingbird-sage.jpg)
+![California golden violets](https://garrettgcraig.com/trail-log/photos/san-rafael-2025/golden-violet.jpg)
 
 **Approx. distance:** about 7.5 miles.
 

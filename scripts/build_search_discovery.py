@@ -23,6 +23,16 @@ def page_url(path):
     return ORIGIN + '/' + relative[:-5]
 
 
+def absolute_url(src):
+    return src if src.startswith('https://') else ORIGIN + '/' + src
+
+
+def photo_row_markdown(match):
+    """[[photos:src|caption|WxH||...]] -> one Markdown image per line."""
+    items = [item.split('|') for item in match[1].split('||')]
+    return '\n'.join('![%s](%s)' % (item[1].strip(), absolute_url(item[0].strip())) for item in items)
+
+
 def build_outputs():
     pages = []
     for path in sorted(ROOT.rglob('*.html')):
@@ -48,7 +58,8 @@ def build_outputs():
         body = source.read_text().split('---', 2)[2].strip()
         # Interactive maps belong to the HTML journal; keep the narrative readable here.
         body = re.sub(r'^\[\[(?:map|daymap|observations):.*?\]\]\s*$', '', body, flags=re.M)
-        body = re.sub(r'\[\[photo:([^|\]]+)(?:\|([^\]]+))?\]\]', lambda m: '![' + (m[2] or '') + '](' + ORIGIN + '/' + m[1].strip() + ')', body)
+        body = re.sub(r'\[\[photo:([^|\]]+)(?:\|([^\]]+))?\]\]', lambda m: '![' + (m[2] or '') + '](' + absolute_url(m[1].strip()) + ')', body)
+        body = re.sub(r'\[\[photos:([^\]]+)\]\]', photo_row_markdown, body)
         body = re.sub(r'\[\[gallery:([^\]]+)\]\]', lambda m: '\n'.join('![](' + ORIGIN + '/' + p.strip() + ')' for p in m[1].split('|')), body)
         body = re.sub(r'\[\[gear:[a-z0-9-]+\|([^\]]+)\]\]', lambda m: m[1], body)
         body = re.sub(r'\[\[inat:(\d+)\|([^\]]+)\]\]', lambda m: '[' + m[2] + '](https://www.inaturalist.org/observations/' + m[1] + ')', body)

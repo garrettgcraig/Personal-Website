@@ -9,6 +9,8 @@
 
 <!-- Day notes go here. -->
 
+![Mushroom in the grass](https://garrettgcraig.com/trail-log/photos/sespe-2025/mushroom.jpg)
+
 **Approx. distance:** about 7.5 miles.
 
 <!-- Camp: -->
@@ -19,6 +21,10 @@
 
 <!-- Day notes go here. -->
 
+![Big berry manzanita](https://garrettgcraig.com/trail-log/photos/sespe-2025/manzanita.jpg)
+![Rock wren](https://garrettgcraig.com/trail-log/photos/sespe-2025/rock-wren.jpg)
+![Sagebrush goldspeck lichen](https://garrettgcraig.com/trail-log/photos/sespe-2025/goldspeck-lichen.jpg)
+
 **Approx. distance:** about 10 miles.
 
 <!-- Camp: -->
@@ -28,6 +34,13 @@
 ## Day 3 · November 28
 
 <!-- Day notes go here. -->
+
+![Bighorn sheep](https://garrettgcraig.com/trail-log/photos/sespe-2025/bighorn-sheep.jpg)
+
+![Red-tailed hawk](https://garrettgcraig.com/trail-log/photos/sespe-2025/red-tailed-hawk.jpg)
+![Painted lady](https://garrettgcraig.com/trail-log/photos/sespe-2025/painted-lady.jpg)
+
+![Fremont cottonwood in fall color](https://garrettgcraig.com/trail-log/photos/sespe-2025/cottonwood.jpg)
 
 **Approx. distance:** about 1 miles.
 
