@@ -2,19 +2,19 @@
 title: John Muir Trail — August–September 2024
 date: 2024-08-23
 location: Yosemite Valley to Mount Whitney, CA
-summary: The full John Muir Trail in sixteen days, from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.
+summary: The full John Muir Trail in sixteen days, from Yosemite Valley to the summit of Mount Whitney and out to Whitney Portal, August 23–September 7, about 218 miles.
 cover: trail-log/photos/eastern-sierra-2024/cover.jpg
 gear: [osprey-atmos-ag-65, big-agnes-copper-spur-ul2, big-agnes-king-solomon, thermarest-neoair-xtherm, msr-windburner, zamberlan-996-vioz-gtx, gaia-gps, canon-eos-r6, canon-rf-28mm-f28, canon-rf-100mm-macro, peak-design-capture, bearvault, sawyer-squeeze, patagonia-down-jacket]
 region: Sierra Nevada
 tags: [backpacking, john-muir-trail, sierra-nevada, yosemite]
 ---
-The full John Muir Trail, southbound: sixteen days from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.
+The full John Muir Trail, southbound: sixteen days from Yosemite Valley to the summit of Mount Whitney, then out to Whitney Portal, August 23–September 7. It comes to about 218 miles: 208 along the mapped trail to the summit, plus the hike out I recorded on GPS.
 
 <!-- Intro: a few sentences about the trip. -->
 
 [[daymap:data/jmt-route.geojson|day:all]]
 
-The line above is the mapped trail. The daily maps below show the stretches I recorded on GPS during the first six days.
+The line above is the mapped trail. The daily maps below show the stretches I recorded on GPS, on the first six days and the last.
 
 ## Day 1 · August 23
 
@@ -248,4 +248,8 @@ The line above is the mapped trail. The daily maps below show the stretches I re
 
 <!-- Camp: -->
 
+**GPS track:** about 12 miles recorded, from below the summit before dawn, up Mount Whitney, and down to Whitney Portal.
+
 **Observed:** [[inat:240423829|Alpine Gold]], [[inat:269207501|Sierra Nevada Sky Pilot]].
+
+[[map:trail-log/gpx/eastern-sierra-2024-day16.gpx]]
