@@ -4,11 +4,11 @@
 
 [Read the journal with daily maps](https://garrettgcraig.com/trail-john-muir-trail-2024)
 
-The full John Muir Trail, southbound: sixteen days from Yosemite Valley to the summit of Mount Whitney, August 23–September 7.
+The full John Muir Trail, southbound: sixteen days from Yosemite Valley to the summit of Mount Whitney, then out to Whitney Portal, August 23–September 7. It comes to about 218 miles: 208 along the mapped trail to the summit, plus the hike out I recorded on GPS.
 
 <!-- Intro: a few sentences about the trip. -->
 
-The line above is the mapped trail. The daily maps below show the stretches I recorded on GPS during the first six days.
+The line above is the mapped trail. The daily maps below show the stretches I recorded on GPS, on the first six days and the last.
 
 ## Day 1 · August 23
 
@@ -239,5 +239,7 @@ The line above is the mapped trail. The daily maps below show the stretches I re
 ![First color over the Sierra from the summit.](https://live.staticflickr.com/65535/54670620904_b7b7b82778_b.jpg)
 
 <!-- Camp: -->
+
+**GPS track:** about 12 miles recorded, from below the summit before dawn, up Mount Whitney, and down to Whitney Portal.
 
 **Observed:** [Alpine Gold](https://www.inaturalist.org/observations/240423829), [Sierra Nevada Sky Pilot](https://www.inaturalist.org/observations/269207501).
