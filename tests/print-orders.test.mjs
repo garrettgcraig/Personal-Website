@@ -9,6 +9,7 @@ const wide = { ...photo, id: "2", height: 552 };
 const session = (over = {}) => ({
   id: "cs_live_" + "a".repeat(40), livemode: true, payment_status: "paid", amount_total: 12200, payment_intent: "pi_1",
   metadata: { photo_id: "1", size: "16x24", flickr_url: "https://flickr/1" },
+  customer_details: { name: "Jo Buyer", email: "jo@example.com" },
   collected_information: { shipping_details: { name: "Jo Buyer", address: { line1: "1 Main St", line2: null, city: "Goleta", state: "CA", postal_code: "93117", country: "US" } } },
   ...over,
 });
@@ -22,17 +23,20 @@ const product = { configuration: { fields: [
 // A pretend Stripe and WHCC. `lab` overrides single answers.
 function setup({ sessions = [session()], lab = {}, ...over } = {}) {
   const saved = new Map([["start", { at: 1 }]]);
-  const calls = [], emails = [];
+  const calls = [], emails = [], buyerEmails = [];
   const answers = {
     "GET product": () => product,
     "POST configured": () => ({ items: [{ configuredProductId: "cp1", status: "processing" }] }),
     "GET configured": () => ({ items: [{ configuredProductId: "cp1", status: "ready" }] }),
     "POST calculate": () => ({ validation: { isValidForSubmit: true }, totalPrice: { value: "40.70", code: "USD" } }),
     "POST submit": () => ({ id: "sub1", status: "submitting" }),
-    "GET submission": () => ({ id: "sub1", status: "placed" }),
+    "GET submission": () => ({ id: "sub1", status: "placed", orders: [{ confirmationId: "conf1" }] }),
+    "GET lab orders": () => ({ items: [{ id: "o1" }] }),
+    "GET lab order": () => ({ id: "o1", shipments: [] }),
     ...lab,
   };
   const name = (method, url) => url.includes("/catalog/") ? "GET product"
+    : url.includes("/fulfillment/orders?") ? "GET lab orders" : url.includes("/fulfillment/orders/") ? "GET lab order"
     : url.includes("configured-products") ? `${method} configured`
       : url.endsWith("/calculate") ? "POST calculate"
         : method === "POST" ? "POST submit" : "GET submission";
@@ -45,6 +49,7 @@ function setup({ sessions = [session()], lab = {}, ...over } = {}) {
       setJSON: async (k, v) => { saved.set(k, structuredClone(v)); },
     },
     email: async (m) => { emails.push(m); },
+    emailBuyer: async (m) => { buyerEmails.push(m); },
     fetch: async (url, init = {}) => {
       if (url.startsWith("https://api.stripe.com")) return { ok: true, json: async () => ({ data: sessions, has_more: false }) };
       const step = name(init.method, url);
@@ -54,12 +59,12 @@ function setup({ sessions = [session()], lab = {}, ...over } = {}) {
     },
     ...over,
   };
-  return { world, saved, calls, emails, steps: () => calls.map((c) => c.step), order: () => saved.get(`order/${sessions[0].id}`) };
+  return { world, saved, calls, emails, buyerEmails, steps: () => calls.map((c) => c.step), order: () => saved.get(`order/${sessions[0].id}`) };
 }
 
 test("a paid order goes to the live lab once, with the buyer's address", async () => {
   const t = setup();
-  assert.deepEqual(await run(t.world), { placed: 1, waiting: 0, attention: 0 });
+  assert.deepEqual(await run(t.world), { placed: 1, waiting: 0, attention: 0, shipped: 0 });
   const built = t.calls.find((c) => c.step === "POST configured").body.configuredProducts[0];
   assert.deepEqual(built.selections, { quantity: 1, size: "16x24", photo_print: "lustre_photo_print", mounting: "none" });
   assert.match(built.images[0].url, /^https:\/\/site\/api\/prints\/file\/[0-9a-f]{48}$/);
@@ -69,9 +74,8 @@ test("a paid order goes to the live lab once, with the buyer's address", async (
   assert.deepEqual(sent.body.shipping.address, { name: "Jo Buyer", addr1: "1 Main St", city: "Goleta", state: "CA", zip: "93117", country: "US" });
   assert.ok(sent.body.reference.length <= 32);
   assert.equal(t.order().body, undefined);
-  const before = t.calls.length;
   await run(t.world);
-  assert.equal(t.calls.length, before);
+  assert.equal(t.steps().filter((s) => s.startsWith("POST")).length, 3);
   assert.equal(t.emails.length, 0);
 });
 
@@ -144,7 +148,7 @@ test("a rejected or unanswered submission warns against printing twice", async (
 test("a failed email keeps the order open", async () => {
   const bad = session({ id: "cs_live_bad", metadata: { photo_id: "9", size: "8x12" } });
   const t = setup({ sessions: [session(), bad], email: async () => { throw new Error("down"); } });
-  assert.deepEqual(await run(t.world), { placed: 1, waiting: 1, attention: 0 }); // and doesn't hold up the others
+  assert.deepEqual(await run(t.world), { placed: 1, waiting: 1, attention: 0, shipped: 0 }); // and doesn't hold up the others
   assert.equal(t.saved.get("order/cs_live_bad"), undefined);
 });
 
@@ -158,6 +162,40 @@ test("nothing runs until everything is set, and older orders are left alone", as
   u.world.fetch = (url, init) => { if (url.includes("stripe")) asked = new URL(url).searchParams.get("created[gte]"); return fetch(url, init); };
   await run(u.world);
   assert.equal(asked, "2000000");
+});
+
+test("the buyer gets one tracking email when the print ships", async () => {
+  let packages = [], down = false;
+  const t = setup({ lab: { "GET lab order": () => ({ shipments: packages }) } });
+  const later = (seconds) => run({ ...t.world, now: t.world.now += seconds });
+  t.world.emailBuyer = async (m) => { if (down) throw new Error("down"); t.buyerEmails.push(m); };
+  await run(t.world);
+  await later(3600);
+  assert.equal(t.buyerEmails.length, 0);
+
+  packages = [{ carrier: "UPS", trackingNumber: "1Z9", trackingUrl: "https://ups.example/1Z9" }];
+  const before = t.calls.length;
+  await later(900); // checked once an hour
+  assert.equal(t.calls.length, before);
+  down = true;
+  assert.equal((await later(3600)).shipped, 0);
+  down = false;
+  assert.equal((await later(3600)).shipped, 1); // a failed email is tried again
+  await later(3600);
+  assert.equal(t.buyerEmails.length, 1);
+  const [mail] = t.buyerEmails;
+  assert.equal(mail.to, "jo@example.com");
+  assert.match(mail.text, /^Hi Jo,\n[^]*16 × 24 in[^]*photo=1[^]*UPS 1Z9\nhttps:\/\/ups\.example\/1Z9/);
+  assert.equal(t.emails.length, 0);
+});
+
+test("Garrett hears once about an order that hasn't shipped in two weeks", async () => {
+  const t = setup();
+  await run(t.world);
+  for (const day of [13, 15, 16]) await run({ ...t.world, now: t.world.now + day * 86400 });
+  assert.equal(t.emails.length, 1);
+  assert.match(t.emails[0].text, /sub1/);
+  assert.equal(t.order().state, "placed");
 });
 
 test("every size on sale must exist at the lab", () => {

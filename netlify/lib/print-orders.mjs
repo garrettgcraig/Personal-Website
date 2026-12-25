@@ -5,6 +5,8 @@
 // Stripe session's id so it can only be sent once:
 //   (new) -> building -> submitting -> placed
 // or "attention", where Garrett has been emailed and takes over by hand.
+// Placed orders are then checked until they ship, and the buyer gets the
+// tracking link: placed -> shipped.
 import { createHmac, randomBytes } from "node:crypto";
 import { needsBorder, sizesFor } from "../../assets/js/print-sizes.mjs";
 import { STRIPE_VERSION, findPhoto, isOpen } from "./prints.mjs";
@@ -14,7 +16,9 @@ export const LAB = {
   test: "https://apis-stage.whcc.com/api",
 };
 const PRODUCT = "photo-print";
-const LOOK_BACK = 14 * 86400; // seconds of paid orders to look through
+const LOOK_BACK = 45 * 86400; // seconds of paid orders to look through
+const CHECK_EVERY = 3600; // seconds between looks at an order that hasn't shipped
+const LATE_AFTER = 14 * 86400; // tell Garrett if an order still hasn't shipped
 const MAX_TRIES = 8; // about two hours
 // Netlify stops a scheduled run at 30 seconds, and WHCC can take a few seconds
 // to answer. No request starts after STOP_AFTER; the next run carries on.
@@ -206,6 +210,71 @@ async function advance(session, order, world) {
   }
 }
 
+// ------------------------------------------------------------------ shipping
+// Every package WHCC has sent for a submission, or [] while it's in production.
+async function shipments(submission, world) {
+  const sub = await lab(world, "GET", `/v1/commerce/submissions/${encodeURIComponent(submission)}`);
+  const packages = [], progress = [];
+  for (const { confirmationId } of sub.orders ?? []) {
+    if (!confirmationId) continue;
+    const list = await lab(world, "GET", `/v1/fulfillment/orders?entryConfirmationId=${encodeURIComponent(confirmationId)}`);
+    for (const { id } of list.items ?? []) {
+      const order = await lab(world, "GET", `/v1/fulfillment/orders/${encodeURIComponent(id)}`);
+      packages.push(...(order.shipments ?? []));
+      progress.push(order.progress?.fulfillment);
+    }
+  }
+  console.log(`WHCC submission ${submission}: ${sub.status}, orders ${JSON.stringify(progress)}, packages ${packages.length}`);
+  return packages;
+}
+
+export function shippedEmail(session, packages, world) {
+  const tracking = packages.map((p) => {
+    const link = /^https:\/\//.test(p.trackingUrl ?? "") ? p.trackingUrl : "";
+    const number = [p.carrier, p.trackingNumber].filter(Boolean).join(" ");
+    return [number, link].filter(Boolean).join("\n");
+  }).filter(Boolean);
+  const first = session.customer_details?.name?.trim().split(/\s+/)[0];
+  return {
+    to: session.customer_details?.email,
+    key: `shipped-${session.id}`,
+    subject: "Your print has shipped",
+    text: [
+      `Hi${first ? ` ${first}` : ""},`,
+      `Your ${session.metadata.size.replace("x", " × ")} in print is on its way. This is the photo you chose:\n${world.origin}/photography?photo=${session.metadata.photo_id}`,
+      tracking.length ? `Tracking:\n${tracking.join("\n\n")}` : "",
+      "New tracking links can take a day to show any movement. If anything is wrong with your print, just reply to this email.",
+      "Thank you for buying one of my photos!",
+      "Garrett Craig\nhttps://garrettgcraig.com",
+    ].filter(Boolean).join("\n\n"),
+  };
+}
+
+const lateEmail = (session, order) => ({
+  subject: `A print hasn't shipped yet: ${session.metadata.size}`,
+  text: [
+    "WHCC took this order two weeks ago, and the site hasn't seen it ship. Please check it in your WHCC account.",
+    `Size: ${session.metadata.size} in\nPhoto: ${session.metadata.flickr_url}\nWHCC submission: ${order.submission}`,
+    "The site keeps checking, and the buyer still gets a tracking email if it ships.",
+  ].join("\n\n"),
+});
+
+async function checkShipping(session, order, world) {
+  const save = (changes) => world.store.setJSON(`order/${session.id}`, Object.assign(order, changes));
+  await save({ checked: world.now });
+  const packages = await shipments(order.submission, world);
+  if (packages.length) {
+    await world.emailBuyer(shippedEmail(session, packages, world));
+    await save({ state: "shipped", shipped: world.now });
+    return true;
+  }
+  if (!order.late && world.now - order.placed > LATE_AFTER) {
+    await world.email(lateEmail(session, order));
+    await save({ late: true });
+  }
+  return false;
+}
+
 function problemEmail(session, order, reason, world) {
   const photo = findPhoto(world.albums, session.metadata.photo_id);
   const size = session.metadata.size;
@@ -213,7 +282,7 @@ function problemEmail(session, order, reason, world) {
     ? "It may have reached WHCC already. Check your WHCC orders before placing it by hand, so it isn't printed twice."
     : "It was not sent to WHCC, so it needs to be ordered by hand.";
   return {
-    subject: `${world.production ? "" : "[Test] "}A print order needs you: ${size}`,
+    subject: `A print order needs you: ${size}`,
     text: [
       "Someone paid for a print, and the automatic lab order didn't go through.",
       "",
@@ -244,12 +313,14 @@ export async function run(world) {
     await store.setJSON("start", start);
   }
 
-  const counts = { placed: 0, waiting: 0, attention: 0 };
+  const counts = { placed: 0, waiting: 0, attention: 0, shipped: 0 };
   world = { ...world, stopAt: Date.now() + STOP_AFTER };
+  const unshipped = [];
   for (const session of await paidOrders(world, Math.max(start.at, world.now - LOOK_BACK))) {
     if (Date.now() > world.stopAt) break;
     const order = (await store.get(`order/${session.id}`, { type: "json" })) ?? {};
-    if (order.state === "placed" || order.state === "attention") continue;
+    if (order.state === "placed" && world.now - (order.checked ?? 0) >= CHECK_EVERY) unshipped.push([session, order]);
+    if (["placed", "shipped", "attention"].includes(order.state)) continue;
     try {
       await advance(session, order, world);
       counts.placed += 1;
@@ -271,6 +342,17 @@ export async function run(world) {
         await store.setJSON(`order/${session.id}`, { ...order, tries });
         counts.waiting += 1;
       }
+    }
+  }
+
+  // New orders come first; whoever was checked longest ago is next.
+  unshipped.sort(([, a], [, b]) => (a.checked ?? 0) - (b.checked ?? 0));
+  for (const [session, order] of unshipped) {
+    if (Date.now() > world.stopAt) break;
+    try {
+      if (await checkShipping(session, order, world)) counts.shipped += 1;
+    } catch (error) {
+      console.error(`Print order ${session.id}, shipping check:`, error.message);
     }
   }
   return counts;
