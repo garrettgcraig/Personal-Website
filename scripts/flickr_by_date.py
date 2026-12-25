@@ -7,13 +7,11 @@ Flickr only returns private photos to a signed-in caller, so this script
 uses read-only OAuth. It never edits, deletes, or shares anything.
 
 ONE-TIME SETUP:
-    1. In a .env file at the repo root (git-ignored), add your Flickr app's
-       key and secret from https://www.flickr.com/services/apps/ :
-           FLICKR_API_KEY=...
-           FLICKR_API_SECRET=...
-    2. python3 scripts/flickr_by_date.py auth
-       Open the link it prints, approve read access, and paste the code
-       Flickr shows back into the terminal. The token is saved to .env.
+    python3 scripts/flickr_by_date.py auth
+        Asks for your Flickr app's key and secret, both shown at
+        https://www.flickr.com/services/apps/ , then prints a link. Open it,
+        approve read access, and paste the code Flickr shows back into the
+        terminal. Everything is saved to .env at the repo root (git-ignored).
 
 USAGE:
     # Contact sheet of everything taken May 23-29, 2024 (opens in a browser)
@@ -28,6 +26,7 @@ DEPENDENCIES:
 """
 
 import base64
+import getpass
 import hashlib
 import hmac
 import html
@@ -127,6 +126,9 @@ def api(env, method, **extra):
 # ── Commands ──────────────────────────────────────────────────────────────────
 
 def cmd_auth(env):
+    for key, label in (("FLICKR_API_KEY", "Flickr app key"), ("FLICKR_API_SECRET", "Flickr app secret")):
+        if not env.get(key):
+            env[key] = getpass.getpass("%s (hidden as you paste): " % label).strip()
     require(env, "FLICKR_API_KEY", "FLICKR_API_SECRET")
     r = signed_get(REQUEST_TOKEN, env, {"oauth_callback": "oob"})
     req = dict(urllib.parse.parse_qsl(r.text))
@@ -137,6 +139,8 @@ def cmd_auth(env):
                    req["oauth_token"], req["oauth_token_secret"])
     acc = dict(urllib.parse.parse_qsl(r.text))
     save_env({
+        "FLICKR_API_KEY": env["FLICKR_API_KEY"],
+        "FLICKR_API_SECRET": env["FLICKR_API_SECRET"],
         "FLICKR_OAUTH_TOKEN": acc["oauth_token"],
         "FLICKR_OAUTH_TOKEN_SECRET": acc["oauth_token_secret"],
         "FLICKR_USER_NSID": acc.get("user_nsid", ""),
