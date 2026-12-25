@@ -26,7 +26,7 @@ The links below lead to the site's public pages. Trail journals also have plain 
 
 ## Tools and projects
 
-- [Projects](https://garrettgcraig.com/projects): Environmental data tools and applications.
+- [Projects](https://garrettgcraig.com/projects): Nature and conservation tools, plus games and everyday apps.
 - [Public lands tracker](https://garrettgcraig.com/wilderness): Interactive map of wilderness areas, national parks, and national forests, with visited-land tracking.
 - [SeedFinder](https://garrettgcraig.com/seedfinder/): A map for exploring which plants may have collectible seed nearby.
 - [KnowKi](https://garrettgcraig.com/knowki/): An app for learning local species by sight, with support information.

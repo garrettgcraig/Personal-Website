@@ -30,6 +30,18 @@
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<script src="assets/js/darkmode.js"></script>
 		<style>
+			.project-section {
+				margin-top: 3rem;
+			}
+			.project-section + .project-section {
+				margin-top: 4.5rem;
+			}
+			.project-section > h2 {
+				margin-bottom: 0.5rem;
+			}
+			.project-section > p {
+				margin-bottom: 0;
+			}
 			/* ── Project cards grid ────────────────────────── */
 			.project-grid {
 				display: flex;
@@ -112,9 +124,12 @@
 					<section class="wrapper style1 align-center">
 						<div class="inner">
 							<h1><strong>Projects</strong></h1>
-							<p class="major">Interactive tools and applications built for exploring environmental data.</p>
+							<p class="major">Apps, maps, and games I've built.</p>
 
-							<!-- Project cards -->
+							<!-- Nature and conservation -->
+							<section class="project-section" aria-labelledby="nature">
+							<h2 id="nature">Nature and conservation</h2>
+							<p>Tools for exploring species, habitats, and public lands.</p>
 							<div class="project-grid">
 
 								<!-- KnowKi -->
@@ -182,7 +197,7 @@
 
 								<!-- Public Lands Tracker -->
 								<div class="project-card">
-									<img class="card-image" src="https://live.staticflickr.com/65535/54671945286_dfa082ba05_c.jpg" alt="Public lands landscape" />
+									<img class="card-image" src="images/public-lands.jpg" alt="Map of the Sierra Nevada with Yosemite, Sequoia, Kings Canyon, and the John Muir and Ansel Adams wildernesses marked as visited" />
 									<div class="card-body">
 										<h3>Public Lands Tracker</h3>
 										<div class="card-tags">
@@ -209,6 +224,15 @@
 										<a href="https://garrettgcraig.shinyapps.io/inat-rarest/" class="button small" target="_blank" rel="noopener">Launch Explorer</a>
 									</div>
 								</div>
+
+							</div>
+							</section>
+
+							<!-- Games and everyday apps -->
+							<section class="project-section" aria-labelledby="everyday">
+							<h2 id="everyday">Games and everyday apps</h2>
+							<p>A party game for music lovers and a quieter iPhone.</p>
+							<div class="project-grid">
 
 								<!-- ChronoSono -->
 								<div class="project-card">
@@ -241,9 +265,10 @@
 									</div>
 								</div>
 
-								<!-- Add more project cards here in the future -->
+								<!-- Add more project cards here, in the section that fits -->
 
 							</div>
+							</section>
 
 							<ul class="actions stacked" style="margin-top: 3rem;">
 								<li><a href="index.html" class="button big wide">Back to Home</a></li>
