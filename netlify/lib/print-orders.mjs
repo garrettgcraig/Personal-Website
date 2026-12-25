@@ -218,6 +218,11 @@ async function shipments(submission, world) {
   for (const { confirmationId } of sub.orders ?? []) {
     if (!confirmationId) continue;
     const list = await lab(world, "GET", `/v1/fulfillment/orders?entryConfirmationId=${encodeURIComponent(confirmationId)}`);
+    const given = sub.orders.find((o) => o.confirmationId === confirmationId);
+    const other = await lab(world, "GET", `/v1/fulfillment/orders?sourceConfirmationId=${encodeURIComponent(confirmationId)}`);
+    const all = await lab(world, "GET", "/v1/fulfillment/orders?limit=3");
+    console.log("Shape:", JSON.stringify({ entry: Object.keys(given), status: given.status, number: given.orderNumber, path: given.actions?.fulfillment?.url?.replace(/=.*/, "="),
+      byEntry: Object.keys(list), byEntryCount: list.items?.length, bySource: other.items?.length, all: all.items?.length, item: Object.keys(all.items?.[0] ?? {}) }));
     for (const { id } of list.items ?? []) {
       const order = await lab(world, "GET", `/v1/fulfillment/orders/${encodeURIComponent(id)}`);
       packages.push(...(order.shipments ?? []));
