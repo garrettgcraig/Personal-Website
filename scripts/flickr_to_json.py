@@ -100,6 +100,7 @@ def get_album_photos(photoset_id, per_page=50):
     extras = ",".join([
         DISPLAY_SIZE, THUMB_SIZE,
         "url_o", "url_k", "url_l", "url_m",  # fetch all common sizes
+        "o_dims",  # pixel size of the original, for choosing print sizes
         "title", "description",
         "date_taken", "geo",
         "tags",
@@ -128,6 +129,11 @@ def get_album_photos(photoset_id, per_page=50):
             print(f"  ⚠ Skipping photo {p['id']} — no usable URL found")
             continue
 
+        # Shape of the photo: the display size, or the largest one Flickr made.
+        shape = next((z for z in (DISPLAY_SIZE[4:], "k", "l", "o", "z") if p.get(f"width_{z}")), None)
+        # Longest side of the original in pixels, or None if Flickr won't say.
+        original = [int(p.get(k) or 0) for k in ("width_o", "height_o", "o_width", "o_height")]
+
         photos.append({
             "id":          p["id"],
             "title":       p.get("title", ""),
@@ -137,8 +143,9 @@ def get_album_photos(photoset_id, per_page=50):
             "display_url": display_url,
             "thumb_url":   thumb_url,
             "flickr_url":  f"https://www.flickr.com/photos/{USER_ID}/{p['id']}",
-            "width":       p.get(f"{DISPLAY_SIZE.replace('url_', 'width_')}", None) or p.get("width_h"),
-            "height":      p.get(f"{DISPLAY_SIZE.replace('url_', 'height_')}", None) or p.get("height_h"),
+            "width":       int(p[f"width_{shape}"]) if shape else None,
+            "height":      int(p[f"height_{shape}"]) if shape else None,
+            "print_px":    max(original) or None,
         })
 
     return photos
