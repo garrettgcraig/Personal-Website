@@ -150,10 +150,12 @@ async function advance(session, order, world) {
     const product = await lab(world, "GET", `/v1/catalog/products/${PRODUCT}`);
     const token = randomBytes(24).toString("hex");
     await store.setJSON(`file/${token}`, { photo: photo.id, created: world.now });
+    const selections = selectionsFor(product.product ?? product, size);
+    console.log(`Print order ${session.id}: ordering ${JSON.stringify(selections)}`);
     const built = await lab(world, "POST", "/v1/commerce/configured-products", {
       configuredProducts: [{
         productId: PRODUCT,
-        selections: selectionsFor(product.product ?? product, size),
+        selections,
         images: [{ url: `${world.origin}/api/prints/file/${token}` }],
       }],
     });
