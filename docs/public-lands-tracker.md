@@ -16,13 +16,13 @@ OpenStreetMap tiles are best-effort and subject to https://operations.osmfoundat
 
 ## Visit storage and backups
 
-Visits are always kept in the visitor's browser under the existing `lands_visited_wilderness`, `lands_visited_nps` and `lands_visited_national_forest` localStorage keys. If browser storage fails, the page explicitly asks the visitor to export before closing.
+Visits are always kept in the visitor's browser under the existing `lands_visited_wilderness`, `lands_visited_nps`, `lands_visited_national_forest` and `lands_visited_refuge` localStorage keys. If browser storage fails, the page explicitly asks the visitor to export before closing.
 
 ### Server sync
 
 "Sync across devices" in the sidebar keeps visits on the server so they survive cleared browser data and show up on other devices. Turning it on makes a random 26-character sync code (130 bits) in the browser; there are no accounts. The code is the only credential, so anyone holding it can read and change that visit list. "Copy link for another device" copies `/wilderness#sync=<code>`; the code sits in the URL fragment, which browsers never send to servers or put in referrers.
 
-- Server: `netlify/functions/lands-sync.mjs` at `/api/lands-sync`, logic in `netlify/lib/lands-sync.mjs`. Lists live in the `lands-visits` Netlify Blobs store under SHA-256 of the code, so the store never holds codes. A list is `{ visits: { wilderness: [...], nps: [...], national_forest: [...] }, updated }`.
+- Server: `netlify/functions/lands-sync.mjs` at `/api/lands-sync`, logic in `netlify/lib/lands-sync.mjs`. Lists live in the `lands-visits` Netlify Blobs store under SHA-256 of the code, so the store never holds codes. A list is `{ visits: { wilderness: [...], nps: [...], national_forest: [...], refuge: [...] }, updated }`.
 - Clients send changes as operations (`{ type, key, on }`), and the server applies them with an ETag compare-and-set, so two devices editing at once both keep their changes.
 - Client: `assets/js/lands-sync.js`. Unsent operations queue in localStorage (`lands_sync_pending`) and send when the server is reachable, so the tracker works offline. On load, and when the tab becomes visible again, the server copy replaces the browser copy, with queued changes reapplied on top. Joining an existing code adds this browser's visits to it.
 - Limits: 10,000 keys per layer per code, keys up to 200 characters, 1 MB requests, and 10 new codes per IP per day (`lands-visits-limits` store).
@@ -38,9 +38,9 @@ CSV export includes the layer type, persistent key and descriptive columns. Expo
 
 When a visitor marks a unit that lies wholly inside a single other unit (a wilderness inside one national forest, a wilderness inside a park, a small park inside a forest), the tracker marks that unit too and shows a short notice on the map, then keeps walking up (Lava Beds Wilderness marks Lava Beds National Monument, which marks Modoc National Forest). A unit spread across several units, such as John Muir Wilderness in Inyo and Sierra, opens a dialog asking which of them to mark, with every box unchecked, since the visitor may have entered only one. Clicks, search selects, CSV imports and the legacy migration all follow these rules; an import gathers its questions into one dialog. Visits arriving from sync are left alone, because the other device already applied the rules. Unmarking the smaller unit opens a dialog asking whether to unmark its visited containing units as well, with one checkbox per unit. A containing unit is left out of that question while another visited unit still lies inside it. Unmarking a containing unit directly never asks.
 
-The relationships are precomputed in `data/lands-containment.json` by `scripts/build_lands_containment.py` (needs `shapely` and `pyproj`). Rerun it after refreshing any boundary file. A unit counts as contained when at least 96% of it lies within 1 km of the overlapping units and at least 90% lies inside them with no buffer, which absorbs the 500 to 600 m simplification in the bundled boundaries. A neighbor is named as a container only when it holds most of the unit or a real interior share of it, so simplified edges that spill a sliver over a neighbor do not count. A wilderness is never treated as containing a park or forest. Each unit lists only its nearest containers; the browser follows them upward. If the file fails to load, the tracker works as before without automatic marks.
+The relationships are precomputed in `data/lands-containment.json` by `scripts/build_lands_containment.py` (needs `shapely` and `pyproj`). Rerun it after refreshing any boundary file. A unit counts as contained when at least 96% of it lies within 1 km of the overlapping units and at least 90% lies inside them with no buffer, which absorbs the 500 to 600 m simplification in the bundled boundaries. A neighbor is named as a container only when it holds most of the unit or a real interior share of it, so simplified edges that spill a sliver over a neighbor do not count. A wilderness is never treated as containing a park or forest. Refuges only contain wilderness areas; a few island wilderness areas whose simplified outlines miss their refuge are listed by hand in `REFUGES_OF`. Each unit lists only its nearest containers; the browser follows them upward. If the file fails to load, the tracker works as before without automatic marks.
 
-Map layers stack in fixed panes (forests at the bottom, then parks, then wilderness), so the smaller unit stays clickable where they overlap.
+Map layers stack in fixed panes (forests at the bottom, then refuges, then parks, then wilderness), so the smaller unit stays clickable where they overlap.
 
 NPS polygons sharing a unit code are one tracked unit: all constituent boundaries update together and their acreage is summed. Existing NPS code keys remain valid. Wilderness and forest keys retain their existing names.
 
@@ -53,6 +53,10 @@ In December 2026 every unit was compared with the live NPS and wilderness.net la
 wilderness.net counts 806 wilderness areas and the tracker shows 801, because five pairs that share a name (Black Canyon, Coyote Mountains, Granite Mountain, Hells Canyon and Red Mountain, each in two states) are one unit here. Visit keys are names, so splitting them needs a migration.
 
 Units whose largest part is under 3 km across also get a dot on the map until the outline is big enough to see (`updateDots` in `lands-tracker.js`).
+
+### Wildlife refuges
+
+`data/refuges.geojson` holds 547 national wildlife refuges, built by `scripts/build_refuges.py` from the U.S. Fish and Wildlife Service layer of land it holds an interest in (the docstring has the query). It leaves out waterfowl production areas, conservation areas, fish hatcheries, marine national monuments, and easements on private land, except for refuges that are mostly easement. States are computed from the outlines. Keys are refuge names. Some refuges, or parts of them, are closed to visitors.
 
 R is retained as a preparation tool in `data/build_layers.R`, using `sf`, `dplyr` and `esri2sf`. From `data/`, run `Rscript build_layers.R`. The script skips existing GeoJSON files; archive a file before regenerating its layer. Review changes in names, codes, geometry and totals before committing. Counts reflect the bundled snapshot, not a promise of real-time nationwide coverage.
 

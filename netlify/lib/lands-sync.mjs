@@ -11,7 +11,7 @@
 // handle() takes a store with get(id) -> { doc, etag } | null and put(id, doc, etag) -> boolean,
 // so tests can run it without Netlify.
 
-export const TYPES = ["wilderness", "nps", "national_forest"];
+export const TYPES = ["wilderness", "nps", "national_forest", "refuge"];
 const CODE_RE = /^[a-z2-7]{26}$/;      // 130 random bits, base32
 const MAX_KEY_LEN = 200;
 const MAX_PER_TYPE = 10000;

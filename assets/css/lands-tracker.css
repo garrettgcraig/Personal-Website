@@ -580,3 +580,12 @@ body.dark-mode #sync-status.is-error { color: #ffb4a9; }
 .lands-dialog form { margin: 0; }
 body.dark-mode .lands-dialog .button:not(#unit-dialog-confirm) { color: var(--tracker-fg) !important; background: var(--tracker-field) !important; }
 .unit-list { max-height: 50vh; overflow-y: auto; }
+
+/* Four layers in the legend: one row on wide maps; on phones the words move into a single key line. */
+.map-legend { width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; }
+.legend-key { display: none; }
+@media (max-width: 900px) {
+  .map-legend { gap: 0.2rem 0.9rem; }
+  .legend-word { display: none; }
+  .legend-key { display: block; flex-basis: 100%; text-align: center; }
+}

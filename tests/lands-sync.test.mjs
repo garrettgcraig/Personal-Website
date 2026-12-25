@@ -46,7 +46,7 @@ test("saves operations and reads them back; the store never holds the code", asy
   out = await post(store, [{ type: "nps", key: "YOSE", on: false }, { type: "nps", key: "ZION", on: true }]);
   assert.deepEqual(out.json.visits.nps, ["ZION"]);
   out = await handle(store, { method: "GET", code: CODE });
-  assert.deepEqual(out.json.visits, { wilderness: ["Ansel Adams Wilderness"], nps: ["ZION"], national_forest: [] });
+  assert.deepEqual(out.json.visits, { wilderness: ["Ansel Adams Wilderness"], nps: ["ZION"], national_forest: [], refuge: [] });
   assert.deepEqual([...store.docs.keys()], [await storageId(CODE)]);
   assert.ok(!JSON.stringify([...store.docs]).includes(CODE));
 });
@@ -90,7 +90,7 @@ test("new codes are rate limited, existing ones are not", async () => {
 });
 
 test("client helpers: pending ops reapply, join only adds what the server lacks", () => {
-  const types = ["wilderness", "nps", "national_forest"];
+  const types = ["wilderness", "nps", "national_forest", "refuge"];
   const server = { wilderness: ["A"], nps: ["YOSE"], national_forest: [] };
   assert.deepEqual(client.applyOps(server, [{ type: "nps", key: "YOSE", on: false }, { type: "nps", key: "ZION", on: true }], types).nps, ["ZION"]);
   assert.deepEqual(client.missingOps({ wilderness: ["A", "B"], nps: ["YOSE"], national_forest: [] }, server, types), [{ type: "wilderness", key: "B", on: true }]);
