@@ -42,6 +42,19 @@ test('name-only legacy exports and ambiguous names are handled conservatively', 
   const ambiguous = { wilderness: { a: {name:'Same'} }, national_forest: { b: {name:'Same'} } };
   assert.equal(matchImport(parseCSV('name\nSame'), ambiguous, {}).unmatched, 1);
 });
+test('every unit has a boundary to draw, in every layer', () => {
+  for (const file of ['wilderness', 'nps', 'national_forests']) {
+    const blank = JSON.parse(fs.readFileSync(`data/${file}.geojson`)).features
+      .filter(f => !f.geometry?.coordinates?.length).map(f => f.properties.name);
+    assert.deepEqual(blank, [], `${file} has units that cannot appear on the map`);
+  }
+  assert.ok(data.wilderness['Otis Pike Fire Island High Dune Wilderness']);
+});
+test('acreage covers whole multi-part parks', () => {
+  assert.ok(data.nps.MANA.acres > 5000);
+  assert.ok(data.nps.APPA.acres > 200000);
+  assert.ok(Object.values(data.nps).every(p => p.acres > 0));
+});
 const containment = JSON.parse(fs.readFileSync('data/lands-containment.json'));
 const index = containmentIndex(containment);
 const sets = (obj) => Object.fromEntries(Object.entries(obj).map(([t, keys]) => [t, new Set(keys)]));

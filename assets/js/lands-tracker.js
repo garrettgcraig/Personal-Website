@@ -565,6 +565,33 @@ new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getEl
 		return html;
 	}
 
+	// ── Dots for tiny units ──
+	// A city historic site or a small island is less than a pixel wide on a state-wide view, so it
+	// gets a dot until its outline is big enough to see. Dots live in the unit's own layer group,
+	// so toggles, visits and hover treat them like the outline.
+	var DOT_MAX_M = 3000;   // only units whose largest part is smaller than this, corner to corner
+	var DOT_UNTIL_PX = 12;  // the dot goes away once that part is this wide or tall on screen
+	var layerDots = {};     // { layerType: [{ marker, bounds }] }
+	function largestPart(layer) {
+		var polygons = layer.feature.geometry.type === "MultiPolygon" ? layer.getLatLngs() : [layer.getLatLngs()];
+		var best = null, bestSize = -1;
+		polygons.forEach(function (rings) {
+			var b = L.latLngBounds(rings[0]);
+			var size = b.getSouthWest().distanceTo(b.getNorthEast());
+			if (size > bestSize) { best = b; bestSize = size; }
+		});
+		return best;
+	}
+	function updateDots(layerType) {
+		var group = geojsonLayers[layerType], zoom = map.getZoom();
+		(layerDots[layerType] || []).forEach(function (d) {
+			var size = map.project(d.bounds.getSouthEast(), zoom).subtract(map.project(d.bounds.getNorthWest(), zoom));
+			if (Math.max(size.x, size.y) < DOT_UNTIL_PX) group.addLayer(d.marker);
+			else group.removeLayer(d.marker);
+		});
+	}
+	map.on("zoomend", function () { Object.keys(layerDots).forEach(updateDots); });
+
 	// ── Load all GeoJSON in parallel ──
 	function loadLayer(layerType) {
 		var cfg = LAYERS[layerType];
@@ -573,6 +600,7 @@ new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getEl
 			.then(function (data) {
 				if (!data || data.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('Invalid boundary data');
 var layerIndex = Object.create(null), layerData = Object.create(null);
+var dots = [];
 var geoLayer = L.geoJSON(data, {
 					pane: cfg.pane,
 					style: function (feature) {
@@ -601,24 +629,36 @@ layerData[key] = {
 						};
 
 						var tip = buildTooltip(p, layerType);
-						layer.bindTooltip(tip, { sticky: true, direction: "top", offset: [0, -8] });
+						makeInteractive(layer, tip);
+						var part = largestPart(layer);
+						if (part && part.getSouthWest().distanceTo(part.getNorthEast()) < DOT_MAX_M) {
+							var dot = L.circleMarker(part.getCenter(), Object.assign({ pane: cfg.pane, radius: 4 }, getInitialStyle(layerType, visited[layerType].has(key))));
+							makeInteractive(dot, tip);
+							layerIndex[key].addLayer(dot);
+							dots.push({ marker: dot, bounds: part });
+						}
 
-						layer.on("mouseover", function () {
-							layer.setStyle({ weight: 3, color: "#fff", fillOpacity: 0.65 });
-							layer.bringToFront();
-						});
-						layer.on("mouseout", function () {
-							styleFeature(layer, layerType, visited[layerType].has(key));
-						});
-						layer.on("click", function () {
-							toggleVisit(layerType, key);
-						});
+						function makeInteractive(shape, tip) {
+							shape.bindTooltip(tip, { sticky: true, direction: "top", offset: [0, -8] });
+							shape.on("mouseover", function () {
+								shape.setStyle({ weight: 3, color: "#fff", fillOpacity: 0.65 });
+								shape.bringToFront();
+							});
+							shape.on("mouseout", function () {
+								styleFeature(shape, layerType, visited[layerType].has(key));
+							});
+							shape.on("click", function () {
+								toggleVisit(layerType, key);
+							});
+						}
 					}
 				});
 
 				featureIndex[layerType] = layerIndex;
 featureData[layerType] = layerData;
 geojsonLayers[layerType] = geoLayer;
+				layerDots[layerType] = dots;
+				updateDots(layerType);
 				if (layerVisible[layerType]) geoLayer.addTo(map);
 
 				return layerType;

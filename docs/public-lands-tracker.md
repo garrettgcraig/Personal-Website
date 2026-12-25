@@ -46,7 +46,13 @@ NPS polygons sharing a unit code are one tracked unit: all constituent boundarie
 
 ## Boundary refresh
 
-The national forest and NPS files were rebuilt in November 2026 by `scripts/rebuild_lands_boundaries.py` from complete downloads of the USFS administrative forest layer and the NPS boundary layer (the script's docstring has the download queries). The earlier R output had kept only one part of many multi-part forests and left 127 small NPS units with empty geometry. The rebuild keeps every property and key, drops forest parcels and holes under 1 km² (NPS: 0.02 km²), simplifies at 600 m (NPS: 300 m), and fills in acreage for NPS units that had none. Rerun `scripts/build_lands_containment.py` after any boundary change.
+The national forest and NPS files were rebuilt in November 2026 by `scripts/rebuild_lands_boundaries.py` from complete downloads of the USFS administrative forest layer and the NPS boundary layer (the script's docstring has the download queries). The earlier R output had kept only one part of many multi-part forests and left 127 small NPS units with empty geometry. The rebuild keeps every property and key, drops forest parcels and holes under 1 km² (NPS: 0.02 km²), simplifies at 600 m (NPS: 300 m), and measures NPS acreage from the downloaded boundary. Rerun `scripts/build_lands_containment.py` after any boundary change.
+
+In December 2026 every unit was compared with the live NPS and wilderness.net layers. No unit was absent from the files, but 20 small wilderness areas had empty geometry (their outlines were erased by the 500 m simplification), so they were counted and searchable yet never drawn. `rebuild_lands_boundaries.py --wilderness` restored them, and a test now fails if any unit has no boundary. NPS acreage and multi-state labels were refreshed in the same pass, and Chiricahua (a national park since October 2026) and Salem Maritime (a national historical park) were renamed. The Desert Shield and Desert Storm Memorial in Washington, DC, became a park unit in October 2026, but NPS has not published a boundary for it yet.
+
+wilderness.net counts 806 wilderness areas and the tracker shows 801, because five pairs that share a name (Black Canyon, Coyote Mountains, Granite Mountain, Hells Canyon and Red Mountain, each in two states) are one unit here. Visit keys are names, so splitting them needs a migration.
+
+Units whose largest part is under 3 km across also get a dot on the map until the outline is big enough to see (`updateDots` in `lands-tracker.js`).
 
 R is retained as a preparation tool in `data/build_layers.R`, using `sf`, `dplyr` and `esri2sf`. From `data/`, run `Rscript build_layers.R`. The script skips existing GeoJSON files; archive a file before regenerating its layer. Review changes in names, codes, geometry and totals before committing. Counts reflect the bundled snapshot, not a promise of real-time nationwide coverage.
 
