@@ -3,7 +3,7 @@
 # Every ISBN links to Bookshop.org under KnowKi's affiliate ID. Check new ISBNs on bookshop.org before adding.
 # A book's `note` is shown under it; keep notes factual.
 # In a region, `only: {isbn: [state codes]}` limits a book to the states it covers.
-updated: '2026-12-21'
+updated: '2026-12-25'
 books:
   '9781647552954':
     title: Birds of Alabama Field Guide, 2nd Edition
@@ -614,6 +614,138 @@ books:
     title: Kaufman Field Guide to Insects of North America
     by: Eric R. Eaton, Kenn Kaufman
     note: Gets you to the family for most insects you'll find, which is as far as most insects can be identified by eye.
+  '9781591932376':
+    title: Arizona Rocks & Minerals
+    by: Dan R. Lynch, Bob Lynch
+  '9780878425983':
+    title: 'Arizona Rocks: A Guide to Geologic Sites in the Grand Canyon State'
+    by: T. Scott Bryan
+  '9780878427192':
+    title: Roadside Geology of Arizona, Second Edition
+    by: Stephen J. Reynolds, Julia K. Johnson
+  '9780878425280':
+    title: Geology Underfoot in Northern Arizona
+    by: Lon Abbott, Terri Cook
+  '9781591931409':
+    title: 'Arizona Journey Guide: Ruins, Rock Art, Fossils & Formations'
+    by: Jon Kramer, Julie Martinez, Vernon Morris
+  '9781591937470':
+    title: Rocks & Minerals of California
+    by: Dan R. Lynch, Bob Lynch
+  '9780762771417':
+    title: Rockhounding California
+    by: Gail A. Butler, Shep Koss
+  '9781493090662':
+    title: Rockhounding Northern California
+    by: Montana Hodges
+  '9780878425655':
+    title: 'California Rocks!: A Guide to Geologic Sites in the Golden State'
+    by: Katherine J. Baylor
+  '9780878426539':
+    title: Roadside Geology of Southern California
+    by: Arthur Gibbs Sylvester, Elizabeth O'Black Gans
+  '9781591932383':
+    title: Colorado Rocks & Minerals
+    by: Dan R. Lynch, Bob Lynch
+  '9780878422920':
+    title: Colorado Rockhounding
+    by: Stephen M. Voynick
+  '9780804009560':
+    title: 'Colorado Gem Trails: And Mineral Guide'
+    by: Richard M. Pearl
+  '9780878427055':
+    title: 'Colorado Rocks!: A Guide to Geologic Sites in the Centennial State'
+    by: Magdalena S. Donahue, Marli B. Miller
+  '9780878426096':
+    title: Roadside Geology of Colorado
+    by: Felicie Williams, Halka Chronic
+  '9780870042287':
+    title: 'Gem Minerals of Idaho: With Field Trip Maps'
+    by: John A. Beckwith
+  '9781493034116':
+    title: Rockhounding Idaho
+    by: Garret Romaine
+  '9780878426997':
+    title: 'Idaho Rocks!: A Guide to Geologic Sites in the Gem State'
+    by: Reed Lewis, Mark McFadden, John Burch
+  '9780878427024':
+    title: Roadside Geology of Idaho
+    by: Paul K. Link, Shawn Willsey, Keegan Schmidt
+  '9780878426782':
+    title: Geology Underfoot in Southern Idaho
+    by: Shawn Willsey
+  '9781591932390':
+    title: Michigan Rocks & Minerals
+    by: Dan R. Lynch, Bob Lynch
+  '9781647554897':
+    title: Michigan's Copper Country Rocks & Minerals
+    by: Jim Magnuson
+  '9781591938415':
+    title: 'Petoskey Stone: Finding, Identifying, and Collecting Michigan''s Most Storied Fossil'
+    by: Dan R. Lynch
+  '9781933272672':
+    title: 'Is This an Agate?: An Illustrated Guide to Lake Superior''s Beach Stones'
+    by: Susan Robinson
+  '9780878427123':
+    title: 'Michigan Rocks!: A Guide to Geologic Sites in the Great Lakes State'
+    by: Paul Brandes
+  '9781591933021':
+    title: Minnesota Rocks & Minerals
+    by: Dan R. Lynch, Bob Lynch
+  '9780967379302':
+    title: Rock Pickers Guide to Lake Superior's North Shore
+    by: Mark Sparky Stensaas
+  '9780878425624':
+    title: Roadside Geology of Minnesota
+    by: Richard W. Ojakangas
+  '9780913270974':
+    title: 'New Mexico Rocks and Minerals: The Collecting Guide'
+    by: Frank S. Kimbler
+  '9780878423606':
+    title: New Mexico Rockhounding
+    by: Stephen M. Voynick
+  '9780878427048':
+    title: 'New Mexico Rocks!: A Guide to Geologic Sites in the Land of Enchantment'
+    by: Nathalie Brandes, Paul Brandes
+  '9780878427178':
+    title: Roadside Geology of New Mexico
+    by: Magdalena Sandoval Donahue
+  '9781591932932':
+    title: Rocks & Minerals of Washington and Oregon
+    by: Dan R. Lynch, Bob Lynch
+  '9780878427031':
+    title: 'Oregon Rocks!: A Guide to 60 Amazing Geologic Sites'
+    by: Marli B. Miller
+  '9780878426317':
+    title: Roadside Geology of Oregon
+    by: Marli B. Miller
+  '9780870716812':
+    title: Oregon Geology
+    by: Elizabeth L. Orr, William N. Orr
+  '9780898868470':
+    title: Hiking Oregon's Geology
+    by: Ellen Morris Bishop, John Eliot Allen
+  '9780878426546':
+    title: 'Washington Rocks!: A Guide to Geologic Sites in the Evergreen State'
+    by: Eugene Kiver, Chad Pritchard
+  '9780878426775':
+    title: Roadside Geology of Washington
+    by: Marli B. Miller, Darrel S. Cowan
+  '9780878426409':
+    title: Geology Underfoot in Western Washington
+    by: Dave Tucker
+  '9780898866230':
+    title: 'Geology of the North Cascades: A Mountain Mosaic'
+    by: Rowland Tabor, Ralph Haugerud
+  '9781591934516':
+    title: Rocks & Minerals of Wisconsin, Illinois & Iowa
+    by: Dan R. Lynch, Bob Lynch
+  '9780878424924':
+    title: Roadside Geology of Wisconsin
+    by: Robert H. Dott Jr., John W. Attig
+  '9780870208492':
+    title: 'Wisconsin State Parks: Extraordinary Stories of Geology and Natural History'
+    by: Scott Spoolman
 national:
   west:
     Birds:
@@ -1534,3 +1666,101 @@ states:
     Reptiles & amphibians:
     - '9780870815348'
   slug: wyoming
+# States with a rocks and minerals list on Bookshop.org. `picks` are the state-specific books shown on
+# the state page; the button links to the full list.
+rocks:
+  arizona:
+    list: arizona-rocks-minerals-rockhounding-books
+    list_count: 15
+    known_for: turquoise, copper minerals, petrified wood and the layers of the Grand Canyon
+    picks:
+    - '9781591932376'
+    - '9780878425983'
+    - '9780878427192'
+    - '9780878425280'
+    - '9781591931409'
+  california:
+    list: california-rocks-minerals-rockhounding-books
+    list_count: 20
+    known_for: beach agates, desert collecting sites, Yosemite granite and Death Valley
+    picks:
+    - '9781591937470'
+    - '9780762771417'
+    - '9781493090662'
+    - '9780878425655'
+    - '9780878426539'
+  colorado:
+    list: colorado-rocks-minerals-rockhounding-books
+    list_count: 16
+    known_for: rhodochrosite, aquamarine, gold country and the geology of the Rockies
+    picks:
+    - '9781591932383'
+    - '9780878422920'
+    - '9780804009560'
+    - '9780878427055'
+    - '9780878426096'
+  idaho:
+    list: idaho-rocks-minerals-rockhounding-books
+    list_count: 13
+    known_for: star garnets, opals, agates and the lava country of the Snake River Plain
+    picks:
+    - '9780870042287'
+    - '9781493034116'
+    - '9780878426997'
+    - '9780878427024'
+    - '9780878426782'
+  michigan:
+    list: michigan-rocks-minerals-rockhounding-books
+    list_count: 19
+    known_for: Petoskey stones, Lake Superior agates, copper and Great Lakes beach stones
+    picks:
+    - '9781591932390'
+    - '9781647554897'
+    - '9781591938415'
+    - '9781933272672'
+    - '9780878427123'
+  minnesota:
+    list: minnesota-rocks-minerals-rockhounding-books
+    list_count: 15
+    known_for: Lake Superior agates, thomsonite and the ancient rocks of the North Shore
+    picks:
+    - '9781591933021'
+    - '9780967379302'
+    - '9780878425624'
+  new-mexico:
+    list: new-mexico-rocks-minerals-rockhounding-books
+    list_count: 11
+    known_for: turquoise, smithsonite, fluorite and the volcanic country of the Rio Grande
+    picks:
+    - '9780913270974'
+    - '9780878423606'
+    - '9780878427048'
+    - '9780878427178'
+  oregon:
+    list: oregon-rocks-minerals-rockhounding-books
+    list_count: 16
+    known_for: thundereggs, sunstones, beach agates and Cascade volcanoes
+    picks:
+    - '9781591932932'
+    - '9780878427031'
+    - '9780878426317'
+    - '9780870716812'
+    - '9780898868470'
+  washington:
+    list: washington-rocks-minerals-rockhounding-books
+    list_count: 16
+    known_for: beach agates, petrified wood, fossils and the North Cascades
+    picks:
+    - '9781591932932'
+    - '9780878426546'
+    - '9780878426775'
+    - '9780878426409'
+    - '9780898866230'
+  wisconsin:
+    list: wisconsin-rocks-minerals-rockhounding-books
+    list_count: 17
+    known_for: Lake Superior agates, fossils and the glacial landscapes of the Badger State
+    picks:
+    - '9781591934516'
+    - '9780878424924'
+    - '9780870208492'
