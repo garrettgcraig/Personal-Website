@@ -40,6 +40,9 @@
 						title: raw.title || '',
 						taken: raw.date_taken || '',
 						ratio: (raw.width / raw.height) || 1.5,
+						width: raw.width,
+						height: raw.height,
+						print_px: raw.print_px,
 						thumb: raw.thumb_url,
 						large: raw.display_url,
 						flickr: raw.flickr_url,
@@ -289,7 +292,138 @@
 	var counter = lightbox.querySelector('.photo-lightbox-count');
 	var flickrLink = lightbox.querySelector('.photo-lightbox-flickr');
 
+	// ── Prints ───────────────────────────────────────────────────────
+	// "Buy a print" lives only in the opened photo, and only while the shop is
+	// open (netlify/functions/prints.mjs). Nothing about prints is on the wall.
+	var shop = null;       // {options, sizes} once /api/prints says it is open
+	var shopAsked = false;
+	var buyButton, panel;
+
+	function make(tag, className, text) {
+		var node = document.createElement(tag);
+		if (className) node.className = className;
+		if (text) node.textContent = text;
+		return node;
+	}
+
+	function dollars(cents) {
+		return '$' + (cents % 100 ? (cents / 100).toFixed(2) : cents / 100);
+	}
+
+	function openShop() {
+		if (shopAsked) return;
+		shopAsked = true;
+		Promise.all([
+			fetch('/api/prints').then(function (response) {
+				if (!response.ok) throw new Error('/api/prints returned ' + response.status);
+				return response.json();
+			}),
+			import('/assets/js/print-sizes.mjs')
+		]).then(function (loaded) {
+			if (!loaded[0].open) return;
+			shop = { options: loaded[0].options, sizes: loaded[1] };
+			buyButton = make('button', 'photo-buy', 'Buy a print');
+			buyButton.type = 'button';
+			buyButton.setAttribute('aria-expanded', 'false');
+			buyButton.setAttribute('aria-controls', 'photo-print');
+			buyButton.addEventListener('click', function () { togglePanel(panel.hidden); });
+			flickrLink.parentNode.insertBefore(buyButton, flickrLink);
+			panel = make('form', 'photo-print');
+			panel.id = 'photo-print';
+			panel.hidden = true;
+			panel.setAttribute('aria-label', 'Buy a print');
+			panel.addEventListener('submit', buy);
+			lightbox.appendChild(panel);
+		}).catch(function (error) {
+			// Photos still work without the shop.
+			console.error('Prints are unavailable:', error);
+		});
+	}
+
+	function togglePanel(open) {
+		if (!panel) return;
+		if (open) fillPanel(shown[current]);
+		panel.hidden = !open;
+		buyButton.setAttribute('aria-expanded', String(open));
+		if (open) (panel.querySelector('input') || panel).focus();
+	}
+
+	function fillPanel(photo) {
+		var options = shop.options;
+		var sizes = shop.sizes.sizesFor(photo, options);
+		panel.textContent = '';
+		if (!sizes.length) {
+			panel.appendChild(make('p', '', 'This photo’s file is too small to print well.'));
+			return;
+		}
+		var list = make('fieldset');
+		list.appendChild(make('legend', '', 'Print size'));
+		sizes.forEach(function (size, i) {
+			var label = make('label');
+			var input = make('input');
+			input.type = 'radio';
+			input.name = 'size';
+			input.value = size.id;
+			input.checked = i === 0;
+			label.appendChild(input);
+			label.appendChild(make('span', '', shop.sizes.sizeName(size, photo)));
+			label.appendChild(make('span', 'photo-print-price', dollars(size.price_cents)));
+			list.appendChild(label);
+		});
+		panel.appendChild(list);
+		panel.appendChild(make('p', '', options.paper + '. Shipping in the US is ' + dollars(options.shipping_cents) + '. ' + options.delivery + '.' +
+			(shop.sizes.needsBorder(photo) ? ' This photo is printed whole, with white borders.' : '')));
+		var go = make('button', 'photo-print-go', 'Continue to checkout');
+		go.type = 'submit';
+		panel.appendChild(go);
+		var problem = make('p', 'photo-print-problem');
+		problem.setAttribute('role', 'alert');
+		panel.appendChild(problem);
+	}
+
+	function buy(event) {
+		event.preventDefault();
+		var go = panel.querySelector('.photo-print-go');
+		var problem = panel.querySelector('.photo-print-problem');
+		go.disabled = true;
+		go.textContent = 'Opening checkout…';
+		problem.textContent = '';
+		fetch('/api/prints', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ photo: shown[current].id, size: panel.elements.size.value })
+		}).then(function (response) {
+			return response.json();
+		}).then(function (answer) {
+			if (!answer.url) throw new Error(answer.error);
+			location.href = answer.url;
+		}).catch(function (error) {
+			go.disabled = false;
+			go.textContent = 'Continue to checkout';
+			problem.textContent = /[.]$/.test(error.message) ? error.message : 'Checkout didn’t open. Please try again.';
+		});
+	}
+
+	// The browser's Back button can bring this page back mid-checkout.
+	window.addEventListener('pageshow', function (event) {
+		if (event.persisted && panel && !panel.hidden) togglePanel(true);
+	});
+
+	// Back from Stripe: ?print=ordered after paying, ?photo=<id> after canceling.
+	function returnFromCheckout() {
+		var query = new URLSearchParams(location.search);
+		if (query.get('print') === 'ordered') {
+			var thanks = make('p', 'photo-thanks', 'Thank you! Your payment went through and your print order is in.');
+			thanks.setAttribute('role', 'status');
+			root.insertBefore(thanks, root.firstChild);
+		}
+		var index = shown.findIndex(function (photo) { return photo.id === query.get('photo'); });
+		if (index !== -1) openLightbox(index);
+		if (query.has('print') || query.has('photo')) history.replaceState(null, '', location.pathname + location.hash);
+	}
+
 	function showPhoto(index) {
+		togglePanel(false);
 		current = (index + shown.length) % shown.length;
 		var photo = shown[current];
 		// The mosaic copy is already loaded; show it while the large one arrives.
@@ -312,10 +446,12 @@
 	function openLightbox(index) {
 		showPhoto(index);
 		lightbox.showModal();
+		openShop();
 		document.documentElement.classList.add('photo-lightbox-open');
 	}
 
 	lightbox.addEventListener('close', function () {
+		togglePanel(false);
 		document.documentElement.classList.remove('photo-lightbox-open');
 		var tile = shown[current] && tiles[shown[current].id];
 		if (tile) {
@@ -330,19 +466,24 @@
 			var name = action.getAttribute('data-action');
 			if (name === 'close') lightbox.close();
 			else showPhoto(current + (name === 'next' ? 1 : -1));
+		} else if (event.target.closest('.photo-print, .photo-buy')) {
+			return;
+		} else if (panel && !panel.hidden) {
+			togglePanel(false);
 		} else if (event.target !== bigImage && !event.target.closest('a')) {
 			lightbox.close();
 		}
 	});
 
 	lightbox.addEventListener('keydown', function (event) {
+		if (event.target.closest('.photo-print')) return; // arrows pick a size there
 		if (event.key === 'ArrowRight') showPhoto(current + 1);
 		if (event.key === 'ArrowLeft') showPhoto(current - 1);
 	});
 
 	var touchX = null, touchY = null;
 	lightbox.addEventListener('touchstart', function (event) {
-		touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+		touchX = event.touches.length === 1 && !event.target.closest('.photo-print') ? event.touches[0].clientX : null;
 		touchY = event.touches[0].clientY;
 	}, { passive: true });
 	lightbox.addEventListener('touchend', function (event) {
@@ -378,6 +519,7 @@
 		.then(function (data) {
 			collect(data);
 			setFilter(filterFromAddress());
+			returnFromCheckout();
 		})
 		.catch(function (error) {
 			console.error('Could not load photos:', error);
