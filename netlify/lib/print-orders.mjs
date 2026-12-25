@@ -17,7 +17,7 @@ export const LAB = {
 };
 const PRODUCT = "photo-print";
 const LOOK_BACK = 45 * 86400; // seconds of paid orders to look through
-const CHECK_EVERY = 0; // seconds between looks at an order that hasn't shipped
+const CHECK_EVERY = 3600; // seconds between looks at an order that hasn't shipped
 const LATE_AFTER = 14 * 86400; // tell Garrett if an order still hasn't shipped
 const MAX_TRIES = 8; // about two hours
 // Netlify stops a scheduled run at 30 seconds, and WHCC can take a few seconds
@@ -215,15 +215,9 @@ async function advance(session, order, world) {
 async function shipments(submission, world) {
   const sub = await lab(world, "GET", `/v1/commerce/submissions/${encodeURIComponent(submission)}`);
   const packages = [], progress = [];
-  console.log("Entries:", JSON.stringify((sub.orders ?? []).map((o) => ({ keys: Object.keys(o), status: o.status, number: o.orderNumber }))));
   for (const { confirmationId } of sub.orders ?? []) {
     if (!confirmationId) continue;
     const list = await lab(world, "GET", `/v1/fulfillment/orders?entryConfirmationId=${encodeURIComponent(confirmationId)}`);
-    const given = sub.orders.find((o) => o.confirmationId === confirmationId);
-    const other = await lab(world, "GET", `/v1/fulfillment/orders?sourceConfirmationId=${encodeURIComponent(confirmationId)}`);
-    const all = await lab(world, "GET", "/v1/fulfillment/orders?limit=3");
-    console.log("Shape:", JSON.stringify({ entry: Object.keys(given), status: given.status, number: given.orderNumber, path: given.actions?.fulfillment?.url?.replace(/=.*/, "="),
-      byEntry: Object.keys(list), byEntryCount: list.items?.length, bySource: other.items?.length, all: all.items?.length, item: Object.keys(all.items?.[0] ?? {}) }));
     for (const { id } of list.items ?? []) {
       const order = await lab(world, "GET", `/v1/fulfillment/orders/${encodeURIComponent(id)}`);
       packages.push(...(order.shipments ?? []));
