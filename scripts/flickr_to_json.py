@@ -17,6 +17,14 @@ Requirements:
 Setup:
     Create a .env file in the same directory as this script (already in .gitignore):
         FLICKR_API_KEY=your_api_key_here
+
+    That is enough while anyone may download your originals on Flickr. If
+    downloads are restricted, Flickr hides the larger sizes from anonymous
+    callers, so also sign in (read-only) with:
+        python3 scripts/flickr_by_date.py auth
+    which needs FLICKR_API_SECRET and saves FLICKR_OAUTH_TOKEN and
+    FLICKR_OAUTH_TOKEN_SECRET. The weekly GitHub refresh reads the same names
+    from the repository's Actions secrets.
 """
 
 import requests
@@ -30,12 +38,23 @@ try:
 except ImportError:
     pass  # dotenv optional; falls back to environment variables
 
+from flickr_by_date import read_env, signed_get
+
 # ── Config ────────────────────────────────────────────────────────────────────
 
-API_KEY = os.environ.get("FLICKR_API_KEY")
+ENV = read_env()
+API_KEY = ENV.get("FLICKR_API_KEY")
 if not API_KEY:
     print("✗ FLICKR_API_KEY not set. Add it to a .env file or export it as an environment variable.")
     sys.exit(1)
+
+# All three together sign in; none of them means anonymous, public-only calls.
+SIGN_IN_KEYS = ("FLICKR_API_SECRET", "FLICKR_OAUTH_TOKEN", "FLICKR_OAUTH_TOKEN_SECRET")
+SIGNED_IN = all(ENV.get(k) for k in SIGN_IN_KEYS)
+if ENV.get("FLICKR_OAUTH_TOKEN") and not SIGNED_IN:
+    print("✗ Flickr sign-in is incomplete. Missing: " + ", ".join(k for k in SIGN_IN_KEYS if not ENV.get(k)))
+    sys.exit(1)
+
 USER_ID = "38099003@N00"  # flickr.com/photos/ggc
 
 # Add more albums here as you create them on Flickr.
@@ -67,16 +86,18 @@ BASE_URL = "https://api.flickr.com/services/rest/"
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
-def flickr_get(method, extra_params):
+def flickr_get(method, extra_params, signed=False):
     params = {
         "method":         method,
-        "api_key":        API_KEY,
         "format":         "json",
         "nojsoncallback": 1,
         **extra_params,
     }
-    r = requests.get(BASE_URL, params=params, timeout=15)
-    r.raise_for_status()
+    if signed:
+        r = signed_get(BASE_URL, ENV, params, ENV["FLICKR_OAUTH_TOKEN"], ENV["FLICKR_OAUTH_TOKEN_SECRET"])
+    else:
+        r = requests.get(BASE_URL, params={"api_key": API_KEY, **params}, timeout=15)
+        r.raise_for_status()
     data = r.json()
     if data.get("stat") != "ok":
         raise RuntimeError(f"Flickr API error: {data.get('message', data)}")
@@ -100,20 +121,30 @@ def get_album_photos(photoset_id, per_page=50):
     extras = ",".join([
         DISPLAY_SIZE, THUMB_SIZE,
         "url_o", "url_k", "url_l", "url_m",  # fetch all common sizes
+        "o_dims",  # pixel size of the original, for choosing print sizes
         "title", "description",
         "date_taken", "geo",
         "tags",
     ])
-    data = flickr_get("flickr.photosets.getPhotos", {
+    query = {
         "photoset_id": photoset_id,
         "user_id":     USER_ID,
         "extras":      extras,
         "per_page":    per_page,
         "page":        1,
-    })
+    }
+    # The anonymous call decides which photos appear, because it can only see
+    # public ones. A signed-in call also returns private photos, so it is used
+    # only to fill in the sizes of photos already on that list.
+    public = flickr_get("flickr.photosets.getPhotos", query)["photoset"]["photo"]
+    if SIGNED_IN:
+        mine = flickr_get("flickr.photosets.getPhotos",
+                          {**query, "per_page": 500, "privacy_filter": 1}, signed=True)
+        details = {p["id"]: p for p in mine["photoset"]["photo"]}
+        public = [details.get(p["id"], p) for p in public]
 
     photos = []
-    for p in data["photoset"]["photo"]:
+    for p in public:
         # Pick best available display URL
         display_url = (
             p.get(DISPLAY_SIZE) or
@@ -128,6 +159,11 @@ def get_album_photos(photoset_id, per_page=50):
             print(f"  ⚠ Skipping photo {p['id']} — no usable URL found")
             continue
 
+        # Shape of the photo: the display size, or the largest one Flickr made.
+        shape = next((z for z in (DISPLAY_SIZE[4:], "k", "l", "o", "z") if p.get(f"width_{z}")), None)
+        # Longest side of the original in pixels, or None if Flickr won't say.
+        original = [int(p.get(k) or 0) for k in ("width_o", "height_o", "o_width", "o_height")]
+
         photos.append({
             "id":          p["id"],
             "title":       p.get("title", ""),
@@ -137,8 +173,9 @@ def get_album_photos(photoset_id, per_page=50):
             "display_url": display_url,
             "thumb_url":   thumb_url,
             "flickr_url":  f"https://www.flickr.com/photos/{USER_ID}/{p['id']}",
-            "width":       p.get(f"{DISPLAY_SIZE.replace('url_', 'width_')}", None) or p.get("width_h"),
-            "height":      p.get(f"{DISPLAY_SIZE.replace('url_', 'height_')}", None) or p.get("height_h"),
+            "width":       int(p[f"width_{shape}"]) if shape else None,
+            "height":      int(p[f"height_{shape}"]) if shape else None,
+            "print_px":    max(original) or None,
         })
 
     return photos
@@ -148,6 +185,7 @@ def get_album_photos(photoset_id, per_page=50):
 
 def main():
     output = {}
+    print("Signed in to Flickr" if SIGNED_IN else "Not signed in to Flickr: public sizes only")
 
     for theme, photoset_id in ALBUMS.items():
         print(f"\nFetching album: {theme} (ID: {photoset_id})")
@@ -160,6 +198,9 @@ def main():
             sys.exit(1)
 
         print(f"  ✓ {len(photos)} photos retrieved from '{info['title']}'")
+        sharp = sum(max(p["width"] or 0, p["height"] or 0) >= 1600 for p in photos)
+        sized = sum(p["print_px"] is not None for p in photos)
+        print(f"    {sharp} at 1600px, original size known for {sized}")
 
         output[theme] = {
             "album_title":       info["title"],

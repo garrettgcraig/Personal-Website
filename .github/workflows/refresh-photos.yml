@@ -11,6 +11,7 @@ on:
     paths:
       - '.github/workflows/refresh-photos.yml'
       - 'scripts/flickr_to_json.py'
+      - 'scripts/flickr_by_date.py'
 
 # The job commits data/photos.json, so it needs write access.
 permissions:
@@ -35,6 +36,11 @@ jobs:
       - name: Fetch latest photos from Flickr
         env:
           FLICKR_API_KEY: ${{ secrets.FLICKR_API_KEY }}
+          # Read-only sign-in, so the larger sizes still come through when
+          # Flickr downloads are restricted. Leave all three unset to skip it.
+          FLICKR_API_SECRET: ${{ secrets.FLICKR_API_SECRET }}
+          FLICKR_OAUTH_TOKEN: ${{ secrets.FLICKR_OAUTH_TOKEN }}
+          FLICKR_OAUTH_TOKEN_SECRET: ${{ secrets.FLICKR_OAUTH_TOKEN_SECRET }}
         run: cd data && python ../scripts/flickr_to_json.py
 
       - name: Check for changes
