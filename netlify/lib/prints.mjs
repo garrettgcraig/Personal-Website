@@ -25,6 +25,8 @@ export function sessionParams(photo, size, options, origin) {
   const border = needsBorder(photo) ? " Printed whole, with white borders." : "";
   const params = {
     mode: "payment",
+    // Charge the dollar price shown on the site; Stripe would otherwise convert it for buyers abroad.
+    "adaptive_pricing[enabled]": "false",
     success_url: `${origin}/photography?print=ordered`,
     cancel_url: `${origin}/photography?photo=${photo.id}`,
     "line_items[0][quantity]": "1",

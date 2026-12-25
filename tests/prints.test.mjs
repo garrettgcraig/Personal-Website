@@ -48,6 +48,7 @@ test("price and photo come from the site, not the request", async () => {
   assert.equal(sent.get("payment_intent_data[metadata][photo_id]"), "1");
   assert.equal(sent.get("shipping_address_collection[allowed_countries][0]"), "US");
   assert.equal(sent.get("automatic_tax[enabled]"), null);
+  assert.equal(sent.get("adaptive_pricing[enabled]"), "false");
 });
 
 test("tax is added on top once switched on", () => {
