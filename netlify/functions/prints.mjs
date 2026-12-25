@@ -3,7 +3,7 @@
 //   POST /api/prints  {photo, size} -> {url} of a Stripe Checkout page
 //
 // Needs one environment variable in Netlify (Site configuration > Environment variables):
-//   STRIPE_PRINTS_KEY  a restricted Stripe key with only Checkout Sessions: Write.
+//   STRIPE_PRINTS_KEY  a Stripe secret key with one custom permission, Checkout Sessions: Write.
 //                      Without it the pages show no buy button. A test key works
 //                      on deploy previews only.
 import albums from "../../data/photos.json" with { type: "json" };
