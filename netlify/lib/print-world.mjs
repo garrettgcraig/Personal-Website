@@ -5,17 +5,18 @@
 //   FLICKR_API_KEY, FLICKR_API_SECRET, FLICKR_OAUTH_TOKEN, FLICKR_OAUTH_TOKEN_SECRET
 //                       read-only sign-in for the full-size files (scripts/flickr_by_date.py auth)
 //   PRINTS_EMAIL_TO     where to write when an order needs a person, and where buyers' replies go
-//   RESEND_API_KEY, DEVEREUX_EMAIL_FROM  shared with the Devereux alerts
+//   RESEND_API_KEY      shared with the Devereux alerts
 // Nothing is sent to the lab until all of them are set.
 import { getStore } from "@netlify/blobs";
 import albums from "../../data/photos.json" with { type: "json" };
 import options from "../../data/prints.json" with { type: "json" };
 
+const SENDER = "prints@garrettgcraig.com"; // garrettgcraig.com is set up for sending in Resend
+
 const env = (name) => Netlify.env.get(name) || "";
 
 export function world(context) {
   const production = context.deploy?.context === "production";
-  const sender = env("DEVEREUX_EMAIL_FROM").match(/[^<>\s]+@[^<>\s]+/)?.[0];
   const send = async ({ name, to, subject, text, key }) => {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -25,7 +26,7 @@ export function world(context) {
         ...(key && { "Idempotency-Key": key }), // the same email never goes out twice
       },
       body: JSON.stringify({
-        from: `${name} <${sender}>`, to, reply_to: env("PRINTS_EMAIL_TO"),
+        from: `${name} <${SENDER}>`, to, reply_to: env("PRINTS_EMAIL_TO"),
         subject: production ? subject : `[Test] ${subject}`, text,
       }),
     });
@@ -38,7 +39,7 @@ export function world(context) {
     origin: production ? "https://garrettgcraig.com" : `https://${context.deploy.id}--${context.site.name}.netlify.app`,
     stripeKey: env("STRIPE_PRINTS_KEY"),
     labKey: env("WHCC_API_KEY"),
-    emailTo: sender && env("RESEND_API_KEY") && env("PRINTS_EMAIL_TO"),
+    emailTo: env("RESEND_API_KEY") && env("PRINTS_EMAIL_TO"),
     flickr: {
       key: env("FLICKR_API_KEY"), secret: env("FLICKR_API_SECRET"),
       token: env("FLICKR_OAUTH_TOKEN"), tokenSecret: env("FLICKR_OAUTH_TOKEN_SECRET"),
