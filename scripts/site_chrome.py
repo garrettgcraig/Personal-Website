@@ -14,8 +14,8 @@ NAV_START, NAV_END = '<!-- NAV -->', '<!-- /NAV -->'
 LINKS = [
     ('projects.html', 'Projects'),
     ('research.html', 'Research'),
-    ('trail-log.html', 'Trail Log'),
     ('photography.html', 'Photography'),
+    ('trail-log.html', 'Trail Log'),
 ]
 
 MARK = (
