@@ -16,6 +16,10 @@ export const LAB = {
 const PRODUCT = "photo-print";
 const LOOK_BACK = 14 * 86400; // seconds of paid orders to look through
 const MAX_TRIES = 8; // about two hours
+// Netlify stops a scheduled run at 30 seconds, and WHCC can take a few seconds
+// to answer. No request starts after STOP_AFTER; the next run carries on.
+const STOP_AFTER = 18000;
+const ANSWER_WITHIN = 9000;
 
 // The order can't go through as it stands, so trying again won't help.
 export class NeedsGarrett extends Error {}
@@ -68,8 +72,10 @@ export async function originalUrl(photoId, { flickr, fetch }) {
 
 // ------------------------------------------------------------------ WHCC
 async function lab(world, method, path, body, headers = {}) {
+  if (Date.now() > world.stopAt) throw new Error("Out of time, the next run carries on");
   const r = await world.fetch(LAB[world.production ? "live" : "test"] + path, {
     method,
+    signal: AbortSignal.timeout(ANSWER_WITHIN),
     headers: {
       Authorization: `Bearer ${world.labKey}`,
       "WHCC-API-Version": "2026-10",
@@ -188,8 +194,9 @@ async function advance(session, order, world) {
     if (["placed", "shipped"].includes(sub.status)) {
       // The buyer's address isn't needed here once the lab has it.
       await save({ state: "placed", placed: world.now, body: undefined });
+      console.log(`Print order ${session.id}: ${sub.status}, WHCC submission ${id}, lab cost $${(order.cost / 100).toFixed(2)}`);
     } else if (["staged", "submitting"].includes(sub.status)) {
-      throw new Error("WHCC is still placing the order");
+      throw new Error(`WHCC is still placing the order (${sub.status})`);
     } else {
       const codes = (sub.orders ?? []).map((o) => o.failure?.code).filter(Boolean).join(", ");
       throw new NeedsGarrett(`WHCC reports the order as ${sub.status}${codes ? ` (${codes})` : ""}`);
@@ -236,9 +243,9 @@ export async function run(world) {
   }
 
   const counts = { placed: 0, waiting: 0, attention: 0 };
-  const began = Date.now();
+  world = { ...world, stopAt: Date.now() + STOP_AFTER };
   for (const session of await paidOrders(world, Math.max(start.at, world.now - LOOK_BACK))) {
-    if (Date.now() - began > 12000) break; // Netlify stops a scheduled run at 30 seconds
+    if (Date.now() > world.stopAt) break;
     const order = (await store.get(`order/${session.id}`, { type: "json" })) ?? {};
     if (order.state === "placed" || order.state === "attention") continue;
     try {

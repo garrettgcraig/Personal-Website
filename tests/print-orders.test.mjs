@@ -114,6 +114,22 @@ test("orders the lab can't take are emailed once, never submitted", async () => 
   }
 });
 
+test("a slow lab stops the run in time, and the next run carries on", async (c) => {
+  c.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const slow = (answer) => () => { c.mock.timers.tick(5000); return answer; };
+  const t = setup({ lab: {
+    "GET product": slow(product),
+    "POST configured": slow({ items: [{ configuredProductId: "cp1", status: "processing" }] }),
+    "GET configured": slow({ items: [{ configuredProductId: "cp1", status: "ready" }] }),
+    "POST calculate": slow({ validation: { isValidForSubmit: true }, totalPrice: { value: "40.70" } }),
+  } });
+  assert.equal((await run(t.world)).waiting, 1);
+  assert.ok(Date.now() <= 20000);
+  assert.equal((await run(t.world)).placed, 1);
+  assert.equal(t.calls.filter((x) => x.step === "POST configured").length, 1);
+  assert.equal(t.calls.filter((x) => x.step === "POST submit").length, 1);
+});
+
 test("a rejected or unanswered submission warns against printing twice", async () => {
   const t = setup({ lab: { "GET submission": () => ({ status: "failed", orders: [{ failure: { code: "rejected_by_whcc" } }] }) } });
   await run(t.world);
