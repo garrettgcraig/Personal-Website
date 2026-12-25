@@ -13,6 +13,12 @@
      "Shoshone National Forest"
     ]
    ],
+   "Agassiz Wilderness": [
+    [
+     "refuge",
+     "Agassiz National Wildlife Refuge"
+    ]
+   ],
    "Agua Tibia Wilderness": [
     [
      "national_forest",
@@ -23,6 +29,12 @@
     [
      "national_forest",
      "Gila National Forest"
+    ]
+   ],
+   "Aleutian Islands Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Alexander Springs Wilderness": [
@@ -55,6 +67,12 @@
     [
      "national_forest",
      "Bitterroot National Forest"
+    ]
+   ],
+   "Andreafsky Wilderness": [
+    [
+     "refuge",
+     "Yukon Delta National Wildlife Refuge"
     ]
    ],
    "Ansel Adams Wilderness": [
@@ -163,10 +181,22 @@
      "Daniel Boone National Forest"
     ]
    ],
+   "Becharof Wilderness": [
+    [
+     "refuge",
+     "Becharof National Wildlife Refuge"
+    ]
+   ],
    "Bell Mountain Wilderness": [
     [
      "national_forest",
      "Mark Twain National Forest"
+    ]
+   ],
+   "Bering Sea Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Big Branch Wilderness": [
@@ -197,6 +227,12 @@
     [
      "national_forest",
      "Hiawatha National Forest"
+    ]
+   ],
+   "Big Lake Wilderness": [
+    [
+     "refuge",
+     "Big Lake National Wildlife Refuge"
     ]
    ],
    "Big Laurel Branch Wilderness": [
@@ -257,6 +293,12 @@
      "Ouachita National Forest"
     ]
    ],
+   "Blackbeard Island Wilderness": [
+    [
+     "refuge",
+     "Blackbeard Island National Wildlife Refuge"
+    ]
+   ],
    "Blackjack Springs Wilderness": [
     [
      "national_forest",
@@ -283,6 +325,18 @@
     [
      "national_forest",
      "Helena-Lewis and Clark National Forest"
+    ]
+   ],
+   "Bogoslof Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
+    ]
+   ],
+   "Bosque del Apache Wilderness": [
+    [
+     "refuge",
+     "Bosque del Apache National Wildlife Refuge"
     ]
    ],
    "Boulder Creek Wilderness": [
@@ -333,6 +387,12 @@
      "Green Mountain and Finger Lakes National Forests"
     ]
    ],
+   "Breton Wilderness": [
+    [
+     "refuge",
+     "Breton National Wildlife Refuge"
+    ]
+   ],
    "Bridge Canyon Wilderness": [
     [
      "nps",
@@ -349,6 +409,12 @@
     [
      "national_forest",
      "Bridger-Teton National Forest"
+    ]
+   ],
+   "Brigantine Wilderness": [
+    [
+     "refuge",
+     "Edwin B. Forsythe National Wildlife Refuge"
     ]
    ],
    "Bristol Cliffs Wilderness": [
@@ -415,6 +481,12 @@
      "Arapaho and Roosevelt National Forests"
     ]
    ],
+   "Cabeza Prieta Wilderness": [
+    [
+     "refuge",
+     "Cabeza Prieta National Wildlife Refuge"
+    ]
+   ],
    "Cabinet Mountains Wilderness": [
     [
      "national_forest",
@@ -437,6 +509,12 @@
     [
      "national_forest",
      "Ouachita National Forest"
+    ]
+   ],
+   "Cape Romain Wilderness": [
+    [
+     "refuge",
+     "Cape Romain National Wildlife Refuge"
     ]
    ],
    "Capitan Mountains Wilderness": [
@@ -503,10 +581,22 @@
      "Prescott National Forest"
     ]
    ],
+   "Cedar Keys Wilderness": [
+    [
+     "refuge",
+     "Cedar Keys National Wildlife Refuge"
+    ]
+   ],
    "Chama River Canyon Wilderness": [
     [
      "national_forest",
      "Santa Fe National Forest"
+    ]
+   ],
+   "Chamisso Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Chanchelulla Wilderness": [
@@ -519,6 +609,18 @@
     [
      "national_forest",
      "Hoosier National Forest"
+    ]
+   ],
+   "Chase Lake Wilderness": [
+    [
+     "refuge",
+     "Chase Lake National Wildlife Refuge"
+    ]
+   ],
+   "Chassahowitzka Wilderness": [
+    [
+     "refuge",
+     "Chassahowitzka National Wildlife Refuge"
     ]
    ],
    "Cheaha Wilderness": [
@@ -651,6 +753,12 @@
     [
      "national_forest",
      "Dixie National Forest"
+    ]
+   ],
+   "Crab Orchard Wilderness": [
+    [
+     "refuge",
+     "Crab Orchard National Wildlife Refuge"
     ]
    ],
    "Cranberry Wilderness": [
@@ -871,6 +979,12 @@
      "Apache-Sitgreaves National Forests"
     ]
    ],
+   "Farallon Wilderness": [
+    [
+     "refuge",
+     "Farallon Islands National Wildlife Refuge"
+    ]
+   ],
    "Fitzpatrick Wilderness": [
     [
      "national_forest",
@@ -893,10 +1007,34 @@
      "Ouachita National Forest"
     ]
    ],
+   "Florida Keys Wilderness": [
+    [
+     "refuge",
+     "Great White Heron National Wildlife Refuge"
+    ],
+    [
+     "refuge",
+     "Key West National Wildlife Refuge"
+    ],
+    [
+     "refuge",
+     "National Key Deer Refuge"
+    ]
+   ],
    "Forrester Island Wilderness": [
     [
      "national_forest",
      "Tongass National Forest"
+    ],
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
+    ]
+   ],
+   "Fort Niobrara Wilderness": [
+    [
+     "refuge",
+     "Fort Niobrara National Wildlife Refuge"
     ]
    ],
    "Fossil Ridge Wilderness": [
@@ -1091,6 +1229,12 @@
      "GRSA"
     ]
    ],
+   "Great Swamp National Wildlife Refuge Wilderness": [
+    [
+     "refuge",
+     "Great Swamp National Wildlife Refuge"
+    ]
+   ],
    "Greenhorn Mountain Wilderness": [
     [
      "national_forest",
@@ -1131,6 +1275,18 @@
     [
      "national_forest",
      "Cleveland National Forest"
+    ]
+   ],
+   "Havasu Wilderness": [
+    [
+     "refuge",
+     "Havasu National Wildlife Refuge"
+    ]
+   ],
+   "Hazy Islands Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Headwaters Wilderness": [
@@ -1239,6 +1395,12 @@
      "George Washington and Jefferson National Forest"
     ]
    ],
+   "Huron Islands Wilderness": [
+    [
+     "refuge",
+     "Huron National Wildlife Refuge"
+    ]
+   ],
    "Hurricane Creek Wilderness": [
     [
      "national_forest",
@@ -1249,6 +1411,12 @@
     [
      "national_forest",
      "Medicine Bow-Routt National Forest"
+    ]
+   ],
+   "Imperial Refuge Wilderness": [
+    [
+     "refuge",
+     "Imperial National Wildlife Refuge"
     ]
    ],
    "Indian Heaven Wilderness": [
@@ -1269,6 +1437,12 @@
      "Arapaho and Roosevelt National Forests"
     ]
    ],
+   "Innoko Wilderness": [
+    [
+     "refuge",
+     "Innoko National Wildlife Refuge"
+    ]
+   ],
    "Irish Wilderness": [
     [
      "national_forest",
@@ -1281,10 +1455,28 @@
      "Lassen National Forest"
     ]
    ],
+   "Island Bay Wilderness": [
+    [
+     "refuge",
+     "Island Bay National Wildlife Refuge"
+    ]
+   ],
    "Isle Royale Wilderness": [
     [
      "nps",
      "ISRO"
+    ]
+   ],
+   "Izembek Wilderness": [
+    [
+     "refuge",
+     "Izembek National Wildlife Refuge"
+    ]
+   ],
+   "J.N. \"Ding\" Darling Wilderness": [
+    [
+     "refuge",
+     "J. N. \"Ding\" Darling National Wildlife Refuge"
     ]
    ],
    "James Peak Wilderness": [
@@ -1409,6 +1601,12 @@
      "KATM"
     ]
    ],
+   "Kenai Wilderness": [
+    [
+     "refuge",
+     "Kenai National Wildlife Refuge"
+    ]
+   ],
    "Kendrick Mountain Wilderness": [
     [
      "national_forest",
@@ -1437,10 +1635,22 @@
      "KOVA"
     ]
    ],
+   "Kofa Wilderness": [
+    [
+     "refuge",
+     "Kofa National Wildlife Refuge"
+    ]
+   ],
    "Kootznoowoo Wilderness": [
     [
      "national_forest",
      "Tongass National Forest"
+    ]
+   ],
+   "Koyukuk Wilderness": [
+    [
+     "refuge",
+     "Koyukuk National Wildlife Refuge"
     ]
    ],
    "Kuiu Wilderness": [
@@ -1459,10 +1669,22 @@
      "Rio Grande National Forest"
     ]
    ],
+   "Lacassine Wilderness": [
+    [
+     "refuge",
+     "Lacassine National Wildlife Refuge"
+    ]
+   ],
    "Lake Chelan-Sawtooth Wilderness": [
     [
      "national_forest",
      "Okanogan-Wenatchee National Forest"
+    ]
+   ],
+   "Lake Woodruff Wilderness": [
+    [
+     "refuge",
+     "Lake Woodruff National Wildlife Refuge"
     ]
    ],
    "Lassen Volcanic Wilderness": [
@@ -1587,6 +1809,12 @@
      "Pike and San Isabel National Forests"
     ]
    ],
+   "Lostwood Wilderness": [
+    [
+     "refuge",
+     "Lostwood National Wildlife Refuge"
+    ]
+   ],
    "Lusk Creek Wilderness": [
     [
      "national_forest",
@@ -1683,6 +1911,12 @@
      "Ottawa National Forest"
     ]
    ],
+   "Medicine Lake Wilderness": [
+    [
+     "refuge",
+     "Medicine Lake National Wildlife Refuge"
+    ]
+   ],
    "Menagerie Wilderness": [
     [
      "national_forest",
@@ -1693,6 +1927,12 @@
     [
      "nps",
      "MEVE"
+    ]
+   ],
+   "Michigan Islands Wilderness": [
+    [
+     "refuge",
+     "Michigan Islands National Wildlife Refuge"
     ]
    ],
    "Middle Prong Wilderness": [
@@ -1717,6 +1957,12 @@
     [
      "national_forest",
      "Coronado National Forest"
+    ]
+   ],
+   "Mingo Wilderness": [
+    [
+     "refuge",
+     "Mingo National Wildlife Refuge"
     ]
    ],
    "Mission Mountains Wilderness": [
@@ -1751,6 +1997,12 @@
      "Stanislaus National Forest"
     ]
    ],
+   "Mollie Beattie Wilderness": [
+    [
+     "refuge",
+     "Arctic National Wildlife Refuge"
+    ]
+   ],
    "Monarch Wilderness": [
     [
      "national_forest",
@@ -1761,6 +2013,12 @@
      "Sierra National Forest"
     ]
    ],
+   "Monomoy Wilderness": [
+    [
+     "refuge",
+     "Monomoy National Wildlife Refuge"
+    ]
+   ],
    "Monument Rock Wilderness": [
     [
      "national_forest",
@@ -1769,6 +2027,18 @@
     [
      "national_forest",
      "Wallowa-Whitman National Forest"
+    ]
+   ],
+   "Moosehorn (Baring Unit) Wilderness": [
+    [
+     "refuge",
+     "Moosehorn National Wildlife Refuge"
+    ]
+   ],
+   "Moosehorn Wilderness": [
+    [
+     "refuge",
+     "Moosehorn National Wildlife Refuge"
     ]
    ],
    "Mount Adams Wilderness": [
@@ -2035,10 +2305,28 @@
      "Six Rivers National Forest"
     ]
    ],
+   "Nunivak Wilderness": [
+    [
+     "refuge",
+     "Yukon Delta National Wildlife Refuge"
+    ]
+   ],
+   "Okefenokee Wilderness": [
+    [
+     "refuge",
+     "Okefenokee National Wildlife Refuge"
+    ]
+   ],
    "Opal Creek Wilderness": [
     [
      "national_forest",
      "Willamette National Forest"
+    ]
+   ],
+   "Oregon Islands Wilderness": [
+    [
+     "refuge",
+     "Oregon Islands National Wildlife Refuge"
     ]
    ],
    "Organ Pipe Cactus Wilderness": [
@@ -2093,6 +2381,12 @@
      "Okanogan-Wenatchee National Forest"
     ]
    ],
+   "Passage Key Wilderness": [
+    [
+     "refuge",
+     "Passage Key National Wildlife Refuge"
+    ]
+   ],
    "Pecos Wilderness": [
     [
      "national_forest",
@@ -2101,6 +2395,12 @@
     [
      "national_forest",
      "Santa Fe National Forest"
+    ]
+   ],
+   "Pelican Island Wilderness": [
+    [
+     "refuge",
+     "Pelican Island National Wildlife Refuge"
     ]
    ],
    "Pemigewasset Wilderness": [
@@ -2309,6 +2609,12 @@
      "Rogue River-Siskiyou National Forests"
     ]
    ],
+   "Red Rock Lakes Wilderness": [
+    [
+     "refuge",
+     "Red Rock Lakes National Wildlife Refuge"
+    ]
+   ],
    "Red Rock-Secret Mountain Wilderness": [
     [
      "national_forest",
@@ -2427,6 +2733,12 @@
      "SAGU"
     ]
    ],
+   "Saint Lazaria Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
+    ]
+   ],
    "Saint Mary's Wilderness": [
     [
      "national_forest",
@@ -2455,6 +2767,12 @@
      "Tonto National Forest"
     ]
    ],
+   "Salt Creek Wilderness": [
+    [
+     "refuge",
+     "Bitter Lake National Wildlife Refuge"
+    ]
+   ],
    "Salt River Canyon Wilderness": [
     [
      "national_forest",
@@ -2477,6 +2795,12 @@
     [
      "national_forest",
      "San Bernardino National Forest"
+    ]
+   ],
+   "San Juan Wilderness": [
+    [
+     "refuge",
+     "San Juan Islands National Wildlife Refuge"
     ]
    ],
    "San Mateo Canyon Wilderness": [
@@ -2569,6 +2893,12 @@
      "Lolo National Forest"
     ]
    ],
+   "Selawik Wilderness": [
+    [
+     "refuge",
+     "Selawik National Wildlife Refuge"
+    ]
+   ],
    "Selway-Bitterroot Wilderness": [
     [
      "national_forest",
@@ -2577,6 +2907,18 @@
     [
      "national_forest",
      "Nez Perce-Clearwater National Forest"
+    ]
+   ],
+   "Semidi Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
+    ]
+   ],
+   "Seney Wilderness": [
+    [
+     "refuge",
+     "Seney National Wildlife Refuge"
     ]
    ],
    "Sequoia-Kings Canyon Wilderness": [
@@ -2641,6 +2983,12 @@
     [
      "national_forest",
      "Los Padres National Forest"
+    ]
+   ],
+   "Simeonof Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Sipsey Wilderness": [
@@ -2769,6 +3117,12 @@
      "LAKE"
     ]
    ],
+   "St. Marks Wilderness": [
+    [
+     "refuge",
+     "St. Marks National Wildlife Refuge"
+    ]
+   ],
    "Stephen Mather Wilderness": [
     [
      "nps",
@@ -2819,6 +3173,12 @@
      "Tonto National Forest"
     ]
    ],
+   "Swanquarter Wilderness": [
+    [
+     "refuge",
+     "Swanquarter National Wildlife Refuge"
+    ]
+   ],
    "Sycamore Canyon Wilderness": [
     [
      "national_forest",
@@ -2843,6 +3203,12 @@
     [
      "national_forest",
      "Humboldt-Toiyabe National Forest"
+    ]
+   ],
+   "Tamarac Wilderness": [
+    [
+     "refuge",
+     "Tamarac National Wildlife Refuge"
     ]
    ],
    "Tatoosh Wilderness": [
@@ -2881,6 +3247,12 @@
      "Lassen National Forest"
     ]
    ],
+   "Three Arch Rocks Wilderness": [
+    [
+     "refuge",
+     "Three Arch Rocks National Wildlife Refuge"
+    ]
+   ],
    "Three Ridges Wilderness": [
     [
      "national_forest",
@@ -2901,6 +3273,12 @@
     [
      "national_forest",
      "George Washington and Jefferson National Forest"
+    ]
+   ],
+   "Togiak Wilderness": [
+    [
+     "refuge",
+     "Togiak National Wildlife Refuge"
     ]
    ],
    "Tracy Arm-Fords Terror Wilderness": [
@@ -2941,10 +3319,22 @@
      "National Forests in Texas"
     ]
    ],
+   "Tuxedni Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
+    ]
+   ],
    "Twin Peaks Wilderness": [
     [
      "national_forest",
      "Uinta-Wasatch-Cache National Forest"
+    ]
+   ],
+   "UL Bend Wilderness": [
+    [
+     "refuge",
+     "UL Bend National Wildlife Refuge"
     ]
    ],
    "Unaka Mountain Wilderness": [
@@ -2957,6 +3347,12 @@
     [
      "national_forest",
      "Grand Mesa, Uncompahgre and Gunnison National Forests"
+    ]
+   ],
+   "Unimak Wilderness": [
+    [
+     "refuge",
+     "Alaska Maritime National Wildlife Refuge"
     ]
    ],
    "Upland Island Wilderness": [
@@ -3025,6 +3421,20 @@
      "Shoshone National Forest"
     ]
    ],
+   "Washington Islands Wilderness": [
+    [
+     "refuge",
+     "Copalis National Wildlife Refuge"
+    ],
+    [
+     "refuge",
+     "Flattery Rocks National Wildlife Refuge"
+    ],
+    [
+     "refuge",
+     "Quillayute Needles National Wildlife Refuge"
+    ]
+   ],
    "Welcome Creek Wilderness": [
     [
      "national_forest",
@@ -3071,6 +3481,12 @@
      "Grand Mesa, Uncompahgre and Gunnison National Forests"
     ]
    ],
+   "West Sister Island Wilderness": [
+    [
+     "refuge",
+     "West Sister Island National Wildlife Refuge"
+    ]
+   ],
    "Wet Beaver Wilderness": [
     [
      "national_forest",
@@ -3101,6 +3517,12 @@
      "Humboldt-Toiyabe National Forest"
     ]
    ],
+   "Wichita Mountains Wilderness": [
+    [
+     "refuge",
+     "Wichita Mountains Wildlife Refuge"
+    ]
+   ],
    "Wild River Wilderness": [
     [
      "national_forest",
@@ -3129,10 +3551,26 @@
      "Caribou-Targhee National Forest"
     ]
    ],
+   "Wisconsin Islands Wilderness": [
+    [
+     "refuge",
+     "Gravel Island National Wildlife Refuge"
+    ],
+    [
+     "refuge",
+     "Green Bay National Wildlife Refuge"
+    ]
+   ],
    "Withington Wilderness": [
     [
      "national_forest",
      "Cibola National Forest"
+    ]
+   ],
+   "Wolf Island Wilderness": [
+    [
+     "refuge",
+     "Wolf Island National Wildlife Refuge"
     ]
    ],
    "Wonder Mountain Wilderness": [
@@ -3236,6 +3674,7 @@
     ]
    ]
   },
-  "national_forest": {}
+  "national_forest": {},
+  "refuge": {}
  }
 }

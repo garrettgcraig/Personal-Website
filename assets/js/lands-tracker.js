@@ -32,6 +32,16 @@
 			dotColor: "#3565a0",
 			label: "Nat'l Forest",
 			pane: "lands-forest"
+		},
+		refuge: {
+			file: "data/refuges.geojson",
+			keyProp: "name",
+			storageKey: "lands_visited_refuge",
+			colorUnvisited: "#7a4a9e",
+			colorVisited: "#d58cf0",
+			dotColor: "#7a4a9e",
+			label: "Refuge",
+			pane: "lands-refuge"
 		}
 	};
 
@@ -41,7 +51,7 @@
 	var featureData = {};      // { layerType: { key: { name, state, acres, ... } } }
 	var geojsonLayers = {};    // { layerType: L.geoJSON layer group }
 	var allSearchItems = [];   // unified search index
-	var layerVisible = { wilderness: true, nps: true, national_forest: true };
+	var layerVisible = { wilderness: true, nps: true, national_forest: true, refuge: true };
 	var containment = LandsData.containmentIndex(null); // units wholly inside other units
 	var containmentLoaded = false;
 	var sortCol = "name";
@@ -508,7 +518,7 @@ document.getElementById('visited-tbody').addEventListener('keydown', function (e
 	var map = L.map("map", { zoomSnap: 0.5 }).setView([39.8, -98.5], 4);
 	// Fixed stacking, whatever order the files arrive in: forests at the bottom, wilderness on top,
 	// so a wilderness inside a forest or park stays clickable.
-	[["lands-forest", 401], ["lands-nps", 402], ["lands-wilderness", 403]].forEach(function (p) {
+	[["lands-forest", 401], ["lands-refuge", 402], ["lands-nps", 403], ["lands-wilderness", 404]].forEach(function (p) {
 		map.createPane(p[0]).style.zIndex = p[1];
 	});
 
@@ -559,6 +569,8 @@ new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getEl
 		} else if (layerType === "national_forest") {
 			if (props.region) html += 'Region ' + escHtml(props.region) + '<br>';
 			html += fmtNum(props.acres) + ' acres';
+		} else if (layerType === "refuge") {
+			html += escHtml(props.state || "") + '<br>' + fmtNum(props.acres) + ' acres';
 		}
 
 		html += '</div>';

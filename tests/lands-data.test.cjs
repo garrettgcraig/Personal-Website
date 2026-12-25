@@ -7,7 +7,7 @@ const scope = { window: {} };
 vm.runInNewContext(fs.readFileSync('assets/js/lands-wid-names.js', 'utf8'), scope);
 const widNames = scope.window.LANDS_WID_NAMES;
 const data = {};
-for (const [type, file, key] of [['wilderness', 'wilderness', 'name'], ['nps', 'nps', 'code'], ['national_forest', 'national_forests', 'name']]) {
+for (const [type, file, key] of [['wilderness', 'wilderness', 'name'], ['nps', 'nps', 'code'], ['national_forest', 'national_forests', 'name'], ['refuge', 'refuges', 'name']]) {
   data[type] = Object.create(null);
   for (const f of JSON.parse(fs.readFileSync(`data/${file}.geojson`)).features) {
     const p = f.properties;
@@ -43,7 +43,7 @@ test('name-only legacy exports and ambiguous names are handled conservatively', 
   assert.equal(matchImport(parseCSV('name\nSame'), ambiguous, {}).unmatched, 1);
 });
 test('every unit has a boundary to draw, in every layer', () => {
-  for (const file of ['wilderness', 'nps', 'national_forests']) {
+  for (const file of ['wilderness', 'nps', 'national_forests', 'refuges']) {
     const blank = JSON.parse(fs.readFileSync(`data/${file}.geojson`)).features
       .filter(f => !f.geometry?.coordinates?.length).map(f => f.properties.name);
     assert.deepEqual(blank, [], `${file} has units that cannot appear on the map`);
@@ -80,6 +80,15 @@ test('known containments are present and neighbors are not', () => {
   assert.deepEqual(up('wilderness', 'Buckhorn Wilderness'), ['Olympic National Forest']);
   // Nearest container only: Lava Beds NM lies inside Modoc NF, so the wilderness lists just the monument.
   assert.deepEqual(up('wilderness', 'Lava Beds Wilderness'), ['LABE']);
+});
+test('refuges load, match on import, and contain their wilderness areas', () => {
+  assert.ok(Object.keys(data.refuge).length > 540);
+  for (const name of ['Montezuma', 'Iroquois', 'Wertheim']) assert.equal(data.refuge[`${name} National Wildlife Refuge`].state, 'NY');
+  assert.deepEqual(matchImport(parseCSV('type,key\nrefuge,Iroquois National Wildlife Refuge'), data, widNames).matches, [{ type: 'refuge', key: 'Iroquois National Wildlife Refuge' }]);
+  const up = (key) => index.get(index.up, { type: 'wilderness', key }).map(c => c.key).sort();
+  assert.deepEqual(up('Okefenokee Wilderness'), ['Okefenokee National Wildlife Refuge']);
+  assert.deepEqual(up('Farallon Wilderness'), ['Farallon Islands National Wildlife Refuge']);
+  assert.equal(up('Florida Keys Wilderness').length, 3);
 });
 test('a single container is marked, following containers of containers', () => {
   const visited = sets({ wilderness: [], nps: [], national_forest: [] });

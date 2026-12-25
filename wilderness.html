@@ -10,12 +10,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<!-- SEO -->
-		<meta name="description" content="Track your visits to 1,350+ U.S. wilderness areas, national parks, and national forests on an interactive map." />
+		<meta name="description" content="Track your visits to 1,880+ U.S. wilderness areas, national parks, national forests, and wildlife refuges on an interactive map." />
 		<link rel="canonical" href="https://garrettgcraig.com/wilderness" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Garrett G. Craig" />
 		<meta property="og:title" content="Public Lands Tracker" />
-		<meta property="og:description" content="Track your visits to 1,350+ U.S. wilderness areas, national parks, and national forests on an interactive map." />
+		<meta property="og:description" content="Track your visits to 1,880+ U.S. wilderness areas, national parks, national forests, and wildlife refuges on an interactive map." />
 		<meta property="og:url" content="https://garrettgcraig.com/wilderness" />
 		<meta property="og:image" content="https://garrettgcraig.com/images/og-card.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
@@ -71,6 +71,11 @@
 												<input type="checkbox" checked data-layer="national_forest" />
 												<span class="layer-name">National Forests</span>
 												<span class="layer-count" id="count-national_forest">0 / 0</span>
+											</label>
+											<label class="layer-toggle" style="--layer-color: #7a4a9e;">
+												<input type="checkbox" checked data-layer="refuge" />
+												<span class="layer-name">Wildlife Refuges</span>
+												<span class="layer-count" id="count-refuge">0 / 0</span>
 											</label>
 										</div>
 
@@ -174,24 +179,32 @@
 										<div class="legend-group">
 											<span class="legend-group-label">Wilderness</span>
 											<div class="legend-row">
-												<span><span class="legend-dot" style="background:#4a7c59;"></span>Unvisited</span>
-												<span><span class="legend-dot" style="background:#a8d84e;"></span>Visited</span>
+												<span><span class="legend-dot" style="background:#4a7c59;"></span><span class="legend-word">Unvisited</span></span>
+												<span><span class="legend-dot" style="background:#a8d84e;"></span><span class="legend-word">Visited</span></span>
 											</div>
 										</div>
 										<div class="legend-group">
 											<span class="legend-group-label">NPS</span>
 											<div class="legend-row">
-												<span><span class="legend-dot" style="background:#8B4513;"></span>Unvisited</span>
-												<span><span class="legend-dot" style="background:#e8a735;"></span>Visited</span>
+												<span><span class="legend-dot" style="background:#8B4513;"></span><span class="legend-word">Unvisited</span></span>
+												<span><span class="legend-dot" style="background:#e8a735;"></span><span class="legend-word">Visited</span></span>
 											</div>
 										</div>
 										<div class="legend-group">
 											<span class="legend-group-label">Nat'l Forest</span>
 											<div class="legend-row">
-												<span><span class="legend-dot" style="background:#3565a0;"></span>Unvisited</span>
-												<span><span class="legend-dot" style="background:#5cb3e8;"></span>Visited</span>
+												<span><span class="legend-dot" style="background:#3565a0;"></span><span class="legend-word">Unvisited</span></span>
+												<span><span class="legend-dot" style="background:#5cb3e8;"></span><span class="legend-word">Visited</span></span>
 											</div>
 										</div>
+										<div class="legend-group">
+											<span class="legend-group-label">Refuge</span>
+											<div class="legend-row">
+												<span><span class="legend-dot" style="background:#7a4a9e;"></span><span class="legend-word">Unvisited</span></span>
+												<span><span class="legend-dot" style="background:#d58cf0;"></span><span class="legend-word">Visited</span></span>
+											</div>
+										</div>
+										<div class="legend-key">Dark: unvisited. Bright: visited.</div>
 									</div>
 								</div>
 

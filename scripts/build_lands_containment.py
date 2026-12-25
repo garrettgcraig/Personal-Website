@@ -2,7 +2,7 @@
 """Precompute which public-lands units lie wholly inside other units.
 
 The tracker on /wilderness auto-marks the containing units when a visitor marks a
-smaller one. This script reads the three bundled boundary layers and writes
+smaller one. This script reads the four bundled boundary layers and writes
 data/lands-containment.json, which the browser loads alongside them.
 
 A unit A counts as inside the units that overlap it when
@@ -48,6 +48,7 @@ LAYERS = [
     ("wilderness", "data/wilderness.geojson", "name"),
     ("nps", "data/nps.geojson", "code"),
     ("national_forest", "data/national_forests.geojson", "name"),
+    ("refuge", "data/refuges.geojson", "name"),
 ]
 OUT = ROOT / "data" / "lands-containment.json"
 
@@ -57,9 +58,25 @@ MAX_OUTSIDE_RAW = 0.10  # share of A that may fall outside the containers with n
 CORE_M = 500            # how far an overlap is shrunk to tell real overlap from edge slop
 MIN_CORE_SHARE = 0.01   # share of A a shrunk overlap must keep for B to be listed
 CAN_CONTAIN = {         # container layer types allowed for each layer type
-    "wilderness": {"nps", "national_forest"},
+    "wilderness": {"nps", "national_forest", "refuge"},
     "nps": {"national_forest"},
     "national_forest": {"nps"},
+    "refuge": set(),            # refuges beside or under a park or forest are separate visits
+}
+
+# Wilderness areas made of small islands (or marsh) whose simplified outlines miss their refuge's.
+# The Fish and Wildlife Service manages each as part of these refuges.
+REFUGES_OF = {
+    "Bogoslof Wilderness": ["Alaska Maritime"], "Hazy Islands Wilderness": ["Alaska Maritime"],
+    "Saint Lazaria Wilderness": ["Alaska Maritime"], "Breton Wilderness": ["Breton"],
+    "Brigantine Wilderness": ["Edwin B. Forsythe"], "Farallon Wilderness": ["Farallon Islands"],
+    "Florida Keys Wilderness": ["Great White Heron", "Key West", "National Key Deer Refuge"],
+    "Island Bay Wilderness": ["Island Bay"], "Lake Woodruff Wilderness": ["Lake Woodruff"],
+    "Michigan Islands Wilderness": ["Michigan Islands"], "Oregon Islands Wilderness": ["Oregon Islands"],
+    "San Juan Wilderness": ["San Juan Islands"], "Swanquarter Wilderness": ["Swanquarter"],
+    "Three Arch Rocks Wilderness": ["Three Arch Rocks"],
+    "Washington Islands Wilderness": ["Copalis", "Flattery Rocks", "Quillayute Needles"],
+    "Wisconsin Islands Wilderness": ["Gravel Island", "Green Bay"], "Wolf Island Wilderness": ["Wolf Island"],
 }
 
 to_albers = Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True).transform
@@ -136,7 +153,13 @@ def nearest(direct):
 
 def main():
     units = load_units()
-    contained = nearest(direct_containers(units))
+    direct = direct_containers(units)
+    for name, refuges in REFUGES_OF.items():
+        direct[("wilderness", name)] = {
+            ("refuge", r if r.endswith("Refuge") else r + " National Wildlife Refuge") for r in refuges}
+    known = {(u["type"], u["key"]) for u in units}
+    assert all(c in known for cs in direct.values() for c in cs), "REFUGES_OF names an unknown refuge"
+    contained = nearest(direct)
     out = {layer_type: {} for layer_type, _, _ in LAYERS}
     for (layer_type, key) in sorted(contained):
         out[layer_type][key] = sorted([t, k] for t, k in contained[(layer_type, key)])
