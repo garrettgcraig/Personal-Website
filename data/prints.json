@@ -6,12 +6,10 @@
   "shipping_label": "US shipping",
   "delivery": "Usually arrives in 2 to 3 weeks",
   "collect_tax": false,
-  "min_ppi": 150,
-  "unknown_max_inches": 24,
   "sizes": [
-    { "id": "8x12",  "inches": [8, 12],  "price_cents": 3500 },
-    { "id": "12x18", "inches": [12, 18], "price_cents": 6000 },
-    { "id": "16x24", "inches": [16, 24], "price_cents": 11000 },
-    { "id": "20x30", "inches": [20, 30], "price_cents": 16000 }
+    { "id": "8x12",  "inches": [8, 12],  "min_ppi": 240, "price_cents": 3500 },
+    { "id": "12x18", "inches": [12, 18], "min_ppi": 240, "price_cents": 6000 },
+    { "id": "16x24", "inches": [16, 24], "min_ppi": 200, "price_cents": 11000 },
+    { "id": "20x30", "inches": [20, 30], "min_ppi": 180, "price_cents": 16000 }
   ]
 }
