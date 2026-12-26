@@ -18,9 +18,11 @@ const ids = (p) => sizesFor(p, options).map((s) => s.id);
 
 test("sizes follow the original's resolution", () => {
   assert.deepEqual(ids(photo), ["8x12", "12x18", "16x24", "20x30"]);
-  assert.deepEqual(ids({ ...photo, print_px: 3600 }), ["8x12", "12x18", "16x24"]);
-  assert.deepEqual(ids({ ...photo, print_px: 1000 }), []);
-  assert.deepEqual(ids({ ...photo, print_px: null }), ["8x12", "12x18", "16x24"]);
+  assert.deepEqual(ids({ ...photo, print_px: 5399 }), ["8x12", "12x18", "16x24"]);
+  assert.deepEqual(ids({ ...photo, print_px: 4799 }), ["8x12", "12x18"]);
+  assert.deepEqual(ids({ ...photo, print_px: 4319 }), ["8x12"]);
+  assert.deepEqual(ids({ ...photo, print_px: 2879 }), []);
+  assert.deepEqual(ids({ ...photo, print_px: null }), []);
 });
 
 test("size names turn with the photo, and odd shapes get borders", () => {
@@ -30,11 +32,13 @@ test("size names turn with the photo, and odd shapes get borders", () => {
   assert.equal(needsBorder({ width: 1600, height: 552 }), true);
 });
 
-test("every gallery photo can be bought", async () => {
-  for (const album of Object.values(albums)) {
-    for (const p of album.photos.filter((p) => !p.print_px)) {
-      const out = await checkout({ photo: p.id, size: "8x12" }, world({ albums }));
-      assert.equal(out.status, 200, p.id);
+test("every gallery photo has a pixel size, and checkout refuses sizes it can't support", async () => {
+  for (const p of Object.values(albums).flatMap((a) => a.photos)) {
+    assert.ok(p.print_px, `no print_px for ${p.id}`);
+    for (const size of options.sizes) {
+      const enough = p.print_px >= size.min_ppi * Math.max(...size.inches);
+      const out = await checkout({ photo: p.id, size: size.id }, world({ albums }));
+      assert.equal(out.status, enough ? 200 : 400, `${p.id} at ${size.id}`);
     }
   }
 });

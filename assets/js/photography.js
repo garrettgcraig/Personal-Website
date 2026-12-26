@@ -334,10 +334,16 @@
 			panel.setAttribute('aria-label', 'Buy a print');
 			panel.addEventListener('submit', buy);
 			lightbox.appendChild(panel);
+			offerPrint();
 		}).catch(function (error) {
 			// Photos still work without the shop.
 			console.error('Prints are unavailable:', error);
 		});
+	}
+
+	// No button on a photo without enough pixels for even the smallest print.
+	function offerPrint() {
+		if (shop) buyButton.hidden = !shown[current] || !shop.sizes.sizesFor(shown[current], shop.options).length;
 	}
 
 	function togglePanel(open) {
@@ -352,10 +358,6 @@
 		var options = shop.options;
 		var sizes = shop.sizes.sizesFor(photo, options);
 		panel.textContent = '';
-		if (!sizes.length) {
-			panel.appendChild(make('p', '', 'This photo’s file is too small to print well.'));
-			return;
-		}
 		var list = make('fieldset');
 		list.appendChild(make('legend', '', 'Print size'));
 		sizes.forEach(function (size, i) {
@@ -438,6 +440,7 @@
 		caption.textContent = photo.title ? photo.title + ', ' + monthAndYear(photo) : monthAndYear(photo);
 		counter.textContent = (current + 1) + ' / ' + shown.length;
 		flickrLink.href = photo.flickr;
+		offerPrint();
 		[1, -1].forEach(function (step) {
 			new Image().src = shown[(current + step + shown.length) % shown.length].large;
 		});

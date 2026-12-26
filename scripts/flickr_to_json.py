@@ -208,6 +208,11 @@ def main():
             "photos":            photos,
         }
 
+    # Without the originals' sizes, no print could be sold on the site.
+    if SIGNED_IN and not any(p["print_px"] for a in output.values() for p in a["photos"]):
+        print("\n✗ Flickr gave no original sizes. Leaving photos.json as it is.")
+        sys.exit(1)
+
     out_path = "photos.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)

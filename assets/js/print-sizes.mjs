@@ -9,13 +9,12 @@ export function needsBorder(photo) {
 	return Math.abs(ratio - 1.5) > 0.03;
 }
 
+// The sizes a photo has enough pixels for. print_px is the longest side of the
+// file on Flickr, after any cropping. Each size in data/prints.json sets its own
+// min_ppi: small prints are held close, so they need more detail than large ones.
+// A photo whose pixel size is unknown isn't sold.
 export function sizesFor(photo, options) {
-	return options.sizes.filter((size) => {
-		const longest = Math.max(...size.inches);
-		// Flickr doesn't always report the original's size; stay modest then.
-		if (!photo.print_px) return longest <= options.unknown_max_inches;
-		return photo.print_px / longest >= options.min_ppi;
-	});
+	return options.sizes.filter((size) => (photo.print_px || 0) / Math.max(...size.inches) >= size.min_ppi);
 }
 
 // "16 × 24 in", turned to match an upright photo.
