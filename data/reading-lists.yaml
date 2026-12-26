@@ -1,0 +1,229 @@
+# Bookshop.org reading lists shown on /reading-lists.
+# After editing: python scripts/build_reading_lists.py && python scripts/build_search_discovery.py
+# Each item: title, list (the slug after bookshop.org/lists/), note.
+sections:
+  - id: authors-like
+    title: Authors like your favorites
+    intro: For when you have read everything one writer has published. Most of the series picks start with book one.
+    groups:
+      - title: Mystery and crime
+        lists:
+          - title: Authors Like C.J. Box
+            list: authors-like-c-j-box
+            note: "Game wardens, park rangers and small-town sheriffs for Joe Pickett readers. Craig Johnson's Longmire is the first stop, then Paul Doiron and Nevada Barr."
+          - title: Authors Like William Kent Krueger
+            list: authors-like-william-kent-krueger
+            note: "North-country mysteries for Cork O'Connor fans, and quieter novels like Peace Like a River for anyone who came by way of Ordinary Grace."
+          - title: Authors Like Louise Penny
+            list: authors-like-louise-penny
+            note: "Village mysteries and thoughtful detectives to follow Inspector Gamache, from Donna Leon's Venice to Martin Walker's French market town."
+          - title: Authors Like Michael Connelly
+            list: authors-like-michael-connelly-nature-books
+            note: "Police procedurals and private eyes for Harry Bosch readers. Robert Crais, Walter Mosley and Raymond Chandler cover Los Angeles."
+          - title: Authors Like Agatha Christie
+            list: authors-like-agatha-christie
+            note: "Golden Age whodunits, two Japanese puzzle classics, and living writers who still play fair with the clues, Anthony Horowitz and Richard Osman among them."
+          - title: Authors Like Janet Evanovich
+            list: authors-like-janet-evanovich
+            note: "Funny mysteries with a heroine slightly out of her depth. Try Finlay Donovan, a single mom mistaken for a hit woman."
+          - title: Authors Like Tana French
+            list: authors-like-tana-french
+            note: "Slow, atmospheric crime novels that care as much about friendship as the murder, including Dervla McTiernan's Galway and Donna Tartt's The Secret History."
+      - title: Thrillers and suspense
+        lists:
+          - title: Authors Like Freida McFadden
+            list: authors-like-freida-mcfadden
+            note: "Quick psychological thrillers with narrators you shouldn't trust. B.A. Paris and Shari Lapena come closest to the pace of The Housemaid."
+          - title: Authors Like Gillian Flynn
+            list: authors-like-gillian-flynn
+            note: "Dark, sharp suspense for Gone Girl readers, from Patricia Highsmith's Tom Ripley to Oyinkan Braithwaite's My Sister, the Serial Killer."
+          - title: Authors Like Harlan Coben
+            list: authors-like-harlan-coben
+            note: "Ordinary suburbs, old secrets and a good twist. Linwood Barclay's No Time for Goodbye is the one to open first."
+          - title: Authors Like John Grisham
+            list: authors-like-john-grisham-nature-books
+            note: "Legal thrillers and courtroom dramas, led by Scott Turow's Presumed Innocent and Michael Connelly's The Lincoln Lawyer."
+          - title: Authors Like Daniel Silva
+            list: authors-like-daniel-silva
+            note: "Spy novels for Gabriel Allon fans: John le Carré, two former CIA officers, and the disgraced agents of Mick Herron's Slow Horses."
+          - title: Authors Like Vince Flynn
+            list: authors-like-vince-flynn
+            note: "Counterterrorism and military thrillers in the Mitch Rapp line, with Brad Thor, Jack Carr and Mark Greaney's The Gray Man."
+          - title: Authors Like Tom Clancy
+            list: authors-like-tom-clancy
+            note: "Techno-thrillers for people who like knowing how the machinery works, including Ghost Fleet and The Day of the Jackal."
+          - title: Authors Like Clive Cussler
+            list: authors-like-clive-cussler
+            note: "Shipwrecks, treasure and ancient mysteries. James Rollins and Steve Berry handle the fiction, and Shadow Divers is a true story to match."
+          - title: Authors Like Michael Crichton
+            list: authors-like-michael-crichton
+            note: "Science thrillers where the experiment gets loose: Blake Crouch, Preston and Child, and a prehistoric shark in Steve Alten's Meg."
+      - title: Romance and beach reads
+        lists:
+          - title: Authors Like Colleen Hoover
+            list: authors-like-colleen-hoover-nature-books
+            note: "Emotional contemporary romance for It Ends with Us readers, with Mia Sheridan, Kennedy Ryan and Abby Jimenez, plus darker picks if you liked Verity."
+          - title: Authors Like Emily Henry
+            list: authors-like-emily-henry
+            note: "Rom-coms with real banter and a little heartache. Look for Abby Jimenez, Carley Fortune and Beth O'Leary's The Flatshare."
+          - title: Authors Like Ali Hazelwood
+            list: authors-like-ali-hazelwood
+            note: "STEM heroines, fake dating and office rivals, from the DNA matchmaking of The Soulmate Equation to The Hating Game."
+          - title: Authors Like Nora Roberts
+            list: authors-like-nora-roberts
+            note: "Romantic suspense, family sagas and a touch of magic, with Robyn Carr, Sandra Brown and Sarah Addison Allen."
+          - title: Authors Like Debbie Macomber
+            list: authors-like-debbie-macomber
+            note: "Gentle small-town fiction about friends and fresh starts. Virgin River and Jan Karon's Mitford books both make good gifts."
+          - title: Authors Like Elin Hilderbrand
+            list: authors-like-elin-hilderbrand
+            note: "Beach reads with complicated families, from the South Carolina Lowcountry to Cape Cod and Mallorca."
+      - title: Fantasy, science fiction and horror
+        lists:
+          - title: Authors Like Sarah J. Maas
+            list: authors-like-sarah-j-maas
+            note: "Romantasy with courts, dragons and slow burns: Carissa Broadbent, Jennifer L. Armentrout, Rebecca Yarros and Holly Black."
+          - title: Authors Like Brandon Sanderson
+            list: authors-like-brandon-sanderson
+            note: "Epic fantasy with magic that follows rules. Robert Jordan, Brent Weeks and N.K. Jemisin are all here, along with Robin Hobb for heartbreak."
+          - title: Authors Like Joe Abercrombie
+            list: authors-like-joe-abercrombie
+            note: "Grimdark fantasy that remembers the jokes. Scott Lynch's The Lies of Locke Lamora is an easy one to hand a friend."
+          - title: Authors Like Terry Pratchett
+            list: authors-like-terry-pratchett
+            note: "Comic fantasy for Discworld readers, with Douglas Adams, Jasper Fforde and The Princess Bride."
+          - title: Authors Like Andy Weir
+            list: authors-like-andy-weir
+            note: "Hard science fiction about clever people fixing things in space, including the Bobiverse, Rendezvous with Rama and The Calculating Stars."
+          - title: Authors Like Stephen King
+            list: authors-like-stephen-king-nature-books
+            note: "Horror old and new, from Shirley Jackson and Ray Bradbury to Joe Hill, Stephen Graham Jones and Grady Hendrix."
+      - title: Contemporary and book club fiction
+        lists:
+          - title: Authors Like Fredrik Backman
+            list: authors-like-fredrik-backman
+            note: "Warm novels about prickly people. Meet Harold Fry, Eleanor Oliphant and the octopus in Remarkably Bright Creatures."
+          - title: Authors Like Taylor Jenkins Reid
+            list: authors-like-taylor-jenkins-reid
+            note: "Fame, music and old Hollywood for readers of Evelyn Hugo and Daisy Jones. The Final Revival of Opal and Nev is the natural follow-up."
+          - title: Authors Like Liane Moriarty
+            list: authors-like-liane-moriarty
+            note: "Domestic suspense with a sense of humor, including Little Fires Everywhere and Where'd You Go, Bernadette."
+          - title: Authors Like Jodi Picoult
+            list: authors-like-jodi-picoult-nature-books
+            note: "Families, courtrooms and questions a book club will argue over, such as Miracle Creek and Defending Jacob."
+          - title: Authors Like Barbara Kingsolver
+            list: authors-like-barbara-kingsolver
+            note: "Fiction rooted in land and family: Richard Powers's The Overstory, Louise Erdrich, Kent Haruf and Diane Wilson's The Seed Keeper."
+      - title: Historical fiction and Westerns
+        lists:
+          - title: Authors Like Kristin Hannah
+            list: authors-like-kristin-hannah-nature-books
+            note: "Historical fiction about women in hard years, sorted by whether you loved The Nightingale, The Four Winds or The Great Alone."
+          - title: Authors Like Kate Quinn
+            list: authors-like-kate-quinn
+            note: "Spies, resistance fighters and codebreakers of World War II, with Ariel Lawhon's Code Name Hélène near the top."
+          - title: Authors Like Ken Follett
+            list: authors-like-ken-follett
+            note: "Very long historical epics, from the building of a Barcelona cathedral to James Clavell's Shogun and Hilary Mantel's Wolf Hall."
+          - title: Authors Like Louis L'Amour
+            list: authors-like-louis-l-amour
+            note: "Classic Westerns for after the Sacketts: Zane Grey, Elmer Kelton, Shane and True Grit."
+      - title: Literary fiction and classics
+        lists:
+          - title: Authors Like Jane Austen
+            list: authors-like-jane-austen
+            note: "Comedies of manners for Pride and Prejudice rereaders, with Elizabeth Gaskell, Fanny Burney, Georgette Heyer and a few modern cousins."
+          - title: Authors Like Toni Morrison
+            list: authors-like-toni-morrison
+            note: "Black literary fiction across generations, from Zora Neale Hurston and Ralph Ellison to Jesmyn Ward and Yaa Gyasi."
+          - title: Authors Like Cormac McCarthy
+            list: authors-like-cormac-mccarthy
+            note: "Literary Westerns and Southern Gothic. Denis Johnson's Train Dreams and John Williams's Butcher's Crossing are the short way in."
+          - title: Authors Like Haruki Murakami
+            list: authors-like-haruki-murakami
+            note: "Dreamlike Japanese fiction in translation, including Yoko Ogawa, Banana Yoshimoto and Kobo Abe, with Borges and Calvino alongside."
+          - title: Authors Like Kurt Vonnegut
+            list: authors-like-kurt-vonnegut
+            note: "Satire and dark humor for Slaughterhouse-Five readers: Catch-22, George Saunders and Paul Beatty's The Sellout."
+      - title: Nonfiction
+        lists:
+          - title: Authors Like Erik Larson
+            list: authors-like-erik-larson
+            note: "Narrative history that reads like a novel. David Grann, Candice Millard and Hampton Sides bring shipwrecks, rivers and the Arctic."
+          - title: Authors Like Malcolm Gladwell
+            list: authors-like-malcolm-gladwell
+            note: "Popular psychology and big ideas, from Thinking, Fast and Slow to Freakonomics, David Epstein's Range and Mary Roach."
+      - title: Books for kids
+        lists:
+          - title: Authors Like Roald Dahl
+            list: authors-like-roald-dahl
+            note: "Funny, slightly wicked chapter books for roughly ages 7 to 12, including Lemony Snicket, David Walliams and Louis Sachar."
+          - title: Authors Like Rick Riordan
+            list: authors-like-rick-riordan
+            note: "Myth-filled adventures for Percy Jackson fans ages 8 to 13, drawing on Hindu, West African, Navajo and Maya stories."
+  - id: books-like
+    title: Books like the one you just finished
+    intro: Each list starts from a single book and follows what people loved about it.
+    lists:
+      - title: Books Like Into Thin Air
+        list: books-like-into-thin-air
+        note: "Mountaineering and survival stories, beginning with two more accounts of the 1996 Everest disaster, The Climb and Left for Dead."
+      - title: Books Like Into the Wild
+        list: books-like-into-the-wild
+        note: "The books Chris McCandless carried, and true stories of other people who walked away, such as The Stranger in the Woods."
+      - title: Books Like My Side of the Mountain
+        list: books-like-my-side-of-the-mountain
+        note: "Wilderness survival for middle grade readers: Sam Gribley's sequels, Hatchet, Julie of the Wolves and Island of the Blue Dolphins."
+      - title: Books Like Where the Crawdads Sing
+        list: books-like-where-the-crawdads-sing-nature-books
+        note: "Novels where the landscape matters as much as the mystery, including Migrations, The Great Alone and The Marsh King's Daughter."
+      - title: Books Like Project Hail Mary
+        list: books-like-project-hail-mary
+        note: "Space survival and first contact. Children of Time is there for the aliens, Becky Chambers for the warmth and humor."
+      - title: Books Like Sapiens
+        list: books-like-sapiens
+        note: "Big history and human evolution, with books that disagree with Harari as well as his own later work. Try The Dawn of Everything."
+      - title: Books Like Circe
+        list: books-like-circe
+        note: "Greek myth retellings by Natalie Haynes, Pat Barker and Jennifer Saint, plus Norse and Hindu myths told the same way."
+      - title: Books Like Legends & Lattes
+        list: books-like-legends-and-lattes
+        note: "Cozy fantasy with warm shops and low stakes, including Travis Baldree's other books, The Spellshop and The House in the Cerulean Sea."
+      - title: Books Like The Midnight Library
+        list: books-like-the-midnight-library
+        note: "Second chances and other lives: Life After Life, Before the Coffee Gets Cold, The Measure and more Matt Haig."
+  - id: books-set-in
+    title: Books set in each state
+    intro: Novels and memoirs with a strong sense of place, for a trip or for home.
+    lists:
+      - title: Books Set in Colorado
+        list: books-set-in-colorado
+        note: "Kent Haruf's plains, the Gunnison Valley of Go as a River, Denver in Sabrina & Corina, and the snowed-in hotel of The Shining."
+      - title: Books Set in Louisiana
+        list: books-set-in-louisiana
+        note: "New Orleans classics like A Confederacy of Dunces, then upriver and down the bayou with Ernest J. Gaines and James Lee Burke."
+      - title: Books Set in Michigan
+        list: books-set-in-michigan
+        note: "Tom Lake up north, Firekeeper's Daughter in Sault Ste. Marie, and Middlesex and The Turner House in Detroit."
+      - title: Books Set in Minnesota
+        list: books-set-in-minnesota
+        note: "William Kent Krueger's north woods, J. Ryan Stradal's supper clubs and Louise Erdrich's haunted Minneapolis bookstore."
+      - title: Books Set in Montana
+        list: books-set-in-montana
+        note: "A River Runs Through It, the novels of James Welch and Debra Magpie Earling, and Ivan Doig's homesteaders."
+      - title: Books Set in New Mexico
+        list: books-set-in-new-mexico
+        note: "Bless Me, Ultima, Ceremony and House Made of Dawn, with Tony and Anne Hillerman for mystery readers."
+      - title: Books Set in North Carolina
+        list: books-set-in-north-carolina
+        note: "Coast to Blue Ridge, from Where the Crawdads Sing to Cold Mountain, Ron Rash's Serena and Even As We Breathe."
+      - title: Books Set in Oregon
+        list: books-set-in-oregon-nature-books
+        note: "Sometimes a Great Notion, Mink River and The River Why, with Beverly Cleary's Ramona and Wildwood for younger readers."
+      - title: Books Set in Texas
+        list: books-set-in-texas
+        note: "Lonesome Dove, News of the World and Attica Locke's East Texas crime, plus Holes for kids."
+      - title: Books Set in Washington State
+        list: books-set-in-washington-state
+        note: "Snow Falling on Cedars, The Highest Tide and Hotel on the Corner of Bitter and Sweet, then over the Cascades for The Orchardist."
