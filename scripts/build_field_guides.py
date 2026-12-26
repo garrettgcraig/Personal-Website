@@ -8,6 +8,7 @@
 Each state page lists guides written for that state, then the regional
 guides that cover it, then national guides for its half of the country.
 A region's `only` map limits a book to the states it actually covers.
+States under `rocks` also get a rocks and minerals section, linked from the hub.
 Book links go to Bookshop.org under KnowKi's affiliate ID and carry
 rel="sponsored".
 
@@ -213,6 +214,9 @@ def state_page(data, state, regions_by_state, states_by_code):
             'West' if code in data['west'] else 'East and Midwest')
     else:
         intro += '.'
+    rocks = data['rocks'].get(state['slug'])
+    if rocks:
+        intro += ' There are <a href="#rocks">rock and mineral guides</a> too.'
     body.append('<p>%s</p>' % intro)
     body.append(DISCLOSURE)
 
@@ -248,6 +252,14 @@ def state_page(data, state, regions_by_state, states_by_code):
 
     body.append('<a class="button" href="https://bookshop.org/lists/%s" rel="sponsored noopener">'
                 'See all %d %s guides on Bookshop.org</a>' % (state['list'], state['list_count'], esc(name)))
+
+    if rocks:
+        ld_isbns += [i for i in rocks['picks'] if i not in ld_isbns]
+        body.append('<section id="rocks"><h2>%s rocks and minerals</h2><p class="muted">Rockhounding and geology '
+                    'guides for %s.</p>%s<a class="button" href="https://bookshop.org/lists/%s" '
+                    'rel="sponsored noopener">See all %d rock and mineral books on Bookshop.org</a></section>'
+                    % (esc(display), esc(rocks['known_for']), book_list(books, rocks['picks']),
+                       rocks['list'], rocks['list_count']))
 
     neighbors = []
     for region in regions:
@@ -305,7 +317,11 @@ def hub_page(data):
                 '<li><a href="%s/%s"><strong>%s</strong></a><span class="by">%s</span></li>'
                 % (BASE, r['slug'], esc(r['name']), esc(r['description'])) for r in regions),
             '<section id="states"><h2>Every state</h2><ul class="links">%s</ul></section>' % ''.join(
-                '<li><a href="%s/%s">%s</a></li>' % (BASE, s['slug'], esc(s['name'])) for s in states)]
+                '<li><a href="%s/%s">%s</a></li>' % (BASE, s['slug'], esc(s['name'])) for s in states),
+            '<section id="rocks"><h2>Rocks and minerals</h2><p class="muted">Rockhounding and geology guides for '
+            'these states.</p><ul class="links">%s</ul></section>' % ''.join(
+                '<li><a href="%s/%s#rocks">%s rocks and minerals</a></li>' % (BASE, s['slug'], esc(s['name']))
+                for s in states if s['slug'] in data['rocks'])]
     picks = [('Birds', ['9780618574230', '9780307957900']), ('Mammals', ['9780691140926']),
              ('Trees', ['9780375415197']), ('Butterflies & insects', ['9780618768264', '9780618153107']),
              ('Tracks & sign', ['9780618517435'])]
