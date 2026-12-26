@@ -429,7 +429,7 @@ def build_gear_pages(catalog, gear_entries):
     meta = {"title": "Affiliate disclosure", "summary": "How affiliate links work on garrettgcraig.com.", "date": date.today()}
     write_page("disclosure.html", build_page(
         meta, gear.DISCLOSURE_BODY, False, page_name="disclosure.html",
-        meta_line="Last updated November 30, 2026", extra_head="",
+        meta_line="Last updated December 26, 2026", extra_head="",
         back=("gear.html" if catalog else "trail-log.html", "Back to Gear" if catalog else "Back to Trail Log")))
 
     wanted = {"gear-%s.html" % gid for gid, item in catalog.items() if item.get("page")}

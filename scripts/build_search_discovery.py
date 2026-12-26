@@ -106,6 +106,10 @@ The links below lead to the site's public pages. Trail journals also have plain 
 - [Devereux Slough history](https://garrettgcraig.com/devereux/history/): Every breach, closure and overtopping since 2018, how the berm cycle works, the restored North Campus Open Space wetlands, and satellite views.
 - [Devereux Slough breach model](https://garrettgcraig.com/devereux/model/): How the breach forecast works and how it did on every recorded breach.
 
+## Books
+
+- [Reading lists](https://garrettgcraig.com/reading-lists): What to read next: authors like, books like, and books set in a state, with links to lists on Bookshop.org.
+
 ## Trail journals
 
 - [Trail log](https://garrettgcraig.com/trail-log): Backpacking and hiking journals.
