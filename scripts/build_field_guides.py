@@ -22,6 +22,8 @@ from pathlib import Path
 
 import yaml
 
+from analytics import add_tag
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data' / 'field-guides.yaml'
 HUB = ROOT / 'knowki' / 'field-guides.html'
@@ -119,7 +121,7 @@ def page_shell(title, description, path, body, ld, extra_head=''):
     if extra_head:
         head.append(extra_head)
     head += ['</head>', '<body>', '<main id="top">']
-    return '\n'.join(head) + '\n' + body + '\n' + FOOTER + '\n</main>\n</body>\n</html>\n'
+    return add_tag('\n'.join(head) + '\n' + body + '\n' + FOOTER + '\n</main>\n</body>\n</html>\n')
 
 
 def book_li(books, isbn, show_note=True):
