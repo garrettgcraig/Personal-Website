@@ -1,9 +1,9 @@
 name: Check field guide pages
 on:
   push:
-    paths: ['data/field-guides.yaml', 'scripts/build_field_guides.py', 'knowki/field-guides.html', 'knowki/field-guides/**', '.github/workflows/check-field-guides.yml']
+    paths: ['data/field-guides.yaml', 'scripts/build_field_guides.py', 'scripts/analytics.py', 'knowki/field-guides.html', 'knowki/field-guides/**', '.github/workflows/check-field-guides.yml']
   pull_request:
-    paths: ['data/field-guides.yaml', 'scripts/build_field_guides.py', 'knowki/field-guides.html', 'knowki/field-guides/**', '.github/workflows/check-field-guides.yml']
+    paths: ['data/field-guides.yaml', 'scripts/build_field_guides.py', 'scripts/analytics.py', 'knowki/field-guides.html', 'knowki/field-guides/**', '.github/workflows/check-field-guides.yml']
 permissions:
   contents: read
 jobs:

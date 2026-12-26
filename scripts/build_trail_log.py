@@ -44,6 +44,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_meta import ORIGIN, DEFAULT_IMAGE, seo_block  # noqa: E402
+import analytics  # noqa: E402
 import site_chrome  # noqa: E402
 import gear  # noqa: E402
 import trail_nav  # noqa: E402
@@ -404,7 +405,7 @@ def build_page(meta, body_html, has_map, markdown_url="", page_name="",
     if trip_bar:
         page = page.replace(site_chrome.NAV_END + "\n", site_chrome.NAV_END + "\n" + trip_bar, 1)
         page = page.replace('\t\t\t<script src="assets/js/main.js">', '\t\t\t<script src="assets/js/trip-bar.js?v=%s"></script>\n\t\t\t<script src="assets/js/main.js">' % ASSET_VERSION, 1)
-    return page
+    return analytics.add_tag(page)
 
 
 # --------------------------------------------------------------------------
