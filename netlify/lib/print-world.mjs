@@ -17,7 +17,7 @@ const env = (name) => Netlify.env.get(name) || "";
 
 export function world(context) {
   const production = context.deploy?.context === "production";
-  const send = async ({ name, to, subject, text, key }) => {
+  const send = async ({ name, to, subject, text, html, key }) => {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -27,7 +27,7 @@ export function world(context) {
       },
       body: JSON.stringify({
         from: `${name} <${SENDER}>`, to, reply_to: env("PRINTS_EMAIL_TO"),
-        subject: production ? subject : `[Test] ${subject}`, text,
+        subject: production ? subject : `[Test] ${subject}`, text, html,
       }),
     });
     if (!r.ok) throw new Error(`Resend ${r.status}`);
