@@ -4,6 +4,7 @@
 import { breachWindow } from "./model.js";
 import { stageRowsToShown, eventsToShown } from "./datum.js";
 import { esc, tz, day, COLORS, css, OBS, PRED, chart, legend, dayNum, everyN, dayTicks, shortDay, fullW, wide } from "./shared.js";
+import { joinTides } from "./tides.js";
 
 const app = document.getElementById("app");
 const splitW = () => (wide() ? Math.round((fullW() - 56) * 1.2 / 2.2) : fullW());
@@ -29,12 +30,19 @@ let TIDES = null; // tide-history.json, decoded: {x: Float64Array (chart days), 
 // tide-history.json: hourly NOAA 9411340 Santa Barbara water level, ft NAVD88 (the slough's
 // datum), from the Python project. Values are hundredths of a foot; null where missing.
 // x is in the level chart's units (days since epoch, local day d spans d to d+1), on Pacific
-// standard time, so it can sit an hour off in summer.
+// standard time, so it can sit an hour off in summer. The months since the file was made come from
+// /devereux/api/tides; without them the chart still has the file and the status feed's last 72 hours.
+let TIDE_FILE = null;
 async function loadTides() {
-  if (TIDES) return TIDES;
-  const r = await fetch("tide-history.json");
-  if (!r.ok) throw new Error(r.status);
-  const j = await r.json();
+  if (!TIDE_FILE) {
+    const r = await fetch("tide-history.json");
+    if (!r.ok) throw new Error(r.status);
+    TIDE_FILE = await r.json();
+  }
+  const recent = await fetch(`/devereux/api/tides?from=${TIDE_FILE.observed_through_utc.slice(0, 7)}`)
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!recent && TIDES) return TIDES;
+  const j = joinTides(TIDE_FILE, recent);
   const x0 = Date.parse(j.start_utc) / 86400000 - 8 / 24;
   const n = j.observed.length;
   const x = new Float64Array(n);
@@ -45,7 +53,8 @@ async function loadTides() {
 }
 
 // Tide series for the level chart over [start, end]. Up to four months: the hourly curve,
-// observed where NOAA has it, predicted in the gaps, then the live feed's last 72 hours.
+// observed where NOAA has it, predicted in the gaps and ahead. The status feed's tides cover any
+// hours after that.
 // Longer: each day's high and low tide as a band.
 function tideSeries(s, start, end) {
   const T = TIDES;
@@ -944,6 +953,7 @@ async function load() {
     if (h?.ok) { HISTORY = await h.json(); if (HISTORY?.stage) HISTORY.stage = stageRowsToShown(HISTORY.stage); }
     if (!EVENTS) EVENTS = await fetch("events.json").then((x) => (x.ok ? x.json() : null)).then(eventsToShown).catch(() => null);
     const s = await r.json();
+    if (showTide) await loadTides().catch(() => {}); // keep the tide layer current on an open page
     // keep the newer of the status's latest reading and the last live poll
     if (LIVE.length && s.stage && LIVE.at(-1).t > (s.stage.sensor_now?.t ?? 0)) s.stage.sensor_now = LIVE.at(-1);
     capAtBreach(s);
