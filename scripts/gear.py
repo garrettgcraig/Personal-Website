@@ -61,7 +61,7 @@ def disclosure_line(page_html):
 
 # Amazon Associates tracking ID for the Trail Log (not the Just a Phone one).
 # While it is empty, Amazon links in gear.yaml are left off every page.
-AMAZON_TAG = ''
+AMAZON_TAG = 'gctraillog-20'
 AMAZON_NOTE = 'As an Amazon Associate I earn from qualifying purchases.'
 ASIN_RE = re.compile(r'[A-Z0-9]{10}')
 
