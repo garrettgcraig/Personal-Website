@@ -94,7 +94,7 @@ The links below lead to the site's public pages. Trail journals also have plain 
 
 ## Tools and projects
 
-- [Projects](https://garrettgcraig.com/projects): Nature and conservation tools, plus games and everyday apps.
+- [Projects](https://garrettgcraig.com/projects): Nature and conservation tools, climate research, plus games and everyday apps.
 - [Public lands tracker](https://garrettgcraig.com/wilderness): Interactive map of wilderness areas, national parks, national forests, and wildlife refuges, with visited-land tracking.
 - [SeedFinder](https://garrettgcraig.com/seedfinder/): A map for exploring which plants may have collectible seed nearby.
 - [KnowKi](https://garrettgcraig.com/knowki/): An app for learning local species by sight, with support information.
@@ -105,6 +105,7 @@ The links below lead to the site's public pages. Trail journals also have plain 
 - [Devereux Slough Breach Watch](https://garrettgcraig.com/devereux/): Live water level and mouth status of Devereux Slough, the seasonal lagoon at Coal Oil Point Reserve, Sands Beach and North Campus Open Space in Isla Vista, Goleta, CA, and the chance its sand berm breaches in the next 48 hours and 10 days, with alerts.
 - [Devereux Slough history](https://garrettgcraig.com/devereux/history/): Every breach, closure and overtopping since 2018, how the berm cycle works, the restored North Campus Open Space wetlands, and satellite views.
 - [Devereux Slough breach model](https://garrettgcraig.com/devereux/model/): How the breach forecast works and how it did on every recorded breach.
+- [Drought and Conflict in Africa](https://drought-conflict-africa.netlify.app/): Does drought come before armed conflict? District-level drought and conflict across 49 African countries, 1997 to 2024, with a panel model and every significant result.
 
 ## Books
 
