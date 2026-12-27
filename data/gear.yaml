@@ -296,7 +296,6 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
     - {retailer: Altra, url: "https://www.altrarunning.com/"}
-    - {program: amazon, asin: B0DVQJM4WL}
 
 - id: dirty-girl-gaiters
   name: Gaiters
