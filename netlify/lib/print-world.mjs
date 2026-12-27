@@ -11,8 +11,7 @@ import { getStore } from "@netlify/blobs";
 import albums from "../../data/photos.json" with { type: "json" };
 import options from "../../data/prints.json" with { type: "json" };
 
-// To send from prints@garrettgcraig.com instead, first verify garrettgcraig.com in Resend.
-const SENDER = "prints@alerts.garrettgcraig.com";
+const SENDER = "prints@garrettgcraig.com"; // garrettgcraig.com is verified for sending in Resend
 
 const env = (name) => Netlify.env.get(name) || "";
 
