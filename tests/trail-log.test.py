@@ -224,6 +224,20 @@ class GearTests(unittest.TestCase):
         catalog['tent']['photo'] = 'a.jpg'
         self.assertEqual(self.gear.gear_index_body(catalog, {}).count('gear-thumb'), 1)
 
+    def test_amazon_links_need_a_tag_and_carry_the_associates_statement(self):
+        item = self.gear.validate([{'id': 'pad', 'name': 'Pad', 'brand': 'T', 'category': 'sleep',
+                                    'links': [{'retailer': 'REI', 'url': 'https://www.rei.com/x'},
+                                              {'program': 'amazon', 'asin': 'B0D92WR5YM', 'label': 'newer model'}]}])['pad']
+        self.assertNotIn('amazon', self.gear.buy_row(item, amazon_tag=''))
+        row = self.gear.buy_row(item, amazon_tag='test-20')
+        self.assertIn('href="https://www.amazon.com/dp/B0D92WR5YM?tag=test-20" target="_blank" rel="sponsored nofollow noopener"', row)
+        self.assertIn('Shop Amazon (newer model)', row)
+        self.assertIn(self.gear.AMAZON_NOTE, self.gear.disclosure_line(row))
+        self.assertNotIn('Amazon', self.gear.disclosure_line(self.gear.buy_row(item, amazon_tag='')))
+        with self.assertRaises(self.gear.GearError):
+            self.gear.validate([{'id': 'x', 'name': 'X', 'brand': 'B', 'category': 'sleep',
+                                 'links': [{'program': 'amazon', 'asin': 'nope'}]}])
+
     def test_every_built_page_with_a_sponsored_link_has_the_disclosure(self):
         for page in list(ROOT.glob('trail-*.html')) + list(ROOT.glob('gear*.html')):
             text = page.read_text()

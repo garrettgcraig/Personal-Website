@@ -451,7 +451,7 @@ def build_gear_pages(catalog, gear_entries):
     )
     body = gear.gear_index_body(catalog, trips)
     if gear.needs_disclosure(body):
-        body = gear.DISCLOSURE_LINE + "\n" + body
+        body = gear.disclosure_line(body) + "\n" + body
     body = tabs + body
     index_meta = {"title": "Gear", "summary": GEAR_SUMMARY, "date": date.today()}
     write_page("gear.html", build_page(
@@ -465,7 +465,7 @@ def build_gear_pages(catalog, gear_entries):
         name = gear.page_name(item)
         body = gear.gear_page_body(item, trips.get(gid, []), format_date, catalog)
         if gear.needs_disclosure(body):
-            body = gear.DISCLOSURE_LINE + "\n" + body
+            body = gear.disclosure_line(body) + "\n" + body
         item_meta = {
             "title": item.get("page_title") or "%s review" % gear.full_name(item),
             "summary": gear.plain(item.get("description") or item["verdict"]),
@@ -537,7 +537,7 @@ def build():
         body_html = gear.mark_affiliate_links(md.convert(body)) + gear.pack_list(carried)
         body_html, day_list = trail_nav.add_day_ids(body_html)
         if gear.needs_disclosure(body_html):
-            body_html = gear.DISCLOSURE_LINE + "\n" + body_html
+            body_html = gear.disclosure_line(body_html) + "\n" + body_html
 
         out_name = "trail-%s.html" % slug
         # Written after the sort below, once each trip's neighbors are known.

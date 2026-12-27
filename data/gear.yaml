@@ -39,6 +39,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Osprey+Atmos+AG+65"}
     - {retailer: Osprey, url: "https://www.osprey.com/"}
+    - {program: amazon, asin: B09JXJVNM4}
 
 - id: zpacks-plex-solo
   name: Plex Solo
@@ -147,6 +148,7 @@
   links:
     - {retailer: Therm-a-Rest, url: "https://cascadedesigns.com/products/parsec-20f-6c-down-sleeping-bag"}
     - {retailer: REI, url: "https://www.rei.com/search?q=Therm-a-Rest+Parsec+20"}
+    - {program: amazon, asin: B07KGSNJKF}
 
 - id: big-agnes-king-solomon
   name: King Solomon double sleeping bag
@@ -161,6 +163,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Big+Agnes+King+Solomon"}
     - {retailer: Big Agnes, url: "https://www.bigagnes.com/"}
+    - {program: amazon, asin: B0DXRGXZND}
 
 - id: thermarest-neoair-xtherm
   name: NeoAir XTherm
@@ -190,6 +193,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Therm-a-Rest+NeoAir+XTherm"}
     - {retailer: Therm-a-Rest, url: "https://www.thermarest.com/"}
+    - {program: amazon, asin: B0D92WR5YM}
 
 - id: msr-windburner
   name: WindBurner
@@ -224,6 +228,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=MSR+WindBurner"}
     - {retailer: MSR, url: "https://www.msrgear.com/"}
+    - {program: amazon, asin: B0DD55KDDM}
 
 - id: salomon-quest-4-gtx
   name: Quest 4 GTX
@@ -262,6 +267,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Zamberlan+Vioz+GTX"}
     - {retailer: Zamberlan, url: "https://www.zamberlan.com/"}
+    - {program: amazon, asin: B0DC1MS86H}
 
 - id: altra-lone-peak-9-plus
   name: Lone Peak 9+
@@ -290,6 +296,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
     - {retailer: Altra, url: "https://www.altrarunning.com/"}
+    - {program: amazon, asin: B0DVQJM4WL}
 
 - id: dirty-girl-gaiters
   name: Gaiters
@@ -368,6 +375,7 @@
     - Pairs with a tiny pancake lens for a light everyday setup
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+EOS+R6"}
+    - {program: amazon, asin: B0BL7ZVY78, label: "newer R6 Mark II"}
 
 - id: canon-rf-28mm-f28
   name: RF 28mm f/2.8 STM pancake
@@ -379,6 +387,7 @@
   verdict: My everyday lens on the [[gear:canon-eos-r6|R6]]. It's small enough that the camera stays clipped to my strap all day.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+28mm+f%2F2.8+STM"}
+    - {program: amazon, asin: B0C66JMX91}
 
 - id: canon-rf-100mm-macro
   name: RF 100mm f/2.8L Macro IS USM
@@ -390,6 +399,7 @@
   verdict: My macro lens for wildflowers, insects and the small things I log on iNaturalist.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100mm+f%2F2.8L+Macro"}
+    - {program: amazon, asin: B08M91FQW6}
 
 - id: canon-rf-100-500mm
   name: RF 100-500mm f/4.5-7.1L IS USM
@@ -401,6 +411,7 @@
   verdict: Comes along only when I expect birds or other wildlife.
   links:
     - {retailer: B&H, url: "https://www.bhphotovideo.com/c/search?q=Canon+RF+100-500mm"}
+    - {program: amazon, asin: B08C6ZRVC5}
 
 - id: peak-design-capture
   name: Capture camera clip
@@ -427,6 +438,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Peak+Design+Capture+Clip"}
     - {retailer: Peak Design, url: "https://www.peakdesign.com/"}
+    - {program: amazon, asin: B07818LB9D}
 
 - id: gaia-gps
   name: Gaia GPS app
@@ -495,6 +507,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Garmin+inReach+Mini+2"}
     - {retailer: Garmin, url: "https://www.garmin.com/"}
+    - {program: amazon, asin: B09PSSSFPF}
 
 - id: nemo-pillow
   name: camp pillow
@@ -512,6 +525,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=BearVault"}
     - {retailer: BearVault, url: "https://www.bearvault.com/"}
+    - {program: amazon, asin: B0019LSGQE}
 
 - id: sawyer-squeeze
   name: Squeeze water filter
@@ -520,6 +534,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Sawyer+Squeeze"}
     - {retailer: Sawyer, url: "https://www.sawyer.com/"}
+    - {program: amazon, asin: B00B1OSU4W}
 
 - id: patagonia-down-jacket
   name: down jacket
