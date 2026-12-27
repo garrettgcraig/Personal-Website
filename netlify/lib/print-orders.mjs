@@ -17,7 +17,7 @@ export const LAB = {
 };
 const PRODUCT = "photo-print";
 const LOOK_BACK = 45 * 86400; // seconds of paid orders to look through
-const CHECK_EVERY = 60; // seconds between looks at an order that hasn't shipped
+const CHECK_EVERY = 3600; // seconds between looks at an order that hasn't shipped
 const LATE_AFTER = 14 * 86400; // tell Garrett if an order still hasn't shipped
 const MAX_TRIES = 8; // about two hours
 // Netlify stops a scheduled run at 30 seconds, and WHCC can take a few seconds
@@ -262,8 +262,7 @@ const lateEmail = (session, order) => ({
 async function checkShipping(session, order, world) {
   const save = (changes) => world.store.setJSON(`order/${session.id}`, Object.assign(order, changes));
   await save({ checked: world.now });
-  const packages = world.production ? await shipments(order.submission, world)
-    : [{ carrier: "UPS", trackingNumber: "TEST123", trackingUrl: "https://www.ups.com/track" }]; // TEMPORARY
+  const packages = await shipments(order.submission, world);
   if (packages.length) {
     await world.emailBuyer(shippedEmail(session, packages, world));
     await save({ state: "shipped", shipped: world.now });
