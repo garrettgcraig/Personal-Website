@@ -9,6 +9,7 @@
 // tracking link: placed -> shipped.
 import { createHmac, randomBytes } from "node:crypto";
 import { needsBorder, sizesFor } from "../../assets/js/print-sizes.mjs";
+import { shippedEmail } from "./print-email.mjs";
 import { STRIPE_VERSION, findPhoto, isOpen } from "./prints.mjs";
 
 export const LAB = {
@@ -226,28 +227,6 @@ async function shipments(submission, world) {
   }
   console.log(`WHCC submission ${submission}: ${sub.status}, orders ${JSON.stringify(progress)}, packages ${packages.length}`);
   return packages;
-}
-
-export function shippedEmail(session, packages, world) {
-  const tracking = packages.map((p) => {
-    const link = /^https:\/\//.test(p.trackingUrl ?? "") ? p.trackingUrl : "";
-    const number = [p.carrier, p.trackingNumber].filter(Boolean).join(" ");
-    return [number, link].filter(Boolean).join("\n");
-  }).filter(Boolean);
-  const first = session.customer_details?.name?.trim().split(/\s+/)[0];
-  return {
-    to: session.customer_details?.email,
-    key: `shipped-${session.id}`,
-    subject: "Your print has shipped",
-    text: [
-      `Hi${first ? ` ${first}` : ""},`,
-      `Your ${session.metadata.size.replace("x", " × ")} in print is on its way. This is the photo you chose:\n${world.origin}/photography?photo=${session.metadata.photo_id}`,
-      tracking.length ? `Tracking:\n${tracking.join("\n\n")}` : "",
-      "New tracking links can take a day to show any movement. If anything is wrong with your print, just reply to this email.",
-      "Thank you for buying one of my photos!",
-      "Garrett Craig\nhttps://garrettgcraig.com",
-    ].filter(Boolean).join("\n\n"),
-  };
 }
 
 const lateEmail = (session, order) => ({

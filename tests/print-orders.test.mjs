@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { flickrSignature, originalUrl, run, selectionsFor } from "../netlify/lib/print-orders.mjs";
+import { shippedEmail } from "../netlify/lib/print-email.mjs";
 import { readFileSync } from "node:fs";
 
 const options = JSON.parse(readFileSync(new URL("../data/prints.json", import.meta.url)));
@@ -185,8 +186,22 @@ test("the buyer gets one tracking email when the print ships", async () => {
   assert.equal(t.buyerEmails.length, 1);
   const [mail] = t.buyerEmails;
   assert.equal(mail.to, "jo@example.com");
-  assert.match(mail.text, /^Hi Jo,\n[^]*16 × 24 in[^]*photo=1[^]*UPS 1Z9\nhttps:\/\/ups\.example\/1Z9/);
+  assert.match(mail.text, /^Hi Jo,\n[^]*24 × 16 in[^]*photo=1[^]*UPS 1Z9\nhttps:\/\/ups\.example\/1Z9/);
+  assert.match(mail.html, /href="https:\/\/ups\.example\/1Z9"[^>]*>Track your package</);
+  assert.match(mail.html, /24 × 16 in/);
   assert.equal(t.emails.length, 0);
+});
+
+test("the shipping email shows the photo and escapes what people typed", () => {
+  const albums = { a: { photos: [{ ...photo, display_url: "https://img/1.jpg" }] } };
+  const packages = [{ carrier: "UPS", trackingNumber: "1", trackingUrl: "https://ups/1" }, { carrier: "<b>", trackingUrl: "javascript:x" }];
+  const mail = shippedEmail(session({ customer_details: { name: "<i>Jo", email: "jo@example.com" } }), packages, { albums, origin: "https://site" });
+  assert.match(mail.html, /<img src="https:\/\/img\/1\.jpg"/);
+  assert.match(mail.html, /Track package 1</);
+  assert.match(mail.html, /Hi &lt;i&gt;Jo,/);
+  assert.doesNotMatch(mail.html, /<b>|<i>|javascript:/);
+  // A photo that has since left the gallery is just left out.
+  assert.doesNotMatch(shippedEmail(session(), packages, { albums: {}, origin: "https://site" }).html, /<img/);
 });
 
 test("Garrett hears once about an order that hasn't shipped in two weeks", async () => {
