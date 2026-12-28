@@ -296,6 +296,7 @@
   links:
     - {retailer: REI, url: "https://www.rei.com/search?q=Altra+Lone+Peak+9%2B"}
     - {retailer: Altra, url: "https://www.altrarunning.com/"}
+    - {program: amazon, asin: B0FD2RJSWG}
 
 - id: dirty-girl-gaiters
   name: Gaiters
@@ -330,6 +331,8 @@
     - Works strapped to the pack while hiking
   cons:
     - Needed four carabiners to stay put on the pack lid
+  links:
+    - {program: amazon, asin: B0D5R21N6S}
 
 - id: anker-10000
   name: 10,000 mAh power bank
