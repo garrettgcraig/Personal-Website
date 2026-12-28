@@ -52,6 +52,19 @@ DISCLOSURE_LINE = (
     '<a href="disclosure.html">How this works</a>.</p>'
 )
 
+
+def disclosure_line(page_html):
+    """DISCLOSURE_LINE, plus the Amazon Associates statement when the page links to Amazon."""
+    if 'amazon.com/dp/' not in page_html:
+        return DISCLOSURE_LINE
+    return DISCLOSURE_LINE.replace('</a>.</p>', '</a>. %s</p>' % AMAZON_NOTE)
+
+# Amazon Associates tracking ID for the Trail Log (not the Just a Phone one).
+# While it is empty, Amazon links in gear.yaml are left off every page.
+AMAZON_TAG = 'gctraillog-20'
+AMAZON_NOTE = 'As an Amazon Associate I earn from qualifying purchases.'
+ASIN_RE = re.compile(r'[A-Z0-9]{10}')
+
 GEAR_RE = re.compile(r'\[\[gear:([a-z0-9-]+)\|([^\]]+)\]\]')
 
 
@@ -90,7 +103,11 @@ def validate(raw):
         if item['category'] not in CATEGORY_LABELS:
             raise GearError('gear %r has unknown category %r' % (item['id'], item['category']))
         for link in item.get('links') or []:
-            if not link.get('retailer') or not str(link.get('url', '')).startswith('https://'):
+            if link.get('program') == 'amazon':
+                if not ASIN_RE.fullmatch(str(link.get('asin', ''))) or link.get('url'):
+                    raise GearError('gear %r has an Amazon link that needs an asin and no url' % item['id'])
+                link.setdefault('retailer', 'Amazon')
+            elif not link.get('retailer') or not str(link.get('url', '')).startswith('https://'):
                 raise GearError('gear %r has a link without a retailer or https url' % item['id'])
         if item.get('page') and not item.get('verdict'):
             raise GearError('gear %r has page: true but no verdict' % item['id'])
@@ -106,9 +123,33 @@ def is_affiliate(link):
     return link.get('program') not in NON_AFFILIATE
 
 
+def item_links(item, amazon_tag=None):
+    """An item's links with Amazon URLs built from the tracking ID. Amazon
+    links are dropped while there is no tracking ID."""
+    tag = AMAZON_TAG if amazon_tag is None else amazon_tag
+    out = []
+    for link in item.get('links') or []:
+        if link.get('program') == 'amazon':
+            if not tag:
+                continue
+            link = dict(link, url='https://www.amazon.com/dp/%s?tag=%s' % (link['asin'], tag))
+        out.append(link)
+    return out
+
+
 def link_attrs(link):
-    rel = 'sponsored noopener' if is_affiliate(link) else 'noopener'
+    if link.get('program') == 'amazon':
+        rel = 'sponsored nofollow noopener'
+    else:
+        rel = 'sponsored noopener' if is_affiliate(link) else 'noopener'
     return 'href="%s" target="_blank" rel="%s"' % (esc(link['url']), rel)
+
+
+def amazon_note(page_html):
+    """The Associates statement, for any page section with an Amazon link."""
+    if 'amazon.com/dp/' not in page_html:
+        return ''
+    return '<p class="gear-disclosure gear-amazon-note">%s</p>' % AMAZON_NOTE
 
 
 def full_name(item):
@@ -152,7 +193,7 @@ def inline_sub(body, catalog, source='entry'):
         item = catalog[gid]
         if item.get('page'):
             return '<a class="gear-mention" href="%s">%s</a>' % (page_name(item), esc(words))
-        links = item.get('links') or []
+        links = item_links(item)
         if not links:
             return esc(words)
         return '<a class="gear-mention" %s>%s</a>' % (link_attrs(links[0]), esc(words))
@@ -183,14 +224,15 @@ def link_mentions(text, catalog, escape=True):
     return ''.join(out) + clean(text[end:])
 
 
-def buy_row(item, label=True, box=False):
+def buy_row(item, label=True, box=False, amazon_tag=None):
     """Retailer buttons. The first link is styled as the primary button."""
-    links = item.get('links') or []
+    links = item_links(item, amazon_tag)
     if not links:
         return ''
     buttons = ''.join(
-        '<a class="gear-buy%s" %s>Shop %s <span aria-hidden="true">&#8599;</span></a>' % (
-            ' gear-buy-primary' if n == 0 else '', link_attrs(l), esc(l['retailer']))
+        '<a class="gear-buy%s" %s>Shop %s%s <span aria-hidden="true">&#8599;</span></a>' % (
+            ' gear-buy-primary' if n == 0 else '', link_attrs(l), esc(l['retailer']),
+            (' (%s)' % esc(l['label'])) if l.get('label') else '')
         for n, l in enumerate(links))
     head = '<span class="gear-buy-label">Where to buy</span>' if label else ''
     cls = 'gear-buy-row gear-buy-box' if box else 'gear-buy-row'
@@ -227,6 +269,7 @@ def pack_list(gear):
         groups.append('<h3>%s</h3><ul class="gear-list">%s</ul>' % (label, ''.join(lis)))
     weights = [float(i['weight_oz']) for i, _ in gear if i.get('weight_oz') is not None]
     total = ('<p class="gear-total">Listed items: %s</p>' % total_text(sum(weights))) if weights else ''
+    total += amazon_note(''.join(groups))
     return (
         '\n<section class="gear-carried" id="gear">\n'
         '<details open><summary><h2>What I carried</h2></summary>\n'
@@ -416,9 +459,10 @@ def blog_posting_ld(meta, url, image):
 DISCLOSURE_BODY = '''<p>Some links on this site, mostly in the Trail Log's gear lists and the book lists, are affiliate links. If you click one and buy something, the retailer may pay me a commission. The price you pay is the same.</p>
 <h2>What I link to</h2>
 <p>I only list gear I have carried on the trips written up here. Each item's gear list shows which trips it went on, and I note what didn't work as well as what did. Where I can, I link to more than one retailer so you can buy wherever you like.</p>
+<p>As an Amazon Associate I earn from qualifying purchases. Amazon links go straight to the product I used, or to its current version when the one I carried is no longer sold, and the button says so.</p>
 <p>The <a href="reading-lists.html">reading lists</a> and <a href="knowki/field-guides">field guide pages</a> link to Bookshop.org. Those books are chosen to fit each list's topic, so a listing isn't a personal review.</p>
 <h2>Free or discounted gear</h2>
 <p>If a brand gave me an item free or at a discount, that item's entry says so. Nobody pays for placement or reviews here, and no brand sees a write-up before it goes live.</p>
 <h2>How affiliate links are marked</h2>
-<p>Pages with affiliate links carry a short notice near the links. Affiliate links are tagged <code>rel="sponsored"</code> so search engines know what they are. Links to iNaturalist, maps and other references are never affiliate links.</p>
+<p>Pages with affiliate links carry a short notice near the links. Affiliate links are tagged <code>rel="sponsored"</code> so search engines know what they are, and Amazon links also carry <code>nofollow</code>. Links to iNaturalist, maps and other references are never affiliate links.</p>
 <p>Questions are welcome at <a href="mailto:garrettgcraig@gmail.com">garrettgcraig@gmail.com</a>.</p>'''
