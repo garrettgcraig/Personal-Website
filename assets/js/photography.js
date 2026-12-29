@@ -35,6 +35,13 @@
 		return /^_?(img|mg|dsc[nf]?)[_-]?\d+$/i.test(title) ? '' : title;
 	}
 
+	// Flickr titles are mostly just the rough place. One that says no more than
+	// the photo's own place is left out, so the place never shows twice.
+	function ownTitle(title, place) {
+		title = realTitle(title);
+		return place && place.toLowerCase().indexOf(title.toLowerCase()) !== -1 ? '' : title;
+	}
+
 	// Title and place together, unless the title already names the place.
 	function titleAndPlace(photo) {
 		var named = photo.title && photo.place && photo.title.toLowerCase().indexOf(photo.place.toLowerCase()) !== -1;
@@ -50,7 +57,7 @@
 				if (!photo) {
 					photo = byId[raw.id] = {
 						id: raw.id,
-						title: realTitle(raw.title),
+						title: ownTitle(raw.title, places[raw.id]),
 						taken: raw.date_taken || '',
 						place: places[raw.id] || '',
 						ratio: (raw.width / raw.height) || 1.5,
