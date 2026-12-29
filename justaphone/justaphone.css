@@ -68,12 +68,3 @@ body.jap.dark-mode footer.wrapper { background-color: var(--canvas) !important; 
 body.jap footer p, body.jap.dark-mode #wrapper > footer p { color: var(--muted) !important; }
 body.jap .icons .icon:before { color: var(--muted) !important; }
 body.jap .icon.style2 { border-color: var(--line) !important; }
-
-/* Dark mode toggle */
-body.jap #dark-mode-toggle,
-body.jap.dark-mode #dark-mode-toggle {
-	background: var(--surface) !important;
-	border-color: var(--line) !important;
-}
-body.jap #dark-mode-toggle svg,
-body.jap.dark-mode #dark-mode-toggle svg { fill: var(--accent) !important; }
