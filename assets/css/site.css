@@ -176,25 +176,6 @@ body.dark-mode .button.primary:hover {
 	color: var(--color-bg) !important;
 }
 
-/* The template's toggle button picks up the generic button rules above. */
-#dark-mode-toggle,
-body.dark-mode #dark-mode-toggle {
-	background: var(--color-raised) !important;
-	border: 1px solid var(--color-border) !important;
-	box-shadow: var(--shadow-soft) !important;
-	color: var(--color-text) !important;
-	border-radius: 50%;
-}
-
-#dark-mode-toggle:hover,
-body.dark-mode #dark-mode-toggle:hover {
-	border-color: var(--color-accent) !important;
-}
-
-body.dark-mode #dark-mode-toggle svg {
-	fill: var(--color-highlight);
-}
-
 /* Tags (card tags and the inline-styled pills on research pages) */
 .project-card .card-tags span,
 body.dark-mode .project-card .card-tags span,

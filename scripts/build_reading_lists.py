@@ -60,7 +60,6 @@ def page(data):
     source = (ROOT / 'disclosure.html').read_text(encoding='utf-8')
     footer = source[source.index('\t\t\t<footer class="wrapper'):]
     footer = footer.replace('\t\t\t<script src="assets/js/trail-map.js?v=20"></script>\n', '')
-    toggle = source[source.index('\t\t<!-- Dark mode toggle -->'):source.index('\t\t<div id="wrapper"')]
     body = '\n'.join([
         '<p class="gear-disclosure">These links go to my Nature Books shop on Bookshop.org, which supports independent '
         'bookstores. If you buy through one, I earn a commission at no extra cost to you. '
@@ -94,7 +93,7 @@ def page(data):
 	<body class="is-preload">
 %s
 
-%s		<div id="wrapper" class="divided">
+		<div id="wrapper" class="divided">
 
 			<section class="wrapper style1">
 				<div class="inner">
@@ -109,7 +108,7 @@ def page(data):
 			</section>
 
 %s''' % (esc(TITLE), seo_block(TITLE, DESCRIPTION, ORIGIN + '/reading-lists'), css_links(),
-         json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), nav_html(), toggle, body, footer)
+         json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), nav_html(), body, footer)
 
 
 def build(check=False):

@@ -1,5 +1,5 @@
 /* The KnowKi pages on garrettgcraig.com, styled like the app (knowki.app): paper and forest green in light, the app's
-   own dark palette in dark, rounded headings, and cards. The site's dark mode toggle sets body.dark-mode. */
+   own dark palette in dark, rounded headings, and cards. assets/js/darkmode.js sets body.dark-mode from the device setting. */
 :root{--bg:#f7f5ed;--card:#fff;--sage:#e3e8d1;--ink:#2e3345;--muted:#5e636f;--line:#d8d8d1;--green:#557636;--green-dark:#3f5a27;--green-ink:#fff;--link:#4a6a2e;
   --sq-g:#6bb366;--sq-y:#e6bf4d;--sq-o:#eb8c40;--sq-r:#cc5247;--shadow:0 1px 2px #2e33450f,0 6px 20px #2e33450a;
   --rounded:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:light}
@@ -47,10 +47,6 @@ blockquote{margin:0;font:600 20px/1.45 var(--rounded)}blockquote+p{color:var(--m
 .foot{padding-top:12px;padding-bottom:96px;color:var(--muted);font-size:15px;text-align:center}
 .foot ul{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 .in-app .web-only{display:none!important}
-/* The site's dark mode toggle, in KnowKi's colors */
-#dark-mode-toggle{position:fixed;bottom:1.25rem;right:1.25rem;z-index:10;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px #0002}
-#dark-mode-toggle:hover{border-color:var(--green)}#dark-mode-toggle svg{width:1.3rem;height:1.3rem}
-.dm-toggle-sun{display:none}
 @media (max-width:640px){
   .hero{grid-template-columns:1fr;gap:4px;margin-top:4px}.hero img{width:160px;order:-1;justify-self:center}
   .aki{grid-template-columns:1fr}.aki img{width:160px;justify-self:center;order:-1}
