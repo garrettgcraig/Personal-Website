@@ -29,6 +29,18 @@
 	var current = -1;    // index into `shown` while the lightbox is open
 
 	// ── Data ─────────────────────────────────────────────────────────
+	// A camera file name such as IMG_5092 is no title, so it is not shown.
+	function realTitle(title) {
+		title = (title || '').trim();
+		return /^_?(img|mg|dsc[nf]?)[_-]?\d+$/i.test(title) ? '' : title;
+	}
+
+	// Title and place together, unless the title already names the place.
+	function titleAndPlace(photo) {
+		var named = photo.title && photo.place && photo.title.toLowerCase().indexOf(photo.place.toLowerCase()) !== -1;
+		return [photo.title, named ? '' : photo.place].filter(Boolean);
+	}
+
 	// `places` maps a photo id to where it was taken (data/photo-places.json).
 	function collect(data, places) {
 		var byId = {};
@@ -38,7 +50,7 @@
 				if (!photo) {
 					photo = byId[raw.id] = {
 						id: raw.id,
-						title: raw.title || '',
+						title: realTitle(raw.title),
 						taken: raw.date_taken || '',
 						place: places[raw.id] || '',
 						ratio: (raw.width / raw.height) || 1.5,
@@ -99,7 +111,7 @@
 	}
 
 	function describe(photo) {
-		if (photo.title) return photo.title;
+		if (photo.title) return titleAndPlace(photo).join(', ');
 		var kind = { wildlife: 'Wildlife', macro: 'Macro', landscapes: 'Landscape', flora: 'Flora' }[photo.categories[0]];
 		var when = monthAndYear(photo);
 		return (kind ? kind + ' photo' : 'Photo') + (photo.place ? ', ' + photo.place : '') + (when ? ', ' + when : '');
@@ -132,7 +144,7 @@
 
 		var label = document.createElement('span');
 		label.className = 'photo-tile-label';
-		label.textContent = photo.title || photo.place || monthAndYear(photo);
+		label.textContent = photo.place || photo.title || monthAndYear(photo);
 		tile.appendChild(label);
 
 		tile.addEventListener('click', function () { openLightbox(shown.indexOf(photo)); });
@@ -439,7 +451,7 @@
 			if (shown[current] === photo) bigImage.src = photo.large;
 		};
 		large.src = photo.large;
-		caption.textContent = [photo.title, photo.place, monthAndYear(photo)].filter(Boolean).join(' · ');
+		caption.textContent = titleAndPlace(photo).concat(monthAndYear(photo)).filter(Boolean).join(' · ');
 		counter.textContent = (current + 1) + ' / ' + shown.length;
 		flickrLink.href = photo.flickr;
 		offerPrint();

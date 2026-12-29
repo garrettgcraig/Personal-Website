@@ -95,7 +95,7 @@ def oauth_signature(method, url, params, consumer_secret, token_secret=""):
     return base64.b64encode(digest).decode()
 
 
-def signed_get(url, env, extra, token="", token_secret=""):
+def signed_params(method, url, env, extra, token="", token_secret=""):
     params = {
         "oauth_consumer_key": env["FLICKR_API_KEY"],
         "oauth_nonce": secrets.token_hex(16),
@@ -106,8 +106,12 @@ def signed_get(url, env, extra, token="", token_secret=""):
     }
     if token:
         params["oauth_token"] = token
-    params["oauth_signature"] = oauth_signature("GET", url, params, env["FLICKR_API_SECRET"], token_secret)
-    r = requests.get(url, params=params, timeout=30)
+    params["oauth_signature"] = oauth_signature(method, url, params, env["FLICKR_API_SECRET"], token_secret)
+    return params
+
+
+def signed_get(url, env, extra, token="", token_secret=""):
+    r = requests.get(url, params=signed_params("GET", url, env, extra, token, token_secret), timeout=30)
     if r.status_code != 200:
         sys.exit("Flickr returned %s: %s" % (r.status_code, r.text[:300]))
     return r
