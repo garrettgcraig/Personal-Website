@@ -1,9 +1,9 @@
 name: Check reading lists page
 on:
   push:
-    paths: ['data/reading-lists.yaml', 'scripts/build_reading_lists.py', 'scripts/seo_meta.py', 'scripts/site_chrome.py', 'reading-lists.html', 'disclosure.html', '.github/workflows/check-reading-lists.yml']
+    paths: ['data/reading-lists.yaml', 'scripts/build_reading_lists.py', 'scripts/seo_meta.py', 'scripts/site_chrome.py', 'reading-lists.html', 'authors-like.html', 'books-like.html', 'books-set-in.html', 'disclosure.html', '.github/workflows/check-reading-lists.yml']
   pull_request:
-    paths: ['data/reading-lists.yaml', 'scripts/build_reading_lists.py', 'scripts/seo_meta.py', 'scripts/site_chrome.py', 'reading-lists.html', 'disclosure.html', '.github/workflows/check-reading-lists.yml']
+    paths: ['data/reading-lists.yaml', 'scripts/build_reading_lists.py', 'scripts/seo_meta.py', 'scripts/site_chrome.py', 'reading-lists.html', 'authors-like.html', 'books-like.html', 'books-set-in.html', 'disclosure.html', '.github/workflows/check-reading-lists.yml']
 permissions:
   contents: read
 jobs:

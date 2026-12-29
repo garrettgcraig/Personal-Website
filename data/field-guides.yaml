@@ -830,8 +830,8 @@ regions:
   states:
   - ca
   - nv
-  title: 'Sierra Nevada Field Guides: The Laws Guide and the Best Books for Yosemite and Tahoe'
-  description: The best field guides for the Sierra Nevada, starting with John Muir Laws's Field Guide to the Sierra Nevada, plus wildflower, reptile, bird and natural history guides for Yosemite, Sequoia and Tahoe.
+  title: 'Sierra Nevada Field Guides: Best Books for Yosemite and Tahoe'
+  description: 'The best field guides for the Sierra Nevada: the Laws guide, plus wildflower, reptile and bird guides for Yosemite, Sequoia and Tahoe.'
   intro: 'The Sierra Nevada runs about 400 miles down eastern California, through Yosemite, Sequoia and Kings Canyon, and around Lake Tahoe. One book covers almost all of it: John Muir Laws painted more than 1,700 of the range''s plants and animals for his field guide, and it''s still the book Sierra naturalists carry. The guides below fill in the details.'
   sections:
     Start here:
@@ -858,8 +858,8 @@ regions:
   - wa
   - or
   - id
-  title: 'Pacific Northwest Field Guides: Best Books for Birds, Wildflowers, Trees, Mushrooms and Wildlife'
-  description: 'The best field guides for Washington, Oregon and Idaho: Pojar and MacKinnon''s plants, Turner''s wildflowers and trees, Trudell''s mushrooms, and the region''s bird, amphibian and wildlife guides.'
+  title: 'Pacific Northwest Field Guides: Plants, Birds and Mushrooms'
+  description: 'The best field guides for Washington, Oregon and Idaho: Pojar and MacKinnon''s plants, Turner''s wildflowers, Trudell''s mushrooms, plus birds and wildlife.'
   intro: From rainforest on the Olympic Peninsula to sagebrush east of the Cascades, the Pacific Northwest packs a lot of habitat into three states. The region has some of the best regional guides in the country, and most of them come from Timber Press, based in Portland.
   sections:
     Start here:
@@ -901,8 +901,8 @@ regions:
   - id
   - ut
   - nm
-  title: 'Rocky Mountain Field Guides: Best Books for Wildflowers, Birds, Mushrooms and Wildlife'
-  description: The best field guides for the Rocky Mountains of Colorado, Wyoming, Montana, Idaho, Utah and New Mexico, including Yellowstone, Glacier and Rocky Mountain National Park.
+  title: 'Rocky Mountain Field Guides: Wildflowers, Birds, Mushrooms'
+  description: 'The best field guides for the Rocky Mountains, from Colorado and Utah to Montana, including Yellowstone, Glacier and Rocky Mountain National Park.'
   intro: The Rockies climb from sagebrush and ponderosa pine through aspen and spruce-fir forest to alpine tundra, and the species change with every thousand feet. These guides cover the range from New Mexico to Montana, including Yellowstone, Grand Teton, Glacier and Rocky Mountain National Park.
   sections:
     Wildflowers:
@@ -925,7 +925,7 @@ regions:
   - az
   - ca
   - nv
-  title: 'Desert Southwest Field Guides: Best Books for the Sonoran and Mojave Deserts'
+  title: 'Desert Southwest Field Guides: Sonoran and Mojave Books'
   description: 'The best field guides for the Sonoran and Mojave deserts of Arizona, Southern California and Nevada: wildflowers, cacti, reptiles and natural history.'
   intro: The Sonoran and Mojave deserts hold more species than their reputation suggests, especially after winter rain brings out the wildflowers. These guides cover Saguaro, Organ Pipe, Joshua Tree, Anza-Borrego and Death Valley country.
   sections:
@@ -957,8 +957,8 @@ regions:
   - oh
   - ia
   - mo
-  title: 'Midwest and Great Lakes Field Guides: Best Books for Birds, Wildflowers, Mushrooms and Wildlife'
-  description: 'The best field guides for the Midwest and Great Lakes states: Kaufman''s nature guide, Kurta''s mammals, Harding''s reptiles and amphibians, Midwest wildflowers and mushrooms.'
+  title: 'Midwest and Great Lakes Field Guides: Birds, Plants, Wildlife'
+  description: 'The best field guides for the Midwest and Great Lakes: Kaufman''s nature guide, Kurta''s mammals, Harding''s reptiles, plus wildflowers and mushrooms.'
   intro: Tallgrass prairie, northwoods, oak savanna and the shores of the Great Lakes. The University of Michigan Press guides below are the standard references for the region's mammals, herps and fish, and the Kaufman guide puts everything in one book.
   sections:
     Start here:
@@ -1001,8 +1001,8 @@ regions:
   - ny
   - nj
   - pa
-  title: 'New England and Northeast Field Guides: Best Books for Birds, Wildflowers, Mushrooms and Wildlife'
-  description: 'The best field guides for New England, New York, New Jersey and Pennsylvania: Newcomb''s Wildflower Guide, Kaufman''s nature guide, and regional bird, herp and mushroom guides.'
+  title: 'New England and Northeast Field Guides: Plants and Wildlife'
+  description: 'The best field guides for New England, New York, New Jersey and Pennsylvania: Newcomb''s Wildflower Guide, Kaufman''s nature guide, and mushrooms.'
   intro: The Northeast has the longest history of field guides in the country (Roger Tory Peterson's first guide was written here), and it shows. Newcomb's key-based wildflower guide is a regional classic that still beats photo guides for speed once you learn it.
   sections:
     Start here:
@@ -1060,8 +1060,8 @@ regions:
   - va
   - wv
   - md
-  title: 'Southeast and Appalachian Field Guides: Best Books for Salamanders, Snakes, Wildflowers and Mushrooms'
-  description: 'The best field guides for the Southeast and Southern Appalachians, including the Great Smoky Mountains and the Appalachian Trail: UGA Press herp guides, Southeast mushrooms, wildflowers and trees.'
+  title: 'Southeast and Appalachian Field Guides: Plants and Wildlife'
+  description: 'The best field guides for the Southeast and Southern Appalachians, including the Smokies: reptiles, salamanders, mushrooms, wildflowers and trees.'
   intro: The Southern Appalachians are a global hotspot for salamanders, and the Southeast as a whole has more kinds of frogs, snakes and turtles than anywhere else in the country. The University of Georgia Press series below covers them group by group, and the plant guides cover everything from the Smokies to the coastal plain.
   sections:
     Wildflowers:
