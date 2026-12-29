@@ -29,7 +29,8 @@
 	var current = -1;    // index into `shown` while the lightbox is open
 
 	// ── Data ─────────────────────────────────────────────────────────
-	function collect(data) {
+	// `places` maps a photo id to where it was taken (data/photo-places.json).
+	function collect(data, places) {
 		var byId = {};
 		['highlights'].concat(CATEGORIES).forEach(function (album) {
 			((data[album] && data[album].photos) || []).forEach(function (raw) {
@@ -39,6 +40,7 @@
 						id: raw.id,
 						title: raw.title || '',
 						taken: raw.date_taken || '',
+						place: places[raw.id] || '',
 						ratio: (raw.width / raw.height) || 1.5,
 						width: raw.width,
 						height: raw.height,
@@ -100,7 +102,7 @@
 		if (photo.title) return photo.title;
 		var kind = { wildlife: 'Wildlife', macro: 'Macro', landscapes: 'Landscape', flora: 'Flora' }[photo.categories[0]];
 		var when = monthAndYear(photo);
-		return (kind ? kind + ' photo' : 'Photo') + (when ? ', ' + when : '');
+		return (kind ? kind + ' photo' : 'Photo') + (photo.place ? ', ' + photo.place : '') + (when ? ', ' + when : '');
 	}
 
 	// ── Mosaic ───────────────────────────────────────────────────────
@@ -130,7 +132,7 @@
 
 		var label = document.createElement('span');
 		label.className = 'photo-tile-label';
-		label.textContent = photo.title || monthAndYear(photo);
+		label.textContent = photo.title || photo.place || monthAndYear(photo);
 		tile.appendChild(label);
 
 		tile.addEventListener('click', function () { openLightbox(shown.indexOf(photo)); });
@@ -437,7 +439,7 @@
 			if (shown[current] === photo) bigImage.src = photo.large;
 		};
 		large.src = photo.large;
-		caption.textContent = photo.title ? photo.title + ', ' + monthAndYear(photo) : monthAndYear(photo);
+		caption.textContent = [photo.title, photo.place, monthAndYear(photo)].filter(Boolean).join(' · ');
 		counter.textContent = (current + 1) + ' / ' + shown.length;
 		flickrLink.href = photo.flickr;
 		offerPrint();
@@ -514,13 +516,23 @@
 		requestAnimationFrame(function () { grid.classList.remove('is-resizing'); });
 	}).observe(grid);
 
-	fetch('data/photos.json')
-		.then(function (response) {
-			if (!response.ok) throw new Error('photos.json returned ' + response.status);
+	function getJson(url) {
+		return fetch(url).then(function (response) {
+			if (!response.ok) throw new Error(url + ' returned ' + response.status);
 			return response.json();
+		});
+	}
+
+	Promise.all([
+		getJson('data/photos.json'),
+		// Photos still show, without their places, if this one fails.
+		getJson('data/photo-places.json').catch(function (error) {
+			console.error('Could not load photo places:', error);
+			return {};
 		})
-		.then(function (data) {
-			collect(data);
+	])
+		.then(function (loaded) {
+			collect(loaded[0], loaded[1]);
 			setFilter(filterFromAddress());
 			returnFromCheckout();
 		})

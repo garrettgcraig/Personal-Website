@@ -352,6 +352,8 @@ body.dark-mode .photo-print label {
 	.photo-filters a, body.dark-mode .photo-filters a { padding: 0.45rem 0.8rem; }
 	.photo-shuffle { padding: 0.45rem 0.8rem; }
 	.photo-lightbox-foot { flex-wrap: wrap; padding: 0 0.75rem 1rem; }
+	/* Places can run to two lines; keep them clear of the arrows. */
+	.photo-lightbox-caption { flex-basis: 100%; padding: 0 3.25rem; text-align: center; }
 	.photo-print { bottom: 6.5rem; max-height: calc(100dvh - 7.5rem); }
 	.photo-lightbox [data-action="previous"], .photo-lightbox [data-action="next"] { top: auto; bottom: 4.5rem; }
 }
