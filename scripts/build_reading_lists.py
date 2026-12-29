@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the reading list pages from data/reading-lists.yaml.
 
-    /reading-lists   <- hub: links to every list on the three pages below
+    /reading-lists   <- hub: links to every list on the pages below, plus `hub_only` sections
     /<section id>    <- one page per section (authors-like, books-like, books-set-in)
 
 The section pages link to the Nature Books lists on Bookshop.org. Those links earn
@@ -78,7 +78,7 @@ def section_page(section, sections):
                  'Reading lists by Garrett G. Craig', '\n'.join(parts), ld)
 
 
-def hub_page(sections):
+def hub_page(sections, topics):
     parts = ['<p>These lists lead to my Nature Books shop on Bookshop.org, which supports independent bookstores. '
              'If you buy through one, I earn a commission at no extra cost to you. <a href="disclosure.html">How this works</a>.</p>',
              tabs_html(sections)]
@@ -87,6 +87,9 @@ def hub_page(sections):
             s['id'], s['id'], esc(s['title']), esc(s['intro']), '\n'.join(
                 '<li><a href="%s.html#%s">%s</a></li>' % (s['id'], esc(i['list']), esc(i['title']))
                 for i in section_lists(s))))
+    for s in topics:
+        parts.append('<h2 id="%s">%s</h2>\n<p>%s</p>\n%s' % (
+            s['id'], esc(s['title']), esc(s['intro']), list_items(s['lists'])))
     parts.append(FIELD_GUIDES)
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Reading lists',
           'url': ORIGIN + '/reading-lists', 'hasPart': [
@@ -145,7 +148,9 @@ def shell(slug, title, description, heading, tagline, body, ld):
 
 def build(check=False):
     sections = yaml.safe_load(DATA.read_text(encoding='utf-8'))['sections']
-    outputs = {ROOT / 'reading-lists.html': hub_page(sections)}
+    topics = [s for s in sections if s.get('hub_only')]
+    sections = [s for s in sections if not s.get('hub_only')]
+    outputs = {ROOT / 'reading-lists.html': hub_page(sections, topics)}
     for section in sections:
         outputs[ROOT / (section['id'] + '.html')] = section_page(section, sections)
     if check:

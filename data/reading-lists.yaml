@@ -2,6 +2,7 @@
 # /books-set-in), and /reading-lists links to all three.
 # After editing: python scripts/build_reading_lists.py && python scripts/build_field_guides.py && python scripts/build_search_discovery.py
 # Each item: title, list (the slug after bookshop.org/lists/), note.
+# A section with `hub_only: true` has no page of its own; its lists sit on /reading-lists.
 # `state` is the state's page under /knowki/field-guides; that page then links to the list.
 sections:
   - id: authors-like
@@ -245,3 +246,11 @@ sections:
         list: books-set-in-washington-state
         state: washington
         note: "Snow Falling on Cedars, The Highest Tide and Hotel on the Corner of Bitter and Sweet, then over the Cascades for The Orchardist."
+  - id: by-topic
+    hub_only: true
+    title: Books by topic
+    intro: Lists that start from a subject instead of an author or a place.
+    lists:
+      - title: Climate Fiction Books
+        list: climate-fiction-books
+        note: "The Ministry for the Future and Parable of the Sower for the big picture, Migrations and Flight Behavior for something quieter, and The Water Knife when you want a thriller."
