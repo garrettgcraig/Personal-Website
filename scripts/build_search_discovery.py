@@ -109,7 +109,10 @@ The links below lead to the site's public pages. Trail journals also have plain 
 
 ## Books
 
-- [Reading lists](https://garrettgcraig.com/reading-lists): What to read next: authors like, books like, and books set in a state, with links to lists on Bookshop.org.
+- [Reading lists](https://garrettgcraig.com/reading-lists): What to read next: an index of every list below.
+- [Authors like](https://garrettgcraig.com/authors-like): Similar authors for favorite writers, with links to lists on Bookshop.org.
+- [Books like](https://garrettgcraig.com/books-like): What to read after a book you loved.
+- [Books set in](https://garrettgcraig.com/books-set-in): Novels and memoirs by US state.
 
 ## Trail journals
 

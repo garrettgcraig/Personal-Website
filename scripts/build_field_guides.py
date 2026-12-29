@@ -9,6 +9,7 @@ Each state page lists guides written for that state, then the regional
 guides that cover it, then national guides for its half of the country.
 A region's `only` map limits a book to the states it actually covers.
 States under `rocks` also get a rocks and minerals section, linked from the hub.
+States with a "Books Set in" list in data/reading-lists.yaml link to it.
 Book links go to Bookshop.org under KnowKi's affiliate ID and carry
 rel="sponsored".
 
@@ -26,6 +27,7 @@ from analytics import add_tag
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data' / 'field-guides.yaml'
+READING_LISTS = ROOT / 'data' / 'reading-lists.yaml'
 HUB = ROOT / 'knowki' / 'field-guides.html'
 PAGES_DIR = ROOT / 'knowki' / 'field-guides'
 ORIGIN = 'https://garrettgcraig.com'
@@ -90,6 +92,12 @@ def join_words(words):
     if len(words) <= 2:
         return ' and '.join(words)
     return ', '.join(words[:-1]) + ', and ' + words[-1]
+
+
+def site_title(title):
+    """Add the site name when it fits; Google cuts off long titles."""
+    full = title + ' · KnowKi'
+    return full if len(full) <= 60 else title
 
 
 def page_shell(title, description, path, body, ld, extra_head=''):
@@ -195,13 +203,15 @@ def state_page(data, state, regions_by_state, states_by_code):
             taken.update(isbns[:6])
     regions = [r for r, _ in region_books]
 
-    title = '%s Field Guides: Best Books for Birds, Wildflowers, Trees and Wildlife' % display
-    if len(title) > 70:
-        title = '%s Field Guides: Best Nature Books for Birds and Wildlife' % display
-    description = ('The best field guides for %s, chosen by KnowKi: %s written for %s, plus the regional and '
-                   'national guides for birds, wildflowers, trees, mammals, reptiles and fish worth carrying.'
-                   % (display, '%d guides' % len(seen) if len(seen) != 1 else 'a guide',
-                      'the state' if code != 'dc' else 'the area'))
+    title = '%s Field Guides: Birds, Plants and Wildlife' % display
+    if nat:
+        description = ('The best field guides for %s: %s written for %s, plus regional and national guides to birds, '
+                       'wildflowers, trees, mammals and reptiles.'
+                       % (display, len(seen) if len(seen) != 1 else 'one',
+                          'the state' if code != 'dc' else 'the area'))
+    else:
+        description = ('The best field guides for %s: %d guides to its %s.' % (
+            display, len(seen), join_words(c.lower() for c in local if c != 'All-round')))
     body = ['<p class="crumbs"><a href="%s">Field guides by state</a> › %s</p>' % (BASE, esc(display)),
             '<p class="kicker">KnowKi field guides</p>',
             '<h1>%s field guides</h1>' % esc(display)]
@@ -263,6 +273,13 @@ def state_page(data, state, regions_by_state, states_by_code):
                     % (esc(display), esc(rocks['known_for']), book_list(books, rocks['picks']),
                        rocks['list'], rocks['list_count']))
 
+    stories = data['stories'].get(state['slug'])
+    if stories:
+        body.append('<section id="stories"><h2>%s</h2><p class="muted">%s</p><a class="button" '
+                    'href="https://bookshop.org/lists/%s" rel="sponsored noopener">See the list on Bookshop.org</a>'
+                    '<p class="muted"><a href="/books-set-in">Books set in other states</a></p></section>'
+                    % (esc(stories['title']), esc(stories['note']), stories['list']))
+
     neighbors = []
     for region in regions:
         for c in region['states']:
@@ -276,7 +293,7 @@ def state_page(data, state, regions_by_state, states_by_code):
     ld = [crumbs_ld([('Field guides by state', BASE), (display, path)]),
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': '%s field guides' % display,
            'itemListElement': book_ld(books, ld_isbns)}]
-    return path, page_shell(title + ' · KnowKi', description, path, '\n'.join(body), ld)
+    return path, page_shell(site_title(title), description, path, '\n'.join(body), ld)
 
 
 def region_page(data, region, states_by_code):
@@ -298,7 +315,7 @@ def region_page(data, region, states_by_code):
     ld = [crumbs_ld([('Field guides by state', BASE), (region['name'], path)]),
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': '%s field guides' % region['name'],
            'itemListElement': book_ld(books, ld_isbns)}]
-    return path, page_shell(region['title'] + ' · KnowKi', region['description'], path, '\n'.join(body), ld)
+    return path, page_shell(site_title(region['title']), region['description'], path, '\n'.join(body), ld)
 
 
 def hub_page(data):
@@ -346,14 +363,25 @@ def hub_page(data):
            'url': ORIGIN + BASE,
            'hasPart': [{'@type': 'WebPage', 'name': '%s field guides' % p['name'], 'url': ORIGIN + BASE + '/' + p['slug']}
                        for p in states + regions]}]
-    title = 'Field Guides by State: The Best Nature Guides for Every US State · KnowKi'
+    title = site_title('Field Guides by State: Best Nature Guides')
     description = ('The best field guides for birds, wildflowers, trees, mammals, reptiles and fish in every US '
-                   'state, plus regional picks like the Laws Field Guide to the Sierra Nevada.')
+                   'state, plus regional picks for places like the Sierra Nevada.')
     return BASE, page_shell(title, description, BASE, '\n'.join(body), ld, extra_head=script)
+
+
+def stories_by_state(states):
+    """State slug -> its "Books Set in" list, from the reading lists data."""
+    sections = yaml.safe_load(READING_LISTS.read_text(encoding='utf-8'))['sections']
+    lists = next(s for s in sections if s['id'] == 'books-set-in')['lists']
+    unknown = {i.get('state') for i in lists} - {s['slug'] for s in states}
+    if unknown:
+        raise SystemExit('Lists in books-set-in need a `state` that has a field guide page: %s' % unknown)
+    return {i['state']: i for i in lists}
 
 
 def build_outputs():
     data = load()
+    data['stories'] = stories_by_state(data['states'])
     states_by_code = {s['code']: s for s in data['states']}
     regions_by_state = {}
     for region in data['regions']:

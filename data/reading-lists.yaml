@@ -1,8 +1,13 @@
-# Bookshop.org reading lists shown on /reading-lists.
-# After editing: python scripts/build_reading_lists.py && python scripts/build_search_discovery.py
+# Bookshop.org reading lists. Each section is its own page (/authors-like, /books-like,
+# /books-set-in), and /reading-lists links to all three.
+# After editing: python scripts/build_reading_lists.py && python scripts/build_field_guides.py && python scripts/build_search_discovery.py
 # Each item: title, list (the slug after bookshop.org/lists/), note.
+# A section with `hub_only: true` has no page of its own; its lists sit on /reading-lists.
+# `state` is the state's page under /knowki/field-guides; that page then links to the list.
 sections:
   - id: authors-like
+    page_title: "Authors Like Your Favorites: What to Read Next"
+    description: "Authors like Louise Penny, C.J. Box, Emily Henry, Stephen King and more. Each reading list explains where to start once you have finished a favorite writer."
     title: Authors like your favorites
     intro: For when you have read everything one writer has published. Most of the series picks start with book one.
     groups:
@@ -163,6 +168,8 @@ sections:
             list: authors-like-rick-riordan
             note: "Myth-filled adventures for Percy Jackson fans ages 8 to 13, drawing on Hindu, West African, Navajo and Maya stories."
   - id: books-like
+    page_title: "Books Like Project Hail Mary, Circe and More"
+    description: "Books like Project Hail Mary, Where the Crawdads Sing, Into Thin Air, Circe and more: reading lists that follow what people loved about each book."
     title: Books like the one you just finished
     intro: Each list starts from a single book and follows what people loved about it.
     lists:
@@ -194,36 +201,56 @@ sections:
         list: books-like-the-midnight-library
         note: "Second chances and other lives: Life After Life, Before the Coffee Gets Cold, The Measure and more Matt Haig."
   - id: books-set-in
+    page_title: "Books Set in Each State: Novels and Memoirs"
+    description: "Books set in Montana, Texas, Michigan, Oregon, North Carolina and more: novels and memoirs with a strong sense of place, for a trip or for home."
     title: Books set in each state
     intro: Novels and memoirs with a strong sense of place, for a trip or for home.
     lists:
       - title: Books Set in Colorado
         list: books-set-in-colorado
+        state: colorado
         note: "Kent Haruf's plains, the Gunnison Valley of Go as a River, Denver in Sabrina & Corina, and the snowed-in hotel of The Shining."
       - title: Books Set in Louisiana
         list: books-set-in-louisiana
+        state: louisiana
         note: "New Orleans classics like A Confederacy of Dunces, then upriver and down the bayou with Ernest J. Gaines and James Lee Burke."
       - title: Books Set in Michigan
         list: books-set-in-michigan
+        state: michigan
         note: "Tom Lake up north, Firekeeper's Daughter in Sault Ste. Marie, and Middlesex and The Turner House in Detroit."
       - title: Books Set in Minnesota
         list: books-set-in-minnesota
+        state: minnesota
         note: "William Kent Krueger's north woods, J. Ryan Stradal's supper clubs and Louise Erdrich's haunted Minneapolis bookstore."
       - title: Books Set in Montana
         list: books-set-in-montana
+        state: montana
         note: "A River Runs Through It, the novels of James Welch and Debra Magpie Earling, and Ivan Doig's homesteaders."
       - title: Books Set in New Mexico
         list: books-set-in-new-mexico
+        state: new-mexico
         note: "Bless Me, Ultima, Ceremony and House Made of Dawn, with Tony and Anne Hillerman for mystery readers."
       - title: Books Set in North Carolina
         list: books-set-in-north-carolina
+        state: north-carolina
         note: "Coast to Blue Ridge, from Where the Crawdads Sing to Cold Mountain, Ron Rash's Serena and Even As We Breathe."
       - title: Books Set in Oregon
         list: books-set-in-oregon-nature-books
+        state: oregon
         note: "Sometimes a Great Notion, Mink River and The River Why, with Beverly Cleary's Ramona and Wildwood for younger readers."
       - title: Books Set in Texas
         list: books-set-in-texas
+        state: texas
         note: "Lonesome Dove, News of the World and Attica Locke's East Texas crime, plus Holes for kids."
       - title: Books Set in Washington State
         list: books-set-in-washington-state
+        state: washington
         note: "Snow Falling on Cedars, The Highest Tide and Hotel on the Corner of Bitter and Sweet, then over the Cascades for The Orchardist."
+  - id: by-topic
+    hub_only: true
+    title: Books by topic
+    intro: Lists that start from a subject instead of an author or a place.
+    lists:
+      - title: Climate Fiction Books
+        list: climate-fiction-books
+        note: "The Ministry for the Future and Parable of the Sower for the big picture, Migrations and Flight Behavior for something quieter, and The Water Knife when you want a thriller."
