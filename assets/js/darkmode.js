@@ -40,13 +40,27 @@
 		applyTheme(next);
 	}
 
-	var theme = getPreference();
-	if (theme === 'dark') {
-		document.documentElement.classList.add('dark-mode-preload');
+	// Runs in <head>, before <body> exists. The dark styles hang off body.dark-mode,
+	// so add that class the moment the parser creates <body>, before the first paint.
+	// Waiting for DOMContentLoaded lets the browser paint a light page first.
+	var root = document.documentElement;
+	if (getPreference() === 'dark') {
+		root.classList.add('dark-mode-preload');
+		var darkenBody = function() {
+			if (!document.body) return false;
+			document.body.classList.add('dark-mode');
+			root.classList.remove('dark-mode-preload');
+			return true;
+		};
+		if (!darkenBody()) {
+			var observer = new MutationObserver(function() {
+				if (darkenBody()) observer.disconnect();
+			});
+			observer.observe(root, { childList: true });
+		}
 	}
 
 	document.addEventListener('DOMContentLoaded', function() {
-		document.documentElement.classList.remove('dark-mode-preload');
 		applyTheme(getPreference());
 		var toggle = document.getElementById('dark-mode-toggle');
 		if (toggle) toggle.addEventListener('click', toggleTheme);

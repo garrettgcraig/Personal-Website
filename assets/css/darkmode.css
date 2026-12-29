@@ -1,6 +1,6 @@
 /* Dark mode preload - prevents flash of light theme */
 html.dark-mode-preload {
-	background: #1a1a2e;
+	background: #121A21;
 }
 
 /* Dark mode toggle button */
